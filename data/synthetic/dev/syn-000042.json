@@ -1,0 +1,1513 @@
+{
+  "currency": "USD",
+  "doc_id": "syn-000042",
+  "fields": {
+    "currency": {
+      "bbox": null,
+      "confidence": 1.0,
+      "extraction_method": "oracle",
+      "human_corrected_value": null,
+      "is_corrected": false,
+      "is_present": true,
+      "needs_review": false,
+      "normalized_value": "USD",
+      "notes": [],
+      "page_number": 1,
+      "value": "USD"
+    },
+    "customer_name": {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 70.0,
+        "x1": 285.0,
+        "y0": 384.0,
+        "y1": 408.0
+      },
+      "confidence": 1.0,
+      "extraction_method": "oracle",
+      "human_corrected_value": null,
+      "is_corrected": false,
+      "is_present": true,
+      "needs_review": false,
+      "normalized_value": "Blue Harbour Group",
+      "notes": [],
+      "page_number": 1,
+      "value": "Blue Harbour Group"
+    },
+    "document_type": {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 70.0,
+        "x1": 310.0,
+        "y0": 86.0,
+        "y1": 118.0
+      },
+      "confidence": 1.0,
+      "extraction_method": "oracle",
+      "human_corrected_value": null,
+      "is_corrected": false,
+      "is_present": true,
+      "needs_review": false,
+      "normalized_value": "tax_invoice",
+      "notes": [],
+      "page_number": 1,
+      "value": "TAX INVOICE"
+    },
+    "due_date": {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 1056.0,
+        "x1": 1170.0,
+        "y0": 239.0,
+        "y1": 256.0
+      },
+      "confidence": 1.0,
+      "extraction_method": "oracle",
+      "human_corrected_value": null,
+      "is_corrected": false,
+      "is_present": true,
+      "needs_review": false,
+      "normalized_value": "2026-03-28",
+      "notes": [],
+      "page_number": 1,
+      "value": "28/03/2026"
+    },
+    "extraction_confidence": 1.0,
+    "fields_needing_review": [],
+    "invoice_number": {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 998.0,
+        "x1": 1170.0,
+        "y0": 164.0,
+        "y1": 180.0
+      },
+      "confidence": 1.0,
+      "extraction_method": "oracle",
+      "human_corrected_value": null,
+      "is_corrected": false,
+      "is_present": true,
+      "needs_review": false,
+      "normalized_value": "INV-2026-107176",
+      "notes": [],
+      "page_number": 1,
+      "value": "INV-2026-107176"
+    },
+    "issue_date": {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 1056.0,
+        "x1": 1170.0,
+        "y0": 201.0,
+        "y1": 218.0
+      },
+      "confidence": 1.0,
+      "extraction_method": "oracle",
+      "human_corrected_value": null,
+      "is_corrected": false,
+      "is_present": true,
+      "needs_review": false,
+      "normalized_value": "2026-03-13",
+      "notes": [],
+      "page_number": 1,
+      "value": "13/03/2026"
+    },
+    "language": "en",
+    "line_items": [
+      {
+        "description": {
+          "bbox": {
+            "page_height": 1754,
+            "page_width": 1240,
+            "x0": 70.0,
+            "x1": 174.0,
+            "y0": 500.0,
+            "y1": 520.0
+          },
+          "confidence": 1.0,
+          "extraction_method": "oracle",
+          "human_corrected_value": null,
+          "is_corrected": false,
+          "is_present": true,
+          "needs_review": false,
+          "normalized_value": "Site survey",
+          "notes": [],
+          "page_number": 1,
+          "value": "Site survey"
+        },
+        "quantity": {
+          "bbox": {
+            "page_height": 1754,
+            "page_width": 1240,
+            "x0": 694.0,
+            "x1": 706.0,
+            "y0": 500.0,
+            "y1": 515.0
+          },
+          "confidence": 1.0,
+          "extraction_method": "oracle",
+          "human_corrected_value": null,
+          "is_corrected": false,
+          "is_present": true,
+          "needs_review": false,
+          "normalized_value": "2",
+          "notes": [],
+          "page_number": 1,
+          "value": "2"
+        },
+        "row_index": 0,
+        "tax": {
+          "bbox": {
+            "page_height": 1754,
+            "page_width": 1240,
+            "x0": 992.0,
+            "x1": 1032.0,
+            "y0": 500.0,
+            "y1": 515.0
+          },
+          "confidence": 1.0,
+          "extraction_method": "oracle",
+          "human_corrected_value": null,
+          "is_corrected": false,
+          "is_present": true,
+          "needs_review": false,
+          "normalized_value": "0.00",
+          "notes": [],
+          "page_number": 1,
+          "value": "0.00"
+        },
+        "total": {
+          "bbox": {
+            "page_height": 1754,
+            "page_width": 1240,
+            "x0": 1106.0,
+            "x1": 1170.0,
+            "y0": 500.0,
+            "y1": 515.0
+          },
+          "confidence": 1.0,
+          "extraction_method": "oracle",
+          "human_corrected_value": null,
+          "is_corrected": false,
+          "is_present": true,
+          "needs_review": false,
+          "normalized_value": "344.00",
+          "notes": [],
+          "page_number": 1,
+          "value": "344.00"
+        },
+        "unit_price": {
+          "bbox": {
+            "page_height": 1754,
+            "page_width": 1240,
+            "x0": 828.0,
+            "x1": 892.0,
+            "y0": 500.0,
+            "y1": 516.0
+          },
+          "confidence": 1.0,
+          "extraction_method": "oracle",
+          "human_corrected_value": null,
+          "is_corrected": false,
+          "is_present": true,
+          "needs_review": false,
+          "normalized_value": "172.00",
+          "notes": [],
+          "page_number": 1,
+          "value": "172.00"
+        }
+      },
+      {
+        "description": {
+          "bbox": {
+            "page_height": 1754,
+            "page_width": 1240,
+            "x0": 70.0,
+            "x1": 288.0,
+            "y0": 546.0,
+            "y1": 566.0
+          },
+          "confidence": 1.0,
+          "extraction_method": "oracle",
+          "human_corrected_value": null,
+          "is_corrected": false,
+          "is_present": true,
+          "needs_review": false,
+          "normalized_value": "Printing and stationery",
+          "notes": [],
+          "page_number": 1,
+          "value": "Printing and stationery"
+        },
+        "quantity": {
+          "bbox": {
+            "page_height": 1754,
+            "page_width": 1240,
+            "x0": 694.0,
+            "x1": 706.0,
+            "y0": 546.0,
+            "y1": 562.0
+          },
+          "confidence": 1.0,
+          "extraction_method": "oracle",
+          "human_corrected_value": null,
+          "is_corrected": false,
+          "is_present": true,
+          "needs_review": false,
+          "normalized_value": "7",
+          "notes": [],
+          "page_number": 1,
+          "value": "7"
+        },
+        "row_index": 1,
+        "tax": {
+          "bbox": {
+            "page_height": 1754,
+            "page_width": 1240,
+            "x0": 992.0,
+            "x1": 1032.0,
+            "y0": 546.0,
+            "y1": 561.0
+          },
+          "confidence": 1.0,
+          "extraction_method": "oracle",
+          "human_corrected_value": null,
+          "is_corrected": false,
+          "is_present": true,
+          "needs_review": false,
+          "normalized_value": "0.00",
+          "notes": [],
+          "page_number": 1,
+          "value": "0.00"
+        },
+        "total": {
+          "bbox": {
+            "page_height": 1754,
+            "page_width": 1240,
+            "x0": 1089.0,
+            "x1": 1170.0,
+            "y0": 546.0,
+            "y1": 564.0
+          },
+          "confidence": 1.0,
+          "extraction_method": "oracle",
+          "human_corrected_value": null,
+          "is_corrected": false,
+          "is_present": true,
+          "needs_review": false,
+          "normalized_value": "7014.00",
+          "notes": [],
+          "page_number": 1,
+          "value": "7,014.00"
+        },
+        "unit_price": {
+          "bbox": {
+            "page_height": 1754,
+            "page_width": 1240,
+            "x0": 811.0,
+            "x1": 892.0,
+            "y0": 546.0,
+            "y1": 564.0
+          },
+          "confidence": 1.0,
+          "extraction_method": "oracle",
+          "human_corrected_value": null,
+          "is_corrected": false,
+          "is_present": true,
+          "needs_review": false,
+          "normalized_value": "1002.00",
+          "notes": [],
+          "page_number": 1,
+          "value": "1,002.00"
+        }
+      }
+    ],
+    "ocr_provider": "oracle",
+    "page_count": 1,
+    "payment_terms": {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 236.0,
+        "x1": 349.0,
+        "y0": 786.0,
+        "y1": 806.0
+      },
+      "confidence": 1.0,
+      "extraction_method": "oracle",
+      "human_corrected_value": null,
+      "is_corrected": false,
+      "is_present": true,
+      "needs_review": false,
+      "normalized_value": "Net 45 days",
+      "notes": [],
+      "page_number": 1,
+      "value": "Net 45 days"
+    },
+    "pipeline_version": "synthetic",
+    "purchase_order_number": {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 1029.0,
+        "x1": 1170.0,
+        "y0": 278.0,
+        "y1": 293.0
+      },
+      "confidence": 1.0,
+      "extraction_method": "oracle",
+      "human_corrected_value": null,
+      "is_corrected": false,
+      "is_present": true,
+      "needs_review": false,
+      "normalized_value": "PO-2026-1520",
+      "notes": [],
+      "page_number": 1,
+      "value": "PO-2026-1520"
+    },
+    "review_status": "not_reviewed",
+    "subtotal": {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 1044.0,
+        "x1": 1170.0,
+        "y0": 632.0,
+        "y1": 650.0
+      },
+      "confidence": 1.0,
+      "extraction_method": "oracle",
+      "human_corrected_value": null,
+      "is_corrected": false,
+      "is_present": true,
+      "needs_review": false,
+      "normalized_value": "7358.00",
+      "notes": [],
+      "page_number": 1,
+      "value": "7,358.00"
+    },
+    "total_amount": {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 1044.0,
+        "x1": 1170.0,
+        "y0": 708.0,
+        "y1": 726.0
+      },
+      "confidence": 1.0,
+      "extraction_method": "oracle",
+      "human_corrected_value": null,
+      "is_corrected": false,
+      "is_present": true,
+      "needs_review": false,
+      "normalized_value": "7358.00",
+      "notes": [],
+      "page_number": 1,
+      "value": "7,358.00"
+    },
+    "vat_amount": {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 1085.0,
+        "x1": 1170.0,
+        "y0": 670.0,
+        "y1": 685.0
+      },
+      "confidence": 1.0,
+      "extraction_method": "oracle",
+      "human_corrected_value": null,
+      "is_corrected": false,
+      "is_present": true,
+      "needs_review": false,
+      "normalized_value": "0.00",
+      "notes": [],
+      "page_number": 1,
+      "value": "0.00"
+    },
+    "vendor_address": {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 70.0,
+        "x1": 300.0,
+        "y0": 199.0,
+        "y1": 215.0
+      },
+      "confidence": 1.0,
+      "extraction_method": "oracle",
+      "human_corrected_value": null,
+      "is_corrected": false,
+      "is_present": true,
+      "needs_review": false,
+      "normalized_value": "288 Al Wasl Road, Abu Dhabi",
+      "notes": [],
+      "page_number": 1,
+      "value": "288 Al Wasl Road, Abu Dhabi"
+    },
+    "vendor_name": {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 70.0,
+        "x1": 305.0,
+        "y0": 166.0,
+        "y1": 190.0
+      },
+      "confidence": 1.0,
+      "extraction_method": "oracle",
+      "human_corrected_value": null,
+      "is_corrected": false,
+      "is_present": true,
+      "needs_review": false,
+      "normalized_value": "Gulf Horizon Supplies",
+      "notes": [],
+      "page_number": 1,
+      "value": "Gulf Horizon Supplies"
+    },
+    "vendor_tax_registration_number": {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 128.0,
+        "x1": 308.0,
+        "y0": 240.0,
+        "y1": 256.0
+      },
+      "confidence": 1.0,
+      "extraction_method": "oracle",
+      "human_corrected_value": null,
+      "is_corrected": false,
+      "is_present": true,
+      "needs_review": false,
+      "normalized_value": "386379402654235",
+      "notes": [],
+      "page_number": 1,
+      "value": "386379402654235"
+    }
+  },
+  "font": "Cairo-Regular.ttf",
+  "language": "en",
+  "page_size": [
+    1240,
+    1754
+  ],
+  "schema_version": "1.0",
+  "seed": 42,
+  "template": "two_column_header_v1",
+  "tokens": [
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 70.0,
+        "x1": 145.0,
+        "y0": 87.0,
+        "y1": 118.0
+      },
+      "confidence": 1.0,
+      "direction": "ltr",
+      "normalized_text": "TAX",
+      "page_number": 1,
+      "script": "latn",
+      "text": "TAX"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 155.0,
+        "x1": 310.0,
+        "y0": 86.0,
+        "y1": 118.0
+      },
+      "confidence": 1.0,
+      "direction": "ltr",
+      "normalized_text": "INVOICE",
+      "page_number": 1,
+      "script": "latn",
+      "text": "INVOICE"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 70.0,
+        "x1": 116.0,
+        "y0": 166.0,
+        "y1": 184.0
+      },
+      "confidence": 1.0,
+      "direction": "ltr",
+      "normalized_text": "Gulf",
+      "page_number": 1,
+      "script": "latn",
+      "text": "Gulf"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 122.0,
+        "x1": 206.0,
+        "y0": 166.0,
+        "y1": 184.0
+      },
+      "confidence": 1.0,
+      "direction": "ltr",
+      "normalized_text": "Horizon",
+      "page_number": 1,
+      "script": "latn",
+      "text": "Horizon"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 212.0,
+        "x1": 305.0,
+        "y0": 166.0,
+        "y1": 190.0
+      },
+      "confidence": 1.0,
+      "direction": "ltr",
+      "normalized_text": "Supplies",
+      "page_number": 1,
+      "script": "latn",
+      "text": "Supplies"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 70.0,
+        "x1": 103.0,
+        "y0": 199.0,
+        "y1": 213.0
+      },
+      "confidence": 1.0,
+      "direction": "ltr",
+      "normalized_text": "288",
+      "page_number": 1,
+      "script": "digit",
+      "text": "288"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 107.0,
+        "x1": 122.0,
+        "y0": 199.0,
+        "y1": 213.0
+      },
+      "confidence": 1.0,
+      "direction": "ltr",
+      "normalized_text": "Al",
+      "page_number": 1,
+      "script": "latn",
+      "text": "Al"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 126.0,
+        "x1": 166.0,
+        "y0": 199.0,
+        "y1": 213.0
+      },
+      "confidence": 1.0,
+      "direction": "ltr",
+      "normalized_text": "Wasl",
+      "page_number": 1,
+      "script": "latn",
+      "text": "Wasl"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 170.0,
+        "x1": 216.0,
+        "y0": 199.0,
+        "y1": 215.0
+      },
+      "confidence": 1.0,
+      "direction": "ltr",
+      "normalized_text": "Road,",
+      "page_number": 1,
+      "script": "latn",
+      "text": "Road,"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 220.0,
+        "x1": 250.0,
+        "y0": 199.0,
+        "y1": 213.0
+      },
+      "confidence": 1.0,
+      "direction": "ltr",
+      "normalized_text": "Abu",
+      "page_number": 1,
+      "script": "latn",
+      "text": "Abu"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 254.0,
+        "x1": 300.0,
+        "y0": 199.0,
+        "y1": 213.0
+      },
+      "confidence": 1.0,
+      "direction": "ltr",
+      "normalized_text": "Dhabi",
+      "page_number": 1,
+      "script": "latn",
+      "text": "Dhabi"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 70.0,
+        "x1": 116.0,
+        "y0": 240.0,
+        "y1": 255.0
+      },
+      "confidence": 1.0,
+      "direction": "ltr",
+      "normalized_text": "TRN:",
+      "page_number": 1,
+      "script": "latn",
+      "text": "TRN:"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 128.0,
+        "x1": 308.0,
+        "y0": 240.0,
+        "y1": 256.0
+      },
+      "confidence": 1.0,
+      "direction": "ltr",
+      "normalized_text": "386379402654235",
+      "page_number": 1,
+      "script": "digit",
+      "text": "386379402654235"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 880.0,
+        "x1": 946.0,
+        "y0": 164.0,
+        "y1": 179.0
+      },
+      "confidence": 1.0,
+      "direction": "ltr",
+      "normalized_text": "Invoice",
+      "page_number": 1,
+      "script": "latn",
+      "text": "Invoice"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 951.0,
+        "x1": 986.0,
+        "y0": 164.0,
+        "y1": 179.0
+      },
+      "confidence": 1.0,
+      "direction": "ltr",
+      "normalized_text": "No.:",
+      "page_number": 1,
+      "script": "latn",
+      "text": "No.:"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 998.0,
+        "x1": 1170.0,
+        "y0": 164.0,
+        "y1": 180.0
+      },
+      "confidence": 1.0,
+      "direction": "ltr",
+      "normalized_text": "INV-2026-107176",
+      "page_number": 1,
+      "script": "latn",
+      "text": "INV-2026-107176"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 942.0,
+        "x1": 990.0,
+        "y0": 202.0,
+        "y1": 217.0
+      },
+      "confidence": 1.0,
+      "direction": "ltr",
+      "normalized_text": "Issue",
+      "page_number": 1,
+      "script": "latn",
+      "text": "Issue"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 995.0,
+        "x1": 1044.0,
+        "y0": 202.0,
+        "y1": 217.0
+      },
+      "confidence": 1.0,
+      "direction": "ltr",
+      "normalized_text": "Date:",
+      "page_number": 1,
+      "script": "latn",
+      "text": "Date:"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 1056.0,
+        "x1": 1170.0,
+        "y0": 201.0,
+        "y1": 218.0
+      },
+      "confidence": 1.0,
+      "direction": "ltr",
+      "normalized_text": "13/03/2026",
+      "page_number": 1,
+      "script": "digit",
+      "text": "13/03/2026"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 954.0,
+        "x1": 990.0,
+        "y0": 240.0,
+        "y1": 255.0
+      },
+      "confidence": 1.0,
+      "direction": "ltr",
+      "normalized_text": "Due",
+      "page_number": 1,
+      "script": "latn",
+      "text": "Due"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 995.0,
+        "x1": 1044.0,
+        "y0": 240.0,
+        "y1": 255.0
+      },
+      "confidence": 1.0,
+      "direction": "ltr",
+      "normalized_text": "Date:",
+      "page_number": 1,
+      "script": "latn",
+      "text": "Date:"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 1056.0,
+        "x1": 1170.0,
+        "y0": 239.0,
+        "y1": 256.0
+      },
+      "confidence": 1.0,
+      "direction": "ltr",
+      "normalized_text": "28/03/2026",
+      "page_number": 1,
+      "script": "digit",
+      "text": "28/03/2026"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 906.0,
+        "x1": 933.0,
+        "y0": 278.0,
+        "y1": 293.0
+      },
+      "confidence": 1.0,
+      "direction": "ltr",
+      "normalized_text": "PO",
+      "page_number": 1,
+      "script": "latn",
+      "text": "PO"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 938.0,
+        "x1": 1017.0,
+        "y0": 278.0,
+        "y1": 293.0
+      },
+      "confidence": 1.0,
+      "direction": "ltr",
+      "normalized_text": "Number:",
+      "page_number": 1,
+      "script": "latn",
+      "text": "Number:"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 1029.0,
+        "x1": 1170.0,
+        "y0": 278.0,
+        "y1": 293.0
+      },
+      "confidence": 1.0,
+      "direction": "ltr",
+      "normalized_text": "PO-2026-1520",
+      "page_number": 1,
+      "script": "latn",
+      "text": "PO-2026-1520"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 70.0,
+        "x1": 99.0,
+        "y0": 344.0,
+        "y1": 359.0
+      },
+      "confidence": 1.0,
+      "direction": "ltr",
+      "normalized_text": "Bill",
+      "page_number": 1,
+      "script": "latn",
+      "text": "Bill"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 104.0,
+        "x1": 133.0,
+        "y0": 344.0,
+        "y1": 359.0
+      },
+      "confidence": 1.0,
+      "direction": "ltr",
+      "normalized_text": "To:",
+      "page_number": 1,
+      "script": "latn",
+      "text": "To:"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 70.0,
+        "x1": 118.0,
+        "y0": 384.0,
+        "y1": 402.0
+      },
+      "confidence": 1.0,
+      "direction": "ltr",
+      "normalized_text": "Blue",
+      "page_number": 1,
+      "script": "latn",
+      "text": "Blue"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 124.0,
+        "x1": 213.0,
+        "y0": 384.0,
+        "y1": 402.0
+      },
+      "confidence": 1.0,
+      "direction": "ltr",
+      "normalized_text": "Harbour",
+      "page_number": 1,
+      "script": "latn",
+      "text": "Harbour"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 219.0,
+        "x1": 285.0,
+        "y0": 384.0,
+        "y1": 408.0
+      },
+      "confidence": 1.0,
+      "direction": "ltr",
+      "normalized_text": "Group",
+      "page_number": 1,
+      "script": "latn",
+      "text": "Group"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 70.0,
+        "x1": 162.0,
+        "y0": 451.0,
+        "y1": 469.0
+      },
+      "confidence": 1.0,
+      "direction": "ltr",
+      "normalized_text": "Description",
+      "page_number": 1,
+      "script": "latn",
+      "text": "Description"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 676.0,
+        "x1": 706.0,
+        "y0": 451.0,
+        "y1": 469.0
+      },
+      "confidence": 1.0,
+      "direction": "ltr",
+      "normalized_text": "Qty",
+      "page_number": 1,
+      "script": "latn",
+      "text": "Qty"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 813.0,
+        "x1": 847.0,
+        "y0": 451.0,
+        "y1": 465.0
+      },
+      "confidence": 1.0,
+      "direction": "ltr",
+      "normalized_text": "Unit",
+      "page_number": 1,
+      "script": "latn",
+      "text": "Unit"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 851.0,
+        "x1": 892.0,
+        "y0": 451.0,
+        "y1": 465.0
+      },
+      "confidence": 1.0,
+      "direction": "ltr",
+      "normalized_text": "Price",
+      "page_number": 1,
+      "script": "latn",
+      "text": "Price"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 1001.0,
+        "x1": 1032.0,
+        "y0": 451.0,
+        "y1": 465.0
+      },
+      "confidence": 1.0,
+      "direction": "ltr",
+      "normalized_text": "Tax",
+      "page_number": 1,
+      "script": "latn",
+      "text": "Tax"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 1105.0,
+        "x1": 1170.0,
+        "y0": 451.0,
+        "y1": 465.0
+      },
+      "confidence": 1.0,
+      "direction": "ltr",
+      "normalized_text": "Amount",
+      "page_number": 1,
+      "script": "latn",
+      "text": "Amount"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 70.0,
+        "x1": 107.0,
+        "y0": 500.0,
+        "y1": 515.0
+      },
+      "confidence": 1.0,
+      "direction": "ltr",
+      "normalized_text": "Site",
+      "page_number": 1,
+      "script": "latn",
+      "text": "Site"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 112.0,
+        "x1": 174.0,
+        "y0": 503.0,
+        "y1": 520.0
+      },
+      "confidence": 1.0,
+      "direction": "ltr",
+      "normalized_text": "survey",
+      "page_number": 1,
+      "script": "latn",
+      "text": "survey"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 694.0,
+        "x1": 706.0,
+        "y0": 500.0,
+        "y1": 515.0
+      },
+      "confidence": 1.0,
+      "direction": "ltr",
+      "normalized_text": "2",
+      "page_number": 1,
+      "script": "digit",
+      "text": "2"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 828.0,
+        "x1": 892.0,
+        "y0": 500.0,
+        "y1": 516.0
+      },
+      "confidence": 1.0,
+      "direction": "ltr",
+      "normalized_text": "172.00",
+      "page_number": 1,
+      "script": "digit",
+      "text": "172.00"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 992.0,
+        "x1": 1032.0,
+        "y0": 500.0,
+        "y1": 515.0
+      },
+      "confidence": 1.0,
+      "direction": "ltr",
+      "normalized_text": "0.00",
+      "page_number": 1,
+      "script": "digit",
+      "text": "0.00"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 1106.0,
+        "x1": 1170.0,
+        "y0": 500.0,
+        "y1": 515.0
+      },
+      "confidence": 1.0,
+      "direction": "ltr",
+      "normalized_text": "344.00",
+      "page_number": 1,
+      "script": "digit",
+      "text": "344.00"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 70.0,
+        "x1": 145.0,
+        "y0": 546.0,
+        "y1": 566.0
+      },
+      "confidence": 1.0,
+      "direction": "ltr",
+      "normalized_text": "Printing",
+      "page_number": 1,
+      "script": "latn",
+      "text": "Printing"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 150.0,
+        "x1": 185.0,
+        "y0": 546.0,
+        "y1": 561.0
+      },
+      "confidence": 1.0,
+      "direction": "ltr",
+      "normalized_text": "and",
+      "page_number": 1,
+      "script": "latn",
+      "text": "and"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 190.0,
+        "x1": 288.0,
+        "y0": 546.0,
+        "y1": 566.0
+      },
+      "confidence": 1.0,
+      "direction": "ltr",
+      "normalized_text": "stationery",
+      "page_number": 1,
+      "script": "latn",
+      "text": "stationery"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 694.0,
+        "x1": 706.0,
+        "y0": 546.0,
+        "y1": 562.0
+      },
+      "confidence": 1.0,
+      "direction": "ltr",
+      "normalized_text": "7",
+      "page_number": 1,
+      "script": "digit",
+      "text": "7"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 811.0,
+        "x1": 892.0,
+        "y0": 546.0,
+        "y1": 564.0
+      },
+      "confidence": 1.0,
+      "direction": "ltr",
+      "normalized_text": "1,002.00",
+      "page_number": 1,
+      "script": "digit",
+      "text": "1,002.00"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 992.0,
+        "x1": 1032.0,
+        "y0": 546.0,
+        "y1": 561.0
+      },
+      "confidence": 1.0,
+      "direction": "ltr",
+      "normalized_text": "0.00",
+      "page_number": 1,
+      "script": "digit",
+      "text": "0.00"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 1089.0,
+        "x1": 1170.0,
+        "y0": 546.0,
+        "y1": 564.0
+      },
+      "confidence": 1.0,
+      "direction": "ltr",
+      "normalized_text": "7,014.00",
+      "page_number": 1,
+      "script": "digit",
+      "text": "7,014.00"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 811.0,
+        "x1": 892.0,
+        "y0": 632.0,
+        "y1": 647.0
+      },
+      "confidence": 1.0,
+      "direction": "ltr",
+      "normalized_text": "Subtotal",
+      "page_number": 1,
+      "script": "latn",
+      "text": "Subtotal"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 1044.0,
+        "x1": 1084.0,
+        "y0": 632.0,
+        "y1": 647.0
+      },
+      "confidence": 1.0,
+      "direction": "ltr",
+      "normalized_text": "USD",
+      "page_number": 1,
+      "script": "latn",
+      "text": "USD"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 1089.0,
+        "x1": 1170.0,
+        "y0": 632.0,
+        "y1": 650.0
+      },
+      "confidence": 1.0,
+      "direction": "ltr",
+      "normalized_text": "7,358.00",
+      "page_number": 1,
+      "script": "digit",
+      "text": "7,358.00"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 853.0,
+        "x1": 892.0,
+        "y0": 670.0,
+        "y1": 685.0
+      },
+      "confidence": 1.0,
+      "direction": "ltr",
+      "normalized_text": "VAT",
+      "page_number": 1,
+      "script": "latn",
+      "text": "VAT"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 1085.0,
+        "x1": 1125.0,
+        "y0": 670.0,
+        "y1": 685.0
+      },
+      "confidence": 1.0,
+      "direction": "ltr",
+      "normalized_text": "USD",
+      "page_number": 1,
+      "script": "latn",
+      "text": "USD"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 1130.0,
+        "x1": 1170.0,
+        "y0": 670.0,
+        "y1": 685.0
+      },
+      "confidence": 1.0,
+      "direction": "ltr",
+      "normalized_text": "0.00",
+      "page_number": 1,
+      "script": "digit",
+      "text": "0.00"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 842.0,
+        "x1": 892.0,
+        "y0": 708.0,
+        "y1": 723.0
+      },
+      "confidence": 1.0,
+      "direction": "ltr",
+      "normalized_text": "Total",
+      "page_number": 1,
+      "script": "latn",
+      "text": "Total"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 1044.0,
+        "x1": 1084.0,
+        "y0": 708.0,
+        "y1": 723.0
+      },
+      "confidence": 1.0,
+      "direction": "ltr",
+      "normalized_text": "USD",
+      "page_number": 1,
+      "script": "latn",
+      "text": "USD"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 1089.0,
+        "x1": 1170.0,
+        "y0": 708.0,
+        "y1": 726.0
+      },
+      "confidence": 1.0,
+      "direction": "ltr",
+      "normalized_text": "7,358.00",
+      "page_number": 1,
+      "script": "digit",
+      "text": "7,358.00"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 70.0,
+        "x1": 155.0,
+        "y0": 786.0,
+        "y1": 806.0
+      },
+      "confidence": 1.0,
+      "direction": "ltr",
+      "normalized_text": "Payment",
+      "page_number": 1,
+      "script": "latn",
+      "text": "Payment"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 160.0,
+        "x1": 224.0,
+        "y0": 786.0,
+        "y1": 801.0
+      },
+      "confidence": 1.0,
+      "direction": "ltr",
+      "normalized_text": "Terms:",
+      "page_number": 1,
+      "script": "latn",
+      "text": "Terms:"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 236.0,
+        "x1": 271.0,
+        "y0": 786.0,
+        "y1": 801.0
+      },
+      "confidence": 1.0,
+      "direction": "ltr",
+      "normalized_text": "Net",
+      "page_number": 1,
+      "script": "latn",
+      "text": "Net"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 276.0,
+        "x1": 300.0,
+        "y0": 786.0,
+        "y1": 801.0
+      },
+      "confidence": 1.0,
+      "direction": "ltr",
+      "normalized_text": "45",
+      "page_number": 1,
+      "script": "digit",
+      "text": "45"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 305.0,
+        "x1": 349.0,
+        "y0": 786.0,
+        "y1": 806.0
+      },
+      "confidence": 1.0,
+      "direction": "ltr",
+      "normalized_text": "days",
+      "page_number": 1,
+      "script": "latn",
+      "text": "days"
+    }
+  ]
+}

@@ -1,0 +1,2041 @@
+{
+  "currency": "SAR",
+  "doc_id": "syn-000044",
+  "fields": {
+    "currency": {
+      "bbox": null,
+      "confidence": 1.0,
+      "extraction_method": "oracle",
+      "human_corrected_value": null,
+      "is_corrected": false,
+      "is_present": true,
+      "needs_review": false,
+      "normalized_value": "SAR",
+      "notes": [],
+      "page_number": 1,
+      "value": "SAR"
+    },
+    "customer_name": {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 978.0,
+        "x1": 1170.0,
+        "y0": 378.0,
+        "y1": 410.0
+      },
+      "confidence": 1.0,
+      "extraction_method": "oracle",
+      "human_corrected_value": null,
+      "is_corrected": false,
+      "is_present": true,
+      "needs_review": false,
+      "normalized_value": "شركة الحقل الزمردي",
+      "notes": [],
+      "page_number": 1,
+      "value": "شركة الحقل الزمردي"
+    },
+    "document_type": {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 671.0,
+        "x1": 1170.0,
+        "y0": 77.0,
+        "y1": 123.0
+      },
+      "confidence": 1.0,
+      "extraction_method": "oracle",
+      "human_corrected_value": null,
+      "is_corrected": false,
+      "is_present": true,
+      "needs_review": false,
+      "normalized_value": "tax_invoice",
+      "notes": [],
+      "page_number": 1,
+      "value": "TAX INVOICE"
+    },
+    "due_date": {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 70.0,
+        "x1": 182.0,
+        "y0": 234.0,
+        "y1": 255.0
+      },
+      "confidence": 1.0,
+      "extraction_method": "oracle",
+      "human_corrected_value": null,
+      "is_corrected": false,
+      "is_present": true,
+      "needs_review": false,
+      "normalized_value": "2026-02-14",
+      "notes": [],
+      "page_number": 1,
+      "value": "14/02/2026"
+    },
+    "extraction_confidence": 1.0,
+    "fields_needing_review": [],
+    "invoice_number": {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 70.0,
+        "x1": 243.0,
+        "y0": 159.0,
+        "y1": 176.0
+      },
+      "confidence": 1.0,
+      "extraction_method": "oracle",
+      "human_corrected_value": null,
+      "is_corrected": false,
+      "is_present": true,
+      "needs_review": false,
+      "normalized_value": "INV-2026-283118",
+      "notes": [],
+      "page_number": 1,
+      "value": "INV-2026-283118"
+    },
+    "issue_date": {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 70.0,
+        "x1": 182.0,
+        "y0": 196.0,
+        "y1": 217.0
+      },
+      "confidence": 1.0,
+      "extraction_method": "oracle",
+      "human_corrected_value": null,
+      "is_corrected": false,
+      "is_present": true,
+      "needs_review": false,
+      "normalized_value": "2026-01-15",
+      "notes": [],
+      "page_number": 1,
+      "value": "15/01/2026"
+    },
+    "language": "mixed",
+    "line_items": [
+      {
+        "description": {
+          "bbox": {
+            "page_height": 1754,
+            "page_width": 1240,
+            "x0": 1084.0,
+            "x1": 1170.0,
+            "y0": 495.0,
+            "y1": 524.0
+          },
+          "confidence": 1.0,
+          "extraction_method": "oracle",
+          "human_corrected_value": null,
+          "is_corrected": false,
+          "is_present": true,
+          "needs_review": false,
+          "normalized_value": "مسح الموقع",
+          "notes": [],
+          "page_number": 1,
+          "value": "مسح الموقع"
+        },
+        "quantity": {
+          "bbox": {
+            "page_height": 1754,
+            "page_width": 1240,
+            "x0": 608.0,
+            "x1": 620.0,
+            "y0": 496.0,
+            "y1": 511.0
+          },
+          "confidence": 1.0,
+          "extraction_method": "oracle",
+          "human_corrected_value": null,
+          "is_corrected": false,
+          "is_present": true,
+          "needs_review": false,
+          "normalized_value": "4",
+          "notes": [],
+          "page_number": 1,
+          "value": "4"
+        },
+        "row_index": 0,
+        "tax": {
+          "bbox": {
+            "page_height": 1754,
+            "page_width": 1240,
+            "x0": 261.0,
+            "x1": 328.0,
+            "y0": 496.0,
+            "y1": 512.0
+          },
+          "confidence": 1.0,
+          "extraction_method": "oracle",
+          "human_corrected_value": null,
+          "is_corrected": false,
+          "is_present": true,
+          "needs_review": false,
+          "normalized_value": "414.90",
+          "notes": [],
+          "page_number": 1,
+          "value": "414.90"
+        },
+        "total": {
+          "bbox": {
+            "page_height": 1754,
+            "page_width": 1240,
+            "x0": 105.0,
+            "x1": 188.0,
+            "y0": 496.0,
+            "y1": 514.0
+          },
+          "confidence": 1.0,
+          "extraction_method": "oracle",
+          "human_corrected_value": null,
+          "is_corrected": false,
+          "is_present": true,
+          "needs_review": false,
+          "normalized_value": "2766.00",
+          "notes": [],
+          "page_number": 1,
+          "value": "2,766.00"
+        },
+        "unit_price": {
+          "bbox": {
+            "page_height": 1754,
+            "page_width": 1240,
+            "x0": 447.0,
+            "x1": 514.0,
+            "y0": 495.0,
+            "y1": 512.0
+          },
+          "confidence": 1.0,
+          "extraction_method": "oracle",
+          "human_corrected_value": null,
+          "is_corrected": false,
+          "is_present": true,
+          "needs_review": false,
+          "normalized_value": "691.50",
+          "notes": [],
+          "page_number": 1,
+          "value": "691.50"
+        }
+      },
+      {
+        "description": {
+          "bbox": {
+            "page_height": 1754,
+            "page_width": 1240,
+            "x0": 1044.0,
+            "x1": 1170.0,
+            "y0": 540.0,
+            "y1": 563.0
+          },
+          "confidence": 1.0,
+          "extraction_method": "oracle",
+          "human_corrected_value": null,
+          "is_corrected": false,
+          "is_present": true,
+          "needs_review": false,
+          "normalized_value": "خدمات استشارية",
+          "notes": [],
+          "page_number": 1,
+          "value": "خدمات استشارية"
+        },
+        "quantity": {
+          "bbox": {
+            "page_height": 1754,
+            "page_width": 1240,
+            "x0": 596.0,
+            "x1": 620.0,
+            "y0": 542.0,
+            "y1": 557.0
+          },
+          "confidence": 1.0,
+          "extraction_method": "oracle",
+          "human_corrected_value": null,
+          "is_corrected": false,
+          "is_present": true,
+          "needs_review": false,
+          "normalized_value": "23",
+          "notes": [],
+          "page_number": 1,
+          "value": "23"
+        },
+        "row_index": 1,
+        "tax": {
+          "bbox": {
+            "page_height": 1754,
+            "page_width": 1240,
+            "x0": 245.0,
+            "x1": 328.0,
+            "y0": 542.0,
+            "y1": 560.0
+          },
+          "confidence": 1.0,
+          "extraction_method": "oracle",
+          "human_corrected_value": null,
+          "is_corrected": false,
+          "is_present": true,
+          "needs_review": false,
+          "normalized_value": "9130.43",
+          "notes": [],
+          "page_number": 1,
+          "value": "9,130.43"
+        },
+        "total": {
+          "bbox": {
+            "page_height": 1754,
+            "page_width": 1240,
+            "x0": 93.0,
+            "x1": 188.0,
+            "y0": 541.0,
+            "y1": 560.0
+          },
+          "confidence": 1.0,
+          "extraction_method": "oracle",
+          "human_corrected_value": null,
+          "is_corrected": false,
+          "is_present": true,
+          "needs_review": false,
+          "normalized_value": "60869.50",
+          "notes": [],
+          "page_number": 1,
+          "value": "60,869.50"
+        },
+        "unit_price": {
+          "bbox": {
+            "page_height": 1754,
+            "page_width": 1240,
+            "x0": 431.0,
+            "x1": 514.0,
+            "y0": 541.0,
+            "y1": 560.0
+          },
+          "confidence": 1.0,
+          "extraction_method": "oracle",
+          "human_corrected_value": null,
+          "is_corrected": false,
+          "is_present": true,
+          "needs_review": false,
+          "normalized_value": "2646.50",
+          "notes": [],
+          "page_number": 1,
+          "value": "2,646.50"
+        }
+      }
+    ],
+    "ocr_provider": "oracle",
+    "page_count": 1,
+    "payment_terms": {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 755.0,
+        "x1": 908.0,
+        "y0": 780.0,
+        "y1": 809.0
+      },
+      "confidence": 1.0,
+      "extraction_method": "oracle",
+      "human_corrected_value": null,
+      "is_corrected": false,
+      "is_present": true,
+      "needs_review": false,
+      "normalized_value": "مستحق عند الاستلام",
+      "notes": [],
+      "page_number": 1,
+      "value": "مستحق عند الاستلام"
+    },
+    "pipeline_version": "synthetic",
+    "purchase_order_number": {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 70.0,
+        "x1": 210.0,
+        "y0": 273.0,
+        "y1": 289.0
+      },
+      "confidence": 1.0,
+      "extraction_method": "oracle",
+      "human_corrected_value": null,
+      "is_corrected": false,
+      "is_present": true,
+      "needs_review": false,
+      "normalized_value": "PO-2026-5168",
+      "notes": [],
+      "page_number": 1,
+      "value": "PO-2026-5168"
+    },
+    "review_status": "not_reviewed",
+    "subtotal": {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 50.0,
+        "x1": 188.0,
+        "y0": 627.0,
+        "y1": 646.0
+      },
+      "confidence": 1.0,
+      "extraction_method": "oracle",
+      "human_corrected_value": null,
+      "is_corrected": false,
+      "is_present": true,
+      "needs_review": false,
+      "normalized_value": "63635.50",
+      "notes": [],
+      "page_number": 1,
+      "value": "63,635.50"
+    },
+    "total_amount": {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 50.0,
+        "x1": 188.0,
+        "y0": 703.0,
+        "y1": 722.0
+      },
+      "confidence": 1.0,
+      "extraction_method": "oracle",
+      "human_corrected_value": null,
+      "is_corrected": false,
+      "is_present": true,
+      "needs_review": false,
+      "normalized_value": "73180.83",
+      "notes": [],
+      "page_number": 1,
+      "value": "73,180.83"
+    },
+    "vat_amount": {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 62.0,
+        "x1": 188.0,
+        "y0": 665.0,
+        "y1": 684.0
+      },
+      "confidence": 1.0,
+      "extraction_method": "oracle",
+      "human_corrected_value": null,
+      "is_corrected": false,
+      "is_present": true,
+      "needs_review": false,
+      "normalized_value": "9545.33",
+      "notes": [],
+      "page_number": 1,
+      "value": "9,545.33"
+    },
+    "vendor_address": {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 1011.0,
+        "x1": 1170.0,
+        "y0": 191.0,
+        "y1": 222.0
+      },
+      "confidence": 1.0,
+      "extraction_method": "oracle",
+      "human_corrected_value": null,
+      "is_corrected": false,
+      "is_present": true,
+      "needs_review": false,
+      "normalized_value": "طريق الملك فهد، أبوظبي",
+      "notes": [],
+      "page_number": 1,
+      "value": "طريق الملك فهد، أبوظبي"
+    },
+    "vendor_name": {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 985.0,
+        "x1": 1170.0,
+        "y0": 154.0,
+        "y1": 195.0
+      },
+      "confidence": 1.0,
+      "extraction_method": "oracle",
+      "human_corrected_value": null,
+      "is_corrected": false,
+      "is_present": true,
+      "needs_review": false,
+      "normalized_value": "أفق الخليج للتوريدات",
+      "notes": [],
+      "page_number": 1,
+      "value": "أفق الخليج للتوريدات"
+    },
+    "vendor_tax_registration_number": {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 815.0,
+        "x1": 995.0,
+        "y0": 235.0,
+        "y1": 251.0
+      },
+      "confidence": 1.0,
+      "extraction_method": "oracle",
+      "human_corrected_value": null,
+      "is_corrected": false,
+      "is_present": true,
+      "needs_review": false,
+      "normalized_value": "365515492181913",
+      "notes": [],
+      "page_number": 1,
+      "value": "365515492181913"
+    }
+  },
+  "font": "Amiri-Regular.ttf",
+  "language": "mixed",
+  "page_size": [
+    1240,
+    1754
+  ],
+  "schema_version": "1.0",
+  "seed": 44,
+  "template": "two_column_header_v1",
+  "tokens": [
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 871.0,
+        "x1": 955.0,
+        "y0": 80.0,
+        "y1": 111.0
+      },
+      "confidence": 1.0,
+      "direction": "ltr",
+      "normalized_text": "TAX",
+      "page_number": 1,
+      "script": "latn",
+      "text": "TAX"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 967.0,
+        "x1": 1142.0,
+        "y0": 80.0,
+        "y1": 111.0
+      },
+      "confidence": 1.0,
+      "direction": "ltr",
+      "normalized_text": "INVOICE",
+      "page_number": 1,
+      "script": "latn",
+      "text": "INVOICE"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 1155.0,
+        "x1": 1170.0,
+        "y0": 78.0,
+        "y1": 118.0
+      },
+      "confidence": 1.0,
+      "direction": "ltr",
+      "normalized_text": "/",
+      "page_number": 1,
+      "script": "other",
+      "text": "/"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 777.0,
+        "x1": 858.0,
+        "y0": 77.0,
+        "y1": 123.0
+      },
+      "confidence": 1.0,
+      "direction": "rtl",
+      "normalized_text": "فاتورة",
+      "page_number": 1,
+      "script": "arab",
+      "text": "فاتورة"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 671.0,
+        "x1": 764.0,
+        "y0": 82.0,
+        "y1": 123.0
+      },
+      "confidence": 1.0,
+      "direction": "rtl",
+      "normalized_text": "ضريبية",
+      "page_number": 1,
+      "script": "arab",
+      "text": "ضريبية"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 1140.0,
+        "x1": 1170.0,
+        "y0": 154.0,
+        "y1": 187.0
+      },
+      "confidence": 1.0,
+      "direction": "rtl",
+      "normalized_text": "أفق",
+      "page_number": 1,
+      "script": "arab",
+      "text": "أفق"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 1076.0,
+        "x1": 1132.0,
+        "y0": 161.0,
+        "y1": 195.0
+      },
+      "confidence": 1.0,
+      "direction": "rtl",
+      "normalized_text": "الخليج",
+      "page_number": 1,
+      "script": "arab",
+      "text": "الخليج"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 985.0,
+        "x1": 1068.0,
+        "y0": 161.0,
+        "y1": 188.0
+      },
+      "confidence": 1.0,
+      "direction": "rtl",
+      "normalized_text": "للتوريدات",
+      "page_number": 1,
+      "script": "arab",
+      "text": "للتوريدات"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 1136.0,
+        "x1": 1170.0,
+        "y0": 196.0,
+        "y1": 216.0
+      },
+      "confidence": 1.0,
+      "direction": "rtl",
+      "normalized_text": "طريق",
+      "page_number": 1,
+      "script": "arab",
+      "text": "طريق"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 1094.0,
+        "x1": 1130.0,
+        "y0": 195.0,
+        "y1": 211.0
+      },
+      "confidence": 1.0,
+      "direction": "rtl",
+      "normalized_text": "الملك",
+      "page_number": 1,
+      "script": "arab",
+      "text": "الملك"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 1059.0,
+        "x1": 1088.0,
+        "y0": 197.0,
+        "y1": 214.0
+      },
+      "confidence": 1.0,
+      "direction": "rtl",
+      "normalized_text": "فهد,",
+      "page_number": 1,
+      "script": "arab",
+      "text": "فهد،"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 1011.0,
+        "x1": 1053.0,
+        "y0": 191.0,
+        "y1": 222.0
+      },
+      "confidence": 1.0,
+      "direction": "rtl",
+      "normalized_text": "أبوظبي",
+      "page_number": 1,
+      "script": "arab",
+      "text": "أبوظبي"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 1113.0,
+        "x1": 1156.0,
+        "y0": 235.0,
+        "y1": 252.0
+      },
+      "confidence": 1.0,
+      "direction": "ltr",
+      "normalized_text": "TRN",
+      "page_number": 1,
+      "script": "latn",
+      "text": "TRN"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 1162.0,
+        "x1": 1170.0,
+        "y0": 234.0,
+        "y1": 255.0
+      },
+      "confidence": 1.0,
+      "direction": "ltr",
+      "normalized_text": "/",
+      "page_number": 1,
+      "script": "other",
+      "text": "/"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 1072.0,
+        "x1": 1107.0,
+        "y0": 235.0,
+        "y1": 264.0
+      },
+      "confidence": 1.0,
+      "direction": "rtl",
+      "normalized_text": "الرقم",
+      "page_number": 1,
+      "script": "arab",
+      "text": "الرقم"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 1007.0,
+        "x1": 1066.0,
+        "y0": 235.0,
+        "y1": 264.0
+      },
+      "confidence": 1.0,
+      "direction": "rtl",
+      "normalized_text": "الضريبي:",
+      "page_number": 1,
+      "script": "arab",
+      "text": "الضريبي:"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 815.0,
+        "x1": 995.0,
+        "y0": 235.0,
+        "y1": 251.0
+      },
+      "confidence": 1.0,
+      "direction": "ltr",
+      "normalized_text": "365515492181913",
+      "page_number": 1,
+      "script": "digit",
+      "text": "365515492181913"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 349.0,
+        "x1": 413.0,
+        "y0": 159.0,
+        "y1": 175.0
+      },
+      "confidence": 1.0,
+      "direction": "ltr",
+      "normalized_text": "Invoice",
+      "page_number": 1,
+      "script": "latn",
+      "text": "Invoice"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 419.0,
+        "x1": 453.0,
+        "y0": 159.0,
+        "y1": 176.0
+      },
+      "confidence": 1.0,
+      "direction": "ltr",
+      "normalized_text": "No.",
+      "page_number": 1,
+      "script": "latn",
+      "text": "No."
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 459.0,
+        "x1": 467.0,
+        "y0": 158.0,
+        "y1": 179.0
+      },
+      "confidence": 1.0,
+      "direction": "ltr",
+      "normalized_text": "/",
+      "page_number": 1,
+      "script": "other",
+      "text": "/"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 316.0,
+        "x1": 343.0,
+        "y0": 160.0,
+        "y1": 188.0
+      },
+      "confidence": 1.0,
+      "direction": "rtl",
+      "normalized_text": "رقم",
+      "page_number": 1,
+      "script": "arab",
+      "text": "رقم"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 255.0,
+        "x1": 310.0,
+        "y0": 158.0,
+        "y1": 181.0
+      },
+      "confidence": 1.0,
+      "direction": "rtl",
+      "normalized_text": "الفاتورة:",
+      "page_number": 1,
+      "script": "arab",
+      "text": "الفاتورة:"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 70.0,
+        "x1": 243.0,
+        "y0": 159.0,
+        "y1": 176.0
+      },
+      "confidence": 1.0,
+      "direction": "ltr",
+      "normalized_text": "INV-2026-283118",
+      "page_number": 1,
+      "script": "latn",
+      "text": "INV-2026-283118"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 304.0,
+        "x1": 348.0,
+        "y0": 197.0,
+        "y1": 214.0
+      },
+      "confidence": 1.0,
+      "direction": "ltr",
+      "normalized_text": "Issue",
+      "page_number": 1,
+      "script": "latn",
+      "text": "Issue"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 354.0,
+        "x1": 396.0,
+        "y0": 197.0,
+        "y1": 213.0
+      },
+      "confidence": 1.0,
+      "direction": "ltr",
+      "normalized_text": "Date",
+      "page_number": 1,
+      "script": "latn",
+      "text": "Date"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 402.0,
+        "x1": 410.0,
+        "y0": 196.0,
+        "y1": 217.0
+      },
+      "confidence": 1.0,
+      "direction": "ltr",
+      "normalized_text": "/",
+      "page_number": 1,
+      "script": "other",
+      "text": "/"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 262.0,
+        "x1": 299.0,
+        "y0": 196.0,
+        "y1": 225.0
+      },
+      "confidence": 1.0,
+      "direction": "rtl",
+      "normalized_text": "تاريخ",
+      "page_number": 1,
+      "script": "arab",
+      "text": "تاريخ"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 194.0,
+        "x1": 256.0,
+        "y0": 196.0,
+        "y1": 222.0
+      },
+      "confidence": 1.0,
+      "direction": "rtl",
+      "normalized_text": "الإصدار:",
+      "page_number": 1,
+      "script": "arab",
+      "text": "الإصدار:"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 70.0,
+        "x1": 182.0,
+        "y0": 196.0,
+        "y1": 217.0
+      },
+      "confidence": 1.0,
+      "direction": "ltr",
+      "normalized_text": "15/01/2026",
+      "page_number": 1,
+      "script": "digit",
+      "text": "15/01/2026"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 324.0,
+        "x1": 361.0,
+        "y0": 235.0,
+        "y1": 252.0
+      },
+      "confidence": 1.0,
+      "direction": "ltr",
+      "normalized_text": "Due",
+      "page_number": 1,
+      "script": "latn",
+      "text": "Due"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 367.0,
+        "x1": 409.0,
+        "y0": 235.0,
+        "y1": 251.0
+      },
+      "confidence": 1.0,
+      "direction": "ltr",
+      "normalized_text": "Date",
+      "page_number": 1,
+      "script": "latn",
+      "text": "Date"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 415.0,
+        "x1": 423.0,
+        "y0": 234.0,
+        "y1": 255.0
+      },
+      "confidence": 1.0,
+      "direction": "ltr",
+      "normalized_text": "/",
+      "page_number": 1,
+      "script": "other",
+      "text": "/"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 282.0,
+        "x1": 319.0,
+        "y0": 234.0,
+        "y1": 263.0
+      },
+      "confidence": 1.0,
+      "direction": "rtl",
+      "normalized_text": "تاريخ",
+      "page_number": 1,
+      "script": "arab",
+      "text": "تاريخ"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 194.0,
+        "x1": 276.0,
+        "y0": 234.0,
+        "y1": 255.0
+      },
+      "confidence": 1.0,
+      "direction": "rtl",
+      "normalized_text": "الاستحقاق:",
+      "page_number": 1,
+      "script": "arab",
+      "text": "الاستحقاق:"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 70.0,
+        "x1": 182.0,
+        "y0": 234.0,
+        "y1": 255.0
+      },
+      "confidence": 1.0,
+      "direction": "ltr",
+      "normalized_text": "14/02/2026",
+      "page_number": 1,
+      "script": "digit",
+      "text": "14/02/2026"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 336.0,
+        "x1": 364.0,
+        "y0": 273.0,
+        "y1": 289.0
+      },
+      "confidence": 1.0,
+      "direction": "ltr",
+      "normalized_text": "PO",
+      "page_number": 1,
+      "script": "latn",
+      "text": "PO"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 370.0,
+        "x1": 442.0,
+        "y0": 272.0,
+        "y1": 290.0
+      },
+      "confidence": 1.0,
+      "direction": "ltr",
+      "normalized_text": "Number",
+      "page_number": 1,
+      "script": "latn",
+      "text": "Number"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 448.0,
+        "x1": 456.0,
+        "y0": 272.0,
+        "y1": 293.0
+      },
+      "confidence": 1.0,
+      "direction": "ltr",
+      "normalized_text": "/",
+      "page_number": 1,
+      "script": "other",
+      "text": "/"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 303.0,
+        "x1": 330.0,
+        "y0": 274.0,
+        "y1": 302.0
+      },
+      "confidence": 1.0,
+      "direction": "rtl",
+      "normalized_text": "رقم",
+      "page_number": 1,
+      "script": "arab",
+      "text": "رقم"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 273.0,
+        "x1": 298.0,
+        "y0": 266.0,
+        "y1": 296.0
+      },
+      "confidence": 1.0,
+      "direction": "rtl",
+      "normalized_text": "أمر",
+      "page_number": 1,
+      "script": "arab",
+      "text": "أمر"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 222.0,
+        "x1": 269.0,
+        "y0": 273.0,
+        "y1": 296.0
+      },
+      "confidence": 1.0,
+      "direction": "rtl",
+      "normalized_text": "الشراء:",
+      "page_number": 1,
+      "script": "arab",
+      "text": "الشراء:"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 70.0,
+        "x1": 210.0,
+        "y0": 273.0,
+        "y1": 289.0
+      },
+      "confidence": 1.0,
+      "direction": "ltr",
+      "normalized_text": "PO-2026-5168",
+      "page_number": 1,
+      "script": "latn",
+      "text": "PO-2026-5168"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 1094.0,
+        "x1": 1125.0,
+        "y0": 338.0,
+        "y1": 355.0
+      },
+      "confidence": 1.0,
+      "direction": "ltr",
+      "normalized_text": "Bill",
+      "page_number": 1,
+      "script": "latn",
+      "text": "Bill"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 1131.0,
+        "x1": 1156.0,
+        "y0": 339.0,
+        "y1": 355.0
+      },
+      "confidence": 1.0,
+      "direction": "ltr",
+      "normalized_text": "To",
+      "page_number": 1,
+      "script": "latn",
+      "text": "To"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 1162.0,
+        "x1": 1170.0,
+        "y0": 338.0,
+        "y1": 359.0
+      },
+      "confidence": 1.0,
+      "direction": "ltr",
+      "normalized_text": "/",
+      "page_number": 1,
+      "script": "other",
+      "text": "/"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 1048.0,
+        "x1": 1088.0,
+        "y0": 338.0,
+        "y1": 361.0
+      },
+      "confidence": 1.0,
+      "direction": "rtl",
+      "normalized_text": "فاتورة",
+      "page_number": 1,
+      "script": "arab",
+      "text": "فاتورة"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 1016.0,
+        "x1": 1044.0,
+        "y0": 339.0,
+        "y1": 363.0
+      },
+      "confidence": 1.0,
+      "direction": "rtl",
+      "normalized_text": "إلى:",
+      "page_number": 1,
+      "script": "arab",
+      "text": "إلى:"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 1119.0,
+        "x1": 1170.0,
+        "y0": 378.0,
+        "y1": 406.0
+      },
+      "confidence": 1.0,
+      "direction": "rtl",
+      "normalized_text": "شركة",
+      "page_number": 1,
+      "script": "arab",
+      "text": "شركة"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 1057.0,
+        "x1": 1111.0,
+        "y0": 379.0,
+        "y1": 407.0
+      },
+      "confidence": 1.0,
+      "direction": "rtl",
+      "normalized_text": "الحقل",
+      "page_number": 1,
+      "script": "arab",
+      "text": "الحقل"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 978.0,
+        "x1": 1049.0,
+        "y0": 379.0,
+        "y1": 410.0
+      },
+      "confidence": 1.0,
+      "direction": "rtl",
+      "normalized_text": "الزمردي",
+      "page_number": 1,
+      "script": "arab",
+      "text": "الزمردي"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 1123.0,
+        "x1": 1170.0,
+        "y0": 448.0,
+        "y1": 468.0
+      },
+      "confidence": 1.0,
+      "direction": "rtl",
+      "normalized_text": "الوصف",
+      "page_number": 1,
+      "script": "arab",
+      "text": "الوصف"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 578.0,
+        "x1": 620.0,
+        "y0": 447.0,
+        "y1": 467.0
+      },
+      "confidence": 1.0,
+      "direction": "rtl",
+      "normalized_text": "الكمية",
+      "page_number": 1,
+      "script": "arab",
+      "text": "الكمية"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 487.0,
+        "x1": 514.0,
+        "y0": 455.0,
+        "y1": 468.0
+      },
+      "confidence": 1.0,
+      "direction": "rtl",
+      "normalized_text": "سعر",
+      "page_number": 1,
+      "script": "arab",
+      "text": "سعر"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 440.0,
+        "x1": 483.0,
+        "y0": 448.0,
+        "y1": 468.0
+      },
+      "confidence": 1.0,
+      "direction": "rtl",
+      "normalized_text": "الوحدة",
+      "page_number": 1,
+      "script": "arab",
+      "text": "الوحدة"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 282.0,
+        "x1": 328.0,
+        "y0": 448.0,
+        "y1": 468.0
+      },
+      "confidence": 1.0,
+      "direction": "rtl",
+      "normalized_text": "الضريبة",
+      "page_number": 1,
+      "script": "arab",
+      "text": "الضريبة"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 153.0,
+        "x1": 188.0,
+        "y0": 448.0,
+        "y1": 473.0
+      },
+      "confidence": 1.0,
+      "direction": "rtl",
+      "normalized_text": "المبلغ",
+      "page_number": 1,
+      "script": "arab",
+      "text": "المبلغ"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 1134.0,
+        "x1": 1170.0,
+        "y0": 504.0,
+        "y1": 523.0
+      },
+      "confidence": 1.0,
+      "direction": "rtl",
+      "normalized_text": "مسح",
+      "page_number": 1,
+      "script": "arab",
+      "text": "مسح"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 1084.0,
+        "x1": 1128.0,
+        "y0": 495.0,
+        "y1": 524.0
+      },
+      "confidence": 1.0,
+      "direction": "rtl",
+      "normalized_text": "الموقع",
+      "page_number": 1,
+      "script": "arab",
+      "text": "الموقع"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 608.0,
+        "x1": 620.0,
+        "y0": 496.0,
+        "y1": 511.0
+      },
+      "confidence": 1.0,
+      "direction": "ltr",
+      "normalized_text": "4",
+      "page_number": 1,
+      "script": "digit",
+      "text": "4"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 447.0,
+        "x1": 514.0,
+        "y0": 495.0,
+        "y1": 512.0
+      },
+      "confidence": 1.0,
+      "direction": "ltr",
+      "normalized_text": "691.50",
+      "page_number": 1,
+      "script": "digit",
+      "text": "691.50"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 261.0,
+        "x1": 328.0,
+        "y0": 496.0,
+        "y1": 512.0
+      },
+      "confidence": 1.0,
+      "direction": "ltr",
+      "normalized_text": "414.90",
+      "page_number": 1,
+      "script": "digit",
+      "text": "414.90"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 105.0,
+        "x1": 188.0,
+        "y0": 496.0,
+        "y1": 514.0
+      },
+      "confidence": 1.0,
+      "direction": "ltr",
+      "normalized_text": "2,766.00",
+      "page_number": 1,
+      "script": "digit",
+      "text": "2,766.00"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 1112.0,
+        "x1": 1170.0,
+        "y0": 540.0,
+        "y1": 557.0
+      },
+      "confidence": 1.0,
+      "direction": "rtl",
+      "normalized_text": "خدمات",
+      "page_number": 1,
+      "script": "arab",
+      "text": "خدمات"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 1044.0,
+        "x1": 1106.0,
+        "y0": 540.0,
+        "y1": 563.0
+      },
+      "confidence": 1.0,
+      "direction": "rtl",
+      "normalized_text": "استشارية",
+      "page_number": 1,
+      "script": "arab",
+      "text": "استشارية"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 596.0,
+        "x1": 620.0,
+        "y0": 542.0,
+        "y1": 557.0
+      },
+      "confidence": 1.0,
+      "direction": "ltr",
+      "normalized_text": "23",
+      "page_number": 1,
+      "script": "digit",
+      "text": "23"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 431.0,
+        "x1": 514.0,
+        "y0": 541.0,
+        "y1": 560.0
+      },
+      "confidence": 1.0,
+      "direction": "ltr",
+      "normalized_text": "2,646.50",
+      "page_number": 1,
+      "script": "digit",
+      "text": "2,646.50"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 245.0,
+        "x1": 328.0,
+        "y0": 542.0,
+        "y1": 560.0
+      },
+      "confidence": 1.0,
+      "direction": "ltr",
+      "normalized_text": "9,130.43",
+      "page_number": 1,
+      "script": "digit",
+      "text": "9,130.43"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 93.0,
+        "x1": 188.0,
+        "y0": 541.0,
+        "y1": 560.0
+      },
+      "confidence": 1.0,
+      "direction": "ltr",
+      "normalized_text": "60,869.50",
+      "page_number": 1,
+      "script": "digit",
+      "text": "60,869.50"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 425.0,
+        "x1": 500.0,
+        "y0": 626.0,
+        "y1": 644.0
+      },
+      "confidence": 1.0,
+      "direction": "ltr",
+      "normalized_text": "Subtotal",
+      "page_number": 1,
+      "script": "latn",
+      "text": "Subtotal"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 506.0,
+        "x1": 514.0,
+        "y0": 626.0,
+        "y1": 647.0
+      },
+      "confidence": 1.0,
+      "direction": "ltr",
+      "normalized_text": "/",
+      "page_number": 1,
+      "script": "other",
+      "text": "/"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 357.0,
+        "x1": 419.0,
+        "y0": 627.0,
+        "y1": 654.0
+      },
+      "confidence": 1.0,
+      "direction": "rtl",
+      "normalized_text": "المجموع",
+      "page_number": 1,
+      "script": "arab",
+      "text": "المجموع"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 302.0,
+        "x1": 351.0,
+        "y0": 627.0,
+        "y1": 656.0
+      },
+      "confidence": 1.0,
+      "direction": "rtl",
+      "normalized_text": "الفرعي",
+      "page_number": 1,
+      "script": "arab",
+      "text": "الفرعي"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 50.0,
+        "x1": 89.0,
+        "y0": 627.0,
+        "y1": 644.0
+      },
+      "confidence": 1.0,
+      "direction": "ltr",
+      "normalized_text": "SAR",
+      "page_number": 1,
+      "script": "latn",
+      "text": "SAR"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 93.0,
+        "x1": 188.0,
+        "y0": 627.0,
+        "y1": 646.0
+      },
+      "confidence": 1.0,
+      "direction": "ltr",
+      "normalized_text": "63,635.50",
+      "page_number": 1,
+      "script": "digit",
+      "text": "63,635.50"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 459.0,
+        "x1": 500.0,
+        "y0": 665.0,
+        "y1": 682.0
+      },
+      "confidence": 1.0,
+      "direction": "ltr",
+      "normalized_text": "VAT",
+      "page_number": 1,
+      "script": "latn",
+      "text": "VAT"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 506.0,
+        "x1": 514.0,
+        "y0": 664.0,
+        "y1": 685.0
+      },
+      "confidence": 1.0,
+      "direction": "ltr",
+      "normalized_text": "/",
+      "page_number": 1,
+      "script": "other",
+      "text": "/"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 413.0,
+        "x1": 453.0,
+        "y0": 667.0,
+        "y1": 688.0
+      },
+      "confidence": 1.0,
+      "direction": "rtl",
+      "normalized_text": "ضريبة",
+      "page_number": 1,
+      "script": "arab",
+      "text": "ضريبة"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 367.0,
+        "x1": 407.0,
+        "y0": 665.0,
+        "y1": 686.0
+      },
+      "confidence": 1.0,
+      "direction": "rtl",
+      "normalized_text": "القيمة",
+      "page_number": 1,
+      "script": "arab",
+      "text": "القيمة"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 307.0,
+        "x1": 361.0,
+        "y0": 664.0,
+        "y1": 683.0
+      },
+      "confidence": 1.0,
+      "direction": "rtl",
+      "normalized_text": "المضافة",
+      "page_number": 1,
+      "script": "arab",
+      "text": "المضافة"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 242.0,
+        "x1": 301.0,
+        "y0": 664.0,
+        "y1": 690.0
+      },
+      "confidence": 1.0,
+      "direction": "ltr",
+      "normalized_text": "(15%)",
+      "page_number": 1,
+      "script": "digit",
+      "text": "(15%)"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 62.0,
+        "x1": 101.0,
+        "y0": 665.0,
+        "y1": 682.0
+      },
+      "confidence": 1.0,
+      "direction": "ltr",
+      "normalized_text": "SAR",
+      "page_number": 1,
+      "script": "latn",
+      "text": "SAR"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 105.0,
+        "x1": 188.0,
+        "y0": 665.0,
+        "y1": 684.0
+      },
+      "confidence": 1.0,
+      "direction": "ltr",
+      "normalized_text": "9,545.33",
+      "page_number": 1,
+      "script": "digit",
+      "text": "9,545.33"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 452.0,
+        "x1": 500.0,
+        "y0": 702.0,
+        "y1": 719.0
+      },
+      "confidence": 1.0,
+      "direction": "ltr",
+      "normalized_text": "Total",
+      "page_number": 1,
+      "script": "latn",
+      "text": "Total"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 506.0,
+        "x1": 514.0,
+        "y0": 702.0,
+        "y1": 723.0
+      },
+      "confidence": 1.0,
+      "direction": "ltr",
+      "normalized_text": "/",
+      "page_number": 1,
+      "script": "other",
+      "text": "/"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 384.0,
+        "x1": 446.0,
+        "y0": 703.0,
+        "y1": 730.0
+      },
+      "confidence": 1.0,
+      "direction": "rtl",
+      "normalized_text": "المجموع",
+      "page_number": 1,
+      "script": "arab",
+      "text": "المجموع"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 338.0,
+        "x1": 378.0,
+        "y0": 701.0,
+        "y1": 732.0
+      },
+      "confidence": 1.0,
+      "direction": "rtl",
+      "normalized_text": "الكلي",
+      "page_number": 1,
+      "script": "arab",
+      "text": "الكلي"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 50.0,
+        "x1": 89.0,
+        "y0": 703.0,
+        "y1": 720.0
+      },
+      "confidence": 1.0,
+      "direction": "ltr",
+      "normalized_text": "SAR",
+      "page_number": 1,
+      "script": "latn",
+      "text": "SAR"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 93.0,
+        "x1": 188.0,
+        "y0": 704.0,
+        "y1": 722.0
+      },
+      "confidence": 1.0,
+      "direction": "ltr",
+      "normalized_text": "73,180.83",
+      "page_number": 1,
+      "script": "digit",
+      "text": "73,180.83"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 1019.0,
+        "x1": 1095.0,
+        "y0": 781.0,
+        "y1": 802.0
+      },
+      "confidence": 1.0,
+      "direction": "ltr",
+      "normalized_text": "Payment",
+      "page_number": 1,
+      "script": "latn",
+      "text": "Payment"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 1101.0,
+        "x1": 1156.0,
+        "y0": 781.0,
+        "y1": 797.0
+      },
+      "confidence": 1.0,
+      "direction": "ltr",
+      "normalized_text": "Terms",
+      "page_number": 1,
+      "script": "latn",
+      "text": "Terms"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 1162.0,
+        "x1": 1170.0,
+        "y0": 780.0,
+        "y1": 801.0
+      },
+      "confidence": 1.0,
+      "direction": "ltr",
+      "normalized_text": "/",
+      "page_number": 1,
+      "script": "other",
+      "text": "/"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 966.0,
+        "x1": 1013.0,
+        "y0": 781.0,
+        "y1": 804.0
+      },
+      "confidence": 1.0,
+      "direction": "rtl",
+      "normalized_text": "شروط",
+      "page_number": 1,
+      "script": "arab",
+      "text": "شروط"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 920.0,
+        "x1": 960.0,
+        "y0": 781.0,
+        "y1": 810.0
+      },
+      "confidence": 1.0,
+      "direction": "rtl",
+      "normalized_text": "الدفع:",
+      "page_number": 1,
+      "script": "arab",
+      "text": "الدفع:"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 855.0,
+        "x1": 908.0,
+        "y0": 786.0,
+        "y1": 803.0
+      },
+      "confidence": 1.0,
+      "direction": "rtl",
+      "normalized_text": "مستحق",
+      "page_number": 1,
+      "script": "arab",
+      "text": "مستحق"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 823.0,
+        "x1": 849.0,
+        "y0": 786.0,
+        "y1": 797.0
+      },
+      "confidence": 1.0,
+      "direction": "rtl",
+      "normalized_text": "عند",
+      "page_number": 1,
+      "script": "arab",
+      "text": "عند"
+    },
+    {
+      "bbox": {
+        "page_height": 1754,
+        "page_width": 1240,
+        "x0": 755.0,
+        "x1": 817.0,
+        "y0": 780.0,
+        "y1": 809.0
+      },
+      "confidence": 1.0,
+      "direction": "rtl",
+      "normalized_text": "الاستلام",
+      "page_number": 1,
+      "script": "arab",
+      "text": "الاستلام"
+    }
+  ]
+}
