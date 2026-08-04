@@ -1,0 +1,153 @@
+[project]
+name = "docsight"
+version = "0.1.0"
+description = "Arabic-English multimodal document intelligence for invoices and purchase documents"
+readme = "../README.md"
+requires-python = "==3.12.*"
+license = { file = "../LICENSE" }
+
+# Pinned exactly. Every version below was resolved and imported on Python 3.12.13
+# during environment probing (docs/environment-report.md).
+#
+# NOTE: torch and easyocr are deliberately NOT core dependencies. The default
+# install runs the full pipeline with the `oracle` OCR provider and needs no
+# deep-learning stack at all, which keeps CI fast and the base image small.
+dependencies = [
+    "fastapi==0.141.1",
+    "uvicorn[standard]==0.52.1",
+    "python-multipart==0.0.32",
+    "pydantic==2.13.4",
+    "pydantic-settings==2.14.2",
+    "sqlalchemy==2.0.51",
+    "alembic==1.18.5",
+    "structlog==26.1.0",
+    "python-ulid==4.0.1",
+    "pypdfium2==5.12.1",
+    "pillow==12.2.0",
+    "opencv-python-headless==5.0.0.93",
+    "numpy==2.4.4",
+    "arabic-reshaper==3.0.1",
+    "python-bidi==0.6.11",
+    "rapidfuzz==3.14.5",
+]
+
+[project.optional-dependencies]
+# Real OCR. Installs torch (~1.2 GB CPU build). GPU users install torch from the
+# CUDA index FIRST, then `uv sync --extra ocr` - see docs/setup-gpu.md.
+ocr = [
+    "torch==2.13.0",
+    "torchvision==0.28.0",
+    "easyocr==1.7.2",
+]
+# Evaluation metrics.
+eval = [
+    "jiwer==4.0.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest==9.1.1",
+    "pytest-asyncio==1.4.0",
+    "pytest-cov==7.1.0",
+    "httpx==0.28.1",
+    "ruff==0.16.1",
+    "mypy==2.3.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["docsight", "synthetic", "evaluation", "training"]
+
+# ---------------------------------------------------------------------------
+# Ruff
+# ---------------------------------------------------------------------------
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = ["migrations"]
+
+[tool.ruff.lint]
+select = [
+    "E", "W",      # pycodestyle
+    "F",           # pyflakes
+    "I",           # isort
+    "N",           # pep8-naming
+    "UP",          # pyupgrade
+    "B",           # bugbear
+    "A",           # builtin shadowing
+    "C4",          # comprehensions
+    "DTZ",         # naive datetimes - we store UTC-aware only
+    "PT",          # pytest style
+    "SIM",         # simplify
+    "RET",         # return consistency
+    "PTH",         # use pathlib
+    "ARG",         # unused arguments
+    "ERA",         # commented-out code
+    "TRY",         # exception antipatterns
+    "RUF",
+]
+ignore = [
+    "TRY003",  # long messages outside exception class - our errors are user-facing
+    "RUF001",  # ambiguous unicode in strings - unavoidable, this project is Arabic
+    "RUF002",  # ambiguous unicode in docstrings - ditto
+    "RUF003",  # ambiguous unicode in comments - ditto
+]
+
+[tool.ruff.lint.per-file-ignores]
+# Tests may use assert, magic values, and long literal tables.
+"tests/**" = ["ARG", "E501"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["docsight", "synthetic", "evaluation", "training"]
+
+# ---------------------------------------------------------------------------
+# mypy
+# ---------------------------------------------------------------------------
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_unreachable = true
+warn_unused_ignores = true
+show_error_codes = true
+pretty = true
+files = ["docsight", "synthetic", "evaluation", "tests"]
+
+# Third-party packages without type information. Each entry is a deliberate,
+# justified suppression - not a blanket silence.
+[[tool.mypy.overrides]]
+module = [
+    "easyocr.*",          # unmaintained since 2024-09, no py.typed
+    "cv2.*",              # opencv ships stubs inconsistently across builds
+    "arabic_reshaper.*",  # no py.typed
+    "bidi.*",             # rust extension, no stubs
+    "pypdfium2.*",        # ctypes bindings, no py.typed
+    "jiwer.*",
+]
+ignore_missing_imports = true
+
+# ---------------------------------------------------------------------------
+# pytest
+# ---------------------------------------------------------------------------
+[tool.pytest.ini_options]
+minversion = "9.0"
+testpaths = ["tests"]
+addopts = [
+    "--strict-markers",
+    "--strict-config",
+    "-ra",
+]
+markers = [
+    "slow: requires real OCR models; deselect with -m 'not slow'",
+    "gpu: requires a CUDA device; skipped automatically when unavailable",
+]
+asyncio_mode = "auto"
+filterwarnings = [
+    "error",
+    # EasyOCR 1.7.2 (2024) uses torch.ao quantization APIs deprecated in torch 2.13.
+    # Observed during probing. Out of our control; contained to the easyocr adapter.
+    "ignore::DeprecationWarning:torch.ao.*",
+    "ignore::UserWarning:torch.ao.*",
+]

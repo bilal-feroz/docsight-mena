@@ -1,0 +1,61 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# --- Secrets ---
+.env
+.env.*
+!.env.example
+
+# --- Runtime data ---
+# Uploaded documents and rendered pages. Never commit user input.
+backend/storage/
+storage/
+*.sqlite
+*.sqlite3
+*.db
+
+# --- Generated datasets ---
+# Regenerate with: python -m synthetic.generate --seed <n>
+# Only the tiny committed fixture set under data/samples/ is tracked.
+data/synthetic/
+
+# --- Fonts ---
+# OFL-licensed fonts are fetched by scripts/fetch_fonts.py, not committed.
+# Proprietary system fonts (Arial, Tahoma, Segoe UI) must NEVER be committed.
+data/fonts/
+
+# --- Models ---
+# No model binaries in git, ever.
+models/
+*.pt
+*.pth
+*.onnx
+*.safetensors
+.easyocr/
+
+# --- Evaluation output ---
+# Reports are generated. One reference run may be force-added deliberately.
+evaluation/reports/
+
+# --- Node / frontend ---
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+
+# --- Editors / OS ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
