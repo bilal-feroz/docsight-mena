@@ -33,12 +33,45 @@ cannot shape Arabic here — output is disconnected, wrongly-ordered glyphs.
 ## Why the logical/visual split is non-negotiable
 
 Shaping is **not length-preserving**: lam-alef collapses two codepoints into one
-ligature. Any code deriving character offsets from the shaped string is wrong for
-a large fraction of real Arabic. Word boxes are therefore derived by measuring
-cumulative advance widths on the shaped run while indexing words in the logical
-string — the one genuinely subtle part of the generator, and it gets a dedicated
-test asserting each word box contains dark pixels and does not overlap its
-neighbours.
+ligature (`len("لا") == 2`, `len(shape("لا")) == 1`). Any code deriving character
+offsets from a shaped string is wrong for a large fraction of real Arabic.
+
+## Shaping is not reversible by normalization
+
+Found while testing, and it makes the split stricter than first written.
+
+NFKC folds Presentation Forms back to base letters but does **not** undo the
+bidi reordering. Measured:
+
+```
+logical   فاتورة
+shaped    ﺓﺭﻮﺗﺎﻓ
+NFKC      ةروتاف     == logical[::-1]
+```
+
+The normalized result is valid Arabic codepoints in reversed order. It looks
+entirely plausible and is completely wrong — the worst kind of defect, because
+nothing downstream can detect it.
+
+**Consequence:** an OCR provider returning visual-order text cannot be repaired
+by the normalization layer. "Returns logical order" is part of the
+`OcrProvider` contract and belongs in each adapter. EasyOCR was verified to
+satisfy it; the `oracle` provider does by construction; any future provider
+needs its own test.
+
+## How word boxes are actually derived
+
+The original plan — measure cumulative advance widths across a shaped line while
+indexing words in the logical string — was replaced by something simpler and
+exact: **shape each word independently and lay the words out manually.**
+
+Arabic letters join only *within* a word; a space always breaks the join, so
+per-word shaping produces identical glyphs to shaping the whole run. Because
+each word is placed by the generator, its box is known at placement time and no
+back-mapping is ever required.
+
+Guarded by tests asserting that every word box contains dark pixels, that boxes
+do not overlap, and that no ink falls outside the union of the recorded boxes.
 
 ## Related constraint: cp1252 console
 

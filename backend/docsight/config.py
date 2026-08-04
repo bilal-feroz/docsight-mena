@@ -15,6 +15,9 @@ from typing import Annotated, Literal
 from pydantic import Field, field_validator
 from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
 
+# backend/docsight/config.py -> backend/docsight -> backend -> repo root
+REPO_ROOT = Path(__file__).resolve().parents[2]
+
 Environment = Literal["development", "production"]
 OcrProviderName = Literal["oracle", "easyocr", "tesseract"]
 OcrDevice = Literal["auto", "cpu", "cuda"]
@@ -39,6 +42,11 @@ class Settings(BaseSettings):
 
     # --- Storage ---
     storage_root: Path = Path("./storage")
+
+    # --- Fonts (synthetic generation only) ---
+    # OFL fonts fetched by `python -m synthetic.fonts`. Not committed; the path
+    # is anchored to the repo root so it resolves the same from any cwd.
+    fonts_dir: Path = REPO_ROOT / "data" / "fonts"
 
     # --- Upload limits ---
     max_upload_bytes: int = Field(default=10 * 1024 * 1024, gt=0)
