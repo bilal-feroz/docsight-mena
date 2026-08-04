@@ -1,0 +1,256 @@
+"""Locate labels on a page and the values that belong to them.
+
+Matching is **fuzzy by necessity**, not by preference. Measured on this stack,
+EasyOCR reads `VAT` as `VA7` or `٧٥T`, `Bill To` as `Bil| To`, and Arabic labels
+lose characters wholesale (`رقم` → `;اقم`). Exact dictionary lookup finds almost
+nothing on a real scan.
+
+Value resolution exploits an invariant established upstream: lines are stored in
+**logical reading order** (``docsight.text.reading_order``), so a labelled
+field's value is simply the tokens *after* its label — identically for RTL and
+LTR, with no direction-specific branch.
+
+Two things make that naive rule wrong on a real invoice, and :class:`LabelIndex`
+exists to fix both:
+
+* **Two fields can share one visual line.** On an A4 invoice the vendor's TRN sits
+  at the same height as the Due Date. Line grouping correctly merges them, so
+  "everything after the TRN label" swallows ``Due Date: 28/03/2026``. Values are
+  therefore cut at the next label *anywhere* on the line.
+* **The same word labels different things.** ``Tax`` is both a totals-block label
+  and a line-item column header, and both score 100. Resolution must be able to
+  try candidates in order rather than committing to the first perfect score.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+
+from rapidfuzz import fuzz
+
+from docsight.extract.labels import FIELD_LABELS, MAX_LABEL_TOKENS
+from docsight.schemas.geometry import BoundingBox
+from docsight.schemas.ocr import OcrLine, OcrPage, OcrToken
+from docsight.text import normalize_for_matching
+
+# Below this, a "match" is noise. Tuned against the observed OCR error rate:
+# high enough to reject unrelated text, low enough to survive VAT -> VA7.
+DEFAULT_LABEL_THRESHOLD = 78.0
+
+# A later label only ends the current value when it starts a visually separate
+# block. Expressed as a multiple of text height so it scales with render DPI.
+_BLOCK_GAP_RATIO = 2.5
+
+
+@dataclass(frozen=True)
+class LabelMatch:
+    """A label found on a page."""
+
+    field_name: str
+    line_index: int
+    line: OcrLine
+    start: int
+    """Index of the first label token within the line."""
+    end: int
+    """Index one past the last label token."""
+    score: float
+    """Fuzzy similarity, 0-100."""
+    matched_text: str
+
+    @property
+    def tokens(self) -> list[OcrToken]:
+        return self.line.tokens[self.start : self.end]
+
+    @property
+    def bbox(self) -> BoundingBox:
+        return BoundingBox.merge([token.bbox for token in self.tokens])
+
+
+def _window_text(line: OcrLine, start: int, size: int) -> str:
+    tokens = line.tokens[start : start + size]
+    return normalize_for_matching(" ".join(token.text for token in tokens))
+
+
+def _matches_in_line(
+    line: OcrLine,
+    line_index: int,
+    field_name: str,
+    spellings: tuple[str, ...],
+    threshold: float,
+) -> LabelMatch | None:
+    """Best label occurrence within one line.
+
+    Ties are broken toward the **longer** window so that ``Invoice No.`` wins
+    over a bare ``Invoice``; otherwise the leftover ``No.`` leaks into the value.
+    """
+    best: LabelMatch | None = None
+    for start in range(len(line.tokens)):
+        for size in range(1, min(MAX_LABEL_TOKENS, len(line.tokens) - start) + 1):
+            candidate = _window_text(line, start, size)
+            if not candidate:
+                continue
+            score = max(fuzz.ratio(candidate, spelling) for spelling in spellings)
+            if score < threshold:
+                continue
+            better = best is None or (score, size) > (best.score, best.end - best.start)
+            if better:
+                best = LabelMatch(
+                    field_name=field_name,
+                    line_index=line_index,
+                    line=line,
+                    start=start,
+                    end=start + size,
+                    score=score,
+                    matched_text=candidate,
+                )
+
+    if best is None:
+        return None
+    return _absorb_translated_label(best, line, spellings, threshold)
+
+
+def _absorb_translated_label(
+    match: LabelMatch, line: OcrLine, spellings: tuple[str, ...], threshold: float
+) -> LabelMatch:
+    """Extend a match over the other half of a bilingual label.
+
+    Gulf invoices routinely print ``Invoice No. / رقم الفاتورة:`` as one label.
+    No single dictionary spelling matches that concatenation, so the window
+    matcher finds only the English half and the Arabic half leaks into the value.
+
+    Both halves are the *same field's* label, so after an initial match the
+    following tokens are re-tested against the same spellings (skipping a
+    separator such as ``/``) and absorbed when they also match.
+    """
+    end = match.end
+    while end < len(line.tokens):
+        offset = 1 if _is_separator(line.tokens[end].text) else 0
+        # Maximise (score, size), the same tie-break the main matcher uses.
+        # Taking the first match absorbs only "تاريخ" and leaves "الإصدار:" in
+        # the value; taking the longest absorbs "صافي" out of the payment term.
+        # Best score first, longer window only as a tie-break, is correct for
+        # both.
+        best: tuple[float, int] = (0.0, 0)
+        for size in range(1, min(MAX_LABEL_TOKENS, len(line.tokens) - end - offset) + 1):
+            candidate = _window_text(line, end + offset, size)
+            if not candidate:
+                continue
+            score = max(fuzz.ratio(candidate, spelling) for spelling in spellings)
+            if score >= threshold and (score, size) > best:
+                best = (score, size)
+        if best[1] == 0:
+            break
+        end = end + offset + best[1]
+
+    if end == match.end:
+        return match
+    return LabelMatch(
+        field_name=match.field_name,
+        line_index=match.line_index,
+        line=line,
+        start=match.start,
+        end=end,
+        score=match.score,
+        matched_text=_window_text(line, match.start, end - match.start),
+    )
+
+
+def _is_separator(text: str) -> bool:
+    return text.strip() in {"/", "|", "-", "–", "—", ":", "،", "\\"}
+
+
+@dataclass
+class LabelIndex:
+    """All label occurrences on a page, and the value regions they bound."""
+
+    page: OcrPage
+    matches: dict[str, list[LabelMatch]] = field(default_factory=dict)
+    _starts: dict[int, set[int]] = field(default_factory=dict)
+
+    @classmethod
+    def build(cls, page: OcrPage, *, threshold: float = DEFAULT_LABEL_THRESHOLD) -> LabelIndex:
+        index = cls(page=page)
+        for field_name, spellings in FIELD_LABELS.items():
+            found: list[LabelMatch] = []
+            for line_index, line in enumerate(page.lines):
+                match = _matches_in_line(line, line_index, field_name, spellings, threshold)
+                if match is not None:
+                    found.append(match)
+                    index._starts.setdefault(line_index, set()).add(match.start)
+            index.matches[field_name] = sorted(found, key=lambda m: m.score, reverse=True)
+        return index
+
+    def candidates(self, field_name: str) -> list[LabelMatch]:
+        """Label occurrences for a field, best score first."""
+        return self.matches.get(field_name, [])
+
+    def value_tokens(self, match: LabelMatch) -> list[OcrToken]:
+        """Tokens after the label, up to where the next field's block begins.
+
+        The cut keeps ``TRN: 386379402654235`` from absorbing the
+        ``Due Date: 28/03/2026`` that shares its visual line.
+
+        A later label start alone is **not** enough to cut, because value text
+        legitimately collides with label vocabulary: the payment term
+        ``Due on receipt`` matches the ``Due On`` spelling at full score, and
+        cutting there would discard the answer. A separate *block* is therefore
+        required — a label start preceded by a horizontal gap several times the
+        text height. Two fields sharing a line are separated by hundreds of
+        pixels; a label and its own value by a dozen.
+        """
+        tokens = match.line.tokens
+        starts = self._starts.get(match.line_index, set())
+
+        for position in range(match.end + 1, len(tokens)):
+            if position not in starts:
+                continue
+            previous, current = tokens[position - 1], tokens[position]
+            # Separation between the two boxes, direction-agnostic. Subtracting
+            # x0 - x1 assumes left-to-right adjacency and goes negative on an
+            # RTL line, so the cut never fires and the TRN swallows the Due Date.
+            gap = max(previous.bbox.x0, current.bbox.x0) - min(previous.bbox.x1, current.bbox.x1)
+            threshold = _BLOCK_GAP_RATIO * max(previous.bbox.height, 1.0)
+            if gap > threshold:
+                return tokens[match.end : position]
+
+        return tokens[match.end :]
+
+
+def tokens_below(
+    page: OcrPage, anchor: BoundingBox, *, max_gap: float = 90.0, min_overlap: float = 0.25
+) -> list[OcrToken]:
+    """Tokens on the next line down that sit under ``anchor`` horizontally.
+
+    The fallback for block labels — ``Bill To:`` sits above the customer name
+    rather than beside it, as do vendor address blocks.
+    """
+    candidates: list[tuple[float, list[OcrToken]]] = []
+
+    for line in page.lines:
+        line_box = line.bbox
+        gap = line_box.y0 - anchor.y1
+        if gap < 0 or gap > max_gap:
+            continue
+        if line_box.horizontal_overlap_ratio(anchor) < min_overlap:
+            continue
+        candidates.append((gap, line.tokens))
+
+    if not candidates:
+        return []
+    return min(candidates, key=lambda item: item[0])[1]
+
+
+def join_tokens(tokens: list[OcrToken]) -> str:
+    """Join tokens into text, preserving their logical order."""
+    return " ".join(token.text for token in tokens).strip()
+
+
+def tokens_confidence(tokens: list[OcrToken]) -> float:
+    """Minimum confidence across tokens.
+
+    Minimum, not mean: a value is only as trustworthy as its worst-read token,
+    and one mangled digit ruins an amount however clean the rest of the line was.
+    """
+    if not tokens:
+        return 0.0
+    return min(token.confidence for token in tokens)

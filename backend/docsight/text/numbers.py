@@ -35,8 +35,15 @@ def detect_currency(text: str) -> Currency | None:
     """
     haystack = normalize_text(text).casefold()
     for currency, markers in _CURRENCY_MARKERS:
-        if any(marker in haystack for marker in markers):
-            return currency
+        for marker in markers:
+            if marker.isascii() and marker.isalpha():
+                # Latin codes must match whole words. Substring matching on
+                # three-letter codes fires inside ordinary prose - a vendor
+                # address was enough to report SAR on a USD invoice.
+                if re.search(rf"\b{re.escape(marker)}\b", haystack):
+                    return currency
+            elif marker in haystack:
+                return currency
     return None
 
 
@@ -96,7 +103,12 @@ def parse_decimal(text: str | None) -> Decimal | None:
         return None
 
     # Accounting convention: (1,234.56) means -1234.56.
-    is_parenthesised = "(" in normalized and ")" in normalized
+    #
+    # The parentheses must wrap the WHOLE value. Testing for a stray '(' anywhere
+    # turns "VAT (15%): SAR 9,545.33" into -9545.33, because the rate's brackets
+    # are read as an accounting negative. Observed on real extraction output.
+    stripped = normalized.strip()
+    is_parenthesised = stripped.startswith("(") and stripped.endswith(")")
 
     match = _NUMBER_RE.search(normalized)
     if match is None:

@@ -56,14 +56,39 @@ def group_into_lines(
     return lines
 
 
-def line_direction(tokens: list[OcrToken]) -> TextDirection:
-    """Dominant direction of a line, by Arabic vs Latin token count.
+def page_direction(tokens: list[OcrToken]) -> TextDirection:
+    """Dominant direction of a whole page, by Arabic vs Latin character count."""
+    arabic = sum(_arabic_chars(token.text) for token in tokens)
+    latin = sum(_latin_chars(token.text) for token in tokens)
+    return TextDirection.RTL if arabic > latin else TextDirection.LTR
 
-    Digits are ignored: they are directionally neutral, and counting them would
-    make an Arabic totals line look Latin.
+
+def _arabic_chars(text: str) -> int:
+    return sum(1 for char in text if 0x0600 <= ord(char) <= 0x06FF)
+
+
+def _latin_chars(text: str) -> int:
+    return sum(1 for char in text if char.isascii() and char.isalpha())
+
+
+def line_direction(
+    tokens: list[OcrToken], *, default: TextDirection = TextDirection.LTR
+) -> TextDirection:
+    """Dominant direction of one line.
+
+    Counts **characters**, not tokens, and falls back to the page's direction on
+    a tie. Both details matter on a bilingual line: ``PO Number / رقم أمر
+    الشراء: PO-2026-5168`` has three Arabic tokens and three Latin-ish tokens,
+    so a token count ties and silently picks left-to-right — which then
+    scrambles the whole line's reading order and loses the field.
+
+    Digits are ignored throughout: they are directionally neutral, and counting
+    them would make an Arabic totals line look Latin.
     """
-    arabic = sum(1 for token in tokens if token.script == Script.ARAB)
-    latin = sum(1 for token in tokens if token.script in (Script.LATN, Script.MIXED))
+    arabic = sum(_arabic_chars(token.text) for token in tokens)
+    latin = sum(_latin_chars(token.text) for token in tokens)
+    if arabic == latin:
+        return default
     return TextDirection.RTL if arabic > latin else TextDirection.LTR
 
 
@@ -113,9 +138,10 @@ def to_logical_order(tokens: list[OcrToken], direction: TextDirection) -> list[O
 def assemble_lines(page: OcrPage, *, overlap_threshold: float = DEFAULT_LINE_OVERLAP) -> OcrPage:
     """Return a copy of ``page`` with ``lines`` populated in reading order."""
     lines: list[OcrLine] = []
+    default = page_direction(page.tokens)
 
     for group in group_into_lines(page.tokens, overlap_threshold=overlap_threshold):
-        direction = line_direction(group)
+        direction = line_direction(group, default=default)
         lines.append(
             OcrLine(
                 tokens=to_logical_order(group, direction),
