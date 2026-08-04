@@ -103,6 +103,52 @@ Four design requirements fall directly out of this table:
 Good news: EasyOCR returns Arabic in **logical order**, so no un-bidi step is
 needed on the OCR output path.
 
+### C3b — GPU works; Arabic recognition is far worse than English
+
+Measured after installing `torch==2.13.0+cu126` (see `setup-gpu.md`). Same
+synthetic English invoice, EasyOCR `['ar','en']`:
+
+| Device | Page latency | Detections |
+|---|---|---|
+| CUDA (RTX 3050) | **1,721 ms** | 33 |
+| CPU | 10,159 ms | 33 |
+
+**5.9× speedup** with identical detection counts. Warm reader construction was
+2.2 s once models were cached. (This page carries 2 line items; the 28 s figure
+in C2 is an 18-item page — both real, different documents.)
+
+`torch.cuda.is_available()` is `True`; device `NVIDIA GeForce RTX 3050 Laptop
+GPU`, capability `(8, 6)`, 4.0 GB VRAM.
+
+**The speedup is not the important finding.** On the *same clean synthetic
+page*, English came back near-perfect while Arabic degraded badly:
+
+| Ground truth | EasyOCR output | Error |
+|---|---|---|
+| `فاتورة ضريبية` | `فاتواا ضريبية` | ر→ا, ة→ا |
+| `المبلغ` | `المباغ` | ل→ا |
+| `شارع الوصل` | `شا٥ الوصل` | رع→٥ |
+| `رقم الفاتورة` | `;اقم الفاتولا` | ر→;, ورة→ولا |
+| `مجموعة الميناء الأزرق` | `مجموعة الميناا ١أ٥٥` | tail destroyed |
+| `Invoice No.` | `Invoice No.` | correct |
+| `INV-2026-107176` | `\|NV-2026-107176` | I→\| |
+| `Bill To` | `Bil\| To` | l→\| |
+| `Qty` / `USD` / `VAT` | `0ty` / `U5D` / `٧٥T` | **VAT read as Arabic-Indic digits** |
+
+This is the project's central thesis appearing in its own measurements:
+mainstream OCR handles English well and Arabic poorly, and does so
+*confidently* — the mangled Arabic tokens scored 0.55–0.93.
+
+Consequences, all implemented:
+
+1. Provider tests assert **ordering**, not recognition, and do so fuzzily.
+   Asserting exact provider output would be asserting that OCR is perfect.
+2. Arabic and English CER must be reported separately. A blended figure would be
+   dominated by the English half and hide this completely.
+3. Confirmed: EasyOCR returns Arabic in logical order — verified by comparing
+   each expected word's fuzzy similarity against that of its reversed form,
+   which survives the character noise above where equality checks cannot.
+
 ### C4 — Windows console is cp1252
 
 Printing Arabic to stdout raises `UnicodeEncodeError: 'charmap' codec can't
