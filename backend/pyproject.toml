@@ -50,6 +50,9 @@ dev = [
     "pytest-asyncio==1.4.0",
     "pytest-cov==7.1.0",
     "httpx==0.28.1",
+    # Starlette's TestClient requires httpx2 as of this version; httpx is kept
+    # for direct client use elsewhere.
+    "httpx2==2.9.1",
     "ruff==0.16.1",
     "mypy==2.3.0",
 ]
@@ -99,6 +102,11 @@ ignore = [
 [tool.ruff.lint.per-file-ignores]
 # Tests may use assert, magic values, and long literal tables.
 "tests/**" = ["ARG", "E501"]
+# B008 forbids calls in argument defaults. FastAPI's Depends() is exactly that
+# by design, and the framework evaluates it per request rather than once at
+# import, so the hazard B008 guards against does not apply. Scoped to the DI
+# module rather than disabled globally.
+"docsight/api/deps.py" = ["B008"]
 
 [tool.ruff.lint.isort]
 known-first-party = ["docsight", "synthetic", "evaluation", "training"]
