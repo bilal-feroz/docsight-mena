@@ -212,6 +212,7 @@ dependencies = [
     { name = "alembic" },
     { name = "arabic-reshaper" },
     { name = "fastapi" },
+    { name = "jiwer" },
     { name = "numpy" },
     { name = "opencv-python-headless" },
     { name = "pillow" },
@@ -228,9 +229,6 @@ dependencies = [
 ]
 
 [package.optional-dependencies]
-eval = [
-    { name = "jiwer" },
-]
 ocr = [
     { name = "easyocr" },
     { name = "torch" },
@@ -254,7 +252,7 @@ requires-dist = [
     { name = "arabic-reshaper", specifier = "==3.0.1" },
     { name = "easyocr", marker = "extra == 'ocr'", specifier = "==1.7.2" },
     { name = "fastapi", specifier = "==0.141.1" },
-    { name = "jiwer", marker = "extra == 'eval'", specifier = "==4.0.0" },
+    { name = "jiwer", specifier = "==4.0.0" },
     { name = "numpy", specifier = "==2.4.4" },
     { name = "opencv-python-headless", specifier = "==5.0.0.93" },
     { name = "pillow", specifier = "==12.2.0" },
@@ -271,7 +269,7 @@ requires-dist = [
     { name = "torchvision", marker = "extra == 'ocr'", specifier = "==0.28.0" },
     { name = "uvicorn", extras = ["standard"], specifier = "==0.52.1" },
 ]
-provides-extras = ["ocr", "eval"]
+provides-extras = ["ocr"]
 
 [package.metadata.requires-dev]
 dev = [

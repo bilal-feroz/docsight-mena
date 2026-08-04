@@ -29,6 +29,11 @@ dependencies = [
     "arabic-reshaper==3.0.1",
     "python-bidi==0.6.11",
     "rapidfuzz==3.14.5",
+    # OCR/WER alignment for the evaluation harness. Only depends on click and
+    # rapidfuzz (already a core dependency), so it is cheap enough to be a core
+    # dependency itself rather than gated behind an extra - evaluation metric
+    # unit tests must run under a plain `uv sync`, no OCR stack required.
+    "jiwer==4.0.0",
 ]
 
 [project.optional-dependencies]
@@ -38,10 +43,6 @@ ocr = [
     "torch==2.13.0",
     "torchvision==0.28.0",
     "easyocr==1.7.2",
-]
-# Evaluation metrics.
-eval = [
-    "jiwer==4.0.0",
 ]
 
 [dependency-groups]
