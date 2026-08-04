@@ -65,6 +65,11 @@ class Settings(BaseSettings):
     ocr_languages: Annotated[list[str], NoDecode] = Field(default_factory=lambda: ["ar", "en"])
     ocr_device: OcrDevice = "auto"
     ocr_model_dir: Path = Path("./models/easyocr")
+    oracle_ground_truth_dir: Path = REPO_ROOT / "data" / "synthetic" / "dev"
+    """Where the ``oracle`` provider looks for generator ground truth.
+
+    Only meaningful when ``ocr_provider`` is ``oracle``; real providers ignore
+    it. Anchored to the repo root so it resolves the same from any cwd."""
 
     # --- Processing ---
     processing_timeout_seconds: float = Field(default=120.0, gt=0)
