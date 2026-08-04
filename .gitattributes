@@ -1,0 +1,23 @@
+# Normalise line endings. Required: this host has core.autocrlf=true, which would
+# otherwise rewrite files on checkout and change the SHA-256 digests that the
+# synthetic generator's determinism test asserts on.
+* text=auto eol=lf
+
+# Binary assets - never touch.
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.pdf   binary
+*.ttf   binary
+*.otf   binary
+*.ttc   binary
+*.woff  binary
+*.woff2 binary
+*.onnx  binary
+*.pt    binary
+*.pth   binary
+*.safetensors binary
+
+# Generated - collapse in diffs.
+uv.lock            linguist-generated=true -diff
+frontend/pnpm-lock.yaml linguist-generated=true -diff
