@@ -96,7 +96,7 @@ Reproduced with the **oracle** provider (perfect OCR) and from
 - [x] Phase 0 — context reconstruction, branch, this file
 - [x] Phase 1 — parser fixes (dates, VAT) + regression tests, committed
 - [x] Phase 2 — unchanged evaluation rerun + comparison report, committed
-- [ ] Phase 3 — Arabic OCR provider research, written before implementation
+- [x] Phase 3 — Arabic OCR provider research, written before implementation
 - [ ] Phase 4 — provider implementation + benchmark on the same 36 docs
 - [ ] Final — ADR, README measured results, verification sweep
 
@@ -162,7 +162,7 @@ separate OCR tokens. Verified against the real provider, they are not —
 EasyOCR returns `$4R 145,503. 00` as one token — so `select_amount_text` was
 added to choose the substring. Caught by the Phase 2 rerun, not by assumption.
 
-### Phase 2 — complete (`4a1f4d5`)
+### Phase 2 — complete (`bc7b843`)
 
 Corpus, scoring, seeds, fonts and OCR configuration all unchanged. Same
 command as the baseline:
@@ -200,7 +200,57 @@ parse. The rule engine now scores **100.0% on all three languages with perfect
 OCR input**, which is the ceiling; from here every remaining point is a
 recognition problem. That is what Phases 3 and 4 address.
 
+### Phase 3 — complete. See `docs/ocr-provider-research.md`
+
+**The premise of Phases 3–4 turned out to be wrong, and this is the headline
+result of the whole slice.**
+
+Arabic OCR is not the bottleneck. The evaluation corpus does not render Arabic.
+Scheherazade New — the held-out evaluation font — encodes **1 of 144** Arabic
+Presentation Forms codepoints, and ADR-0006 has the generator draw pre-shaped
+Presentation Forms. So every Arabic glyph on every evaluation page is a
+`.notdef` box, and the recognisers are reading those boxes correctly.
+
+Measured (`fontTools`, `getBestCmap()` over `U+FE70–FEFF`):
+
+| Font | Role | Base Arabic | Presentation Forms |
+|---|---|---|---|
+| Amiri | dev | 6/6 | 140/144 |
+| Noto Naskh Arabic | dev | 6/6 | 141/144 |
+| Cairo | dev | 6/6 | 89/144 |
+| Scheherazade New | **eval** | 6/6 | **1/144** |
+
+Independently corroborated: RapidOCR's `arabic_PP-OCRv5_rec_mobile` — different
+vendor, architecture and training set — emits the same `شششش` on the same pages
+while reading the numbers at confidence 1.00.
+
+Nothing catches this: unit tests use the dev fonts (which encode the block) and
+score through the `oracle` provider, which never looks at a pixel.
+
+Selected: **RapidOCR** (Apache-2.0 code *and* models, `arabic_PP-OCRv5_rec_mobile`,
+ONNX Runtime CPU/CUDA with no second DL framework, boxes + per-line confidence,
+~20 MB of models, active 2026-07-21 release). Risk to test, not assume:
+PaddleOCR models return Arabic in visual order, which the provider contract
+forbids; `assert_reads_logical_order` decides it.
+
+Rejected: **Surya** (model weights under modified AI Pubs Open Rail-M — a
+commercial gate; and vLLM/Docker deployment). **PaddleOCR direct** (ADR-0003's
+reasons still hold). **Tesseract 5** deferred — needs a machine-wide binary
+install that is the user's to authorise, and would only add a third column of
+tofu-reading scores until the corpus renders Arabic.
+
+Commands run:
+
+```
+uv run --with rapidocr --with onnxruntime --no-project python <scratch probe>
+uv run --with fonttools --no-project python <scratch cmap probe>
+```
+
 ### Next exact action
 
-Phase 3: finish provider research and write it up before writing any provider
-code.
+Phase 4: implement `RapidOcrProvider` behind the existing `OcrProvider`
+interface, wire it into `build_provider`, `Settings.ocr_provider` and
+`evaluation/run.py --provider`, then benchmark it against EasyOCR on the
+unchanged 36-document corpus **and** on a clearly-labelled dev-font diagnostic
+run (`--no-held-out-fonts`), because only the latter can say anything about
+Arabic recognition.
