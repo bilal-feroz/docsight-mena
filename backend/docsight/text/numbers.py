@@ -147,6 +147,69 @@ def parse_percentage(text: str | None) -> Decimal | None:
     return parse_decimal(before_percent)
 
 
+# A token that is *only* a rate annotation: `5%`, `(5%)`, `15 %`, `%5`, `[15%]`,
+# and — after `normalize_text` folds `٪` to `%` and Arabic-Indic digits to ASCII
+# — their Arabic equivalents `٥٪` and `(١٥٪)`.
+#
+# Anchored on purpose. This must not fire on `VAT 5%` or on `5% discount`: the
+# question it answers is "is this whole token a rate and nothing else", which is
+# what makes it safe to drop the token from a value region.
+_RATE_ANNOTATION_RE = re.compile(
+    r"^[(\[{]?\s*(?:%\s*(?P<before>\d+(?:[.,]\d+)?)|(?P<after>\d+(?:[.,]\d+)?)\s*%)\s*[)\]}]?$"
+)
+
+
+def parse_rate_annotation(text: str | None) -> Decimal | None:
+    """Parse a token that is *entirely* a percentage rate.
+
+    Returns the rate for ``"5%"``, ``"(5%)"``, ``"١٥٪"`` and friends, and
+    ``None`` for everything else — including text that merely *contains* a
+    percentage, such as ``"VAT (5%)"``.
+
+    This exists because a Gulf invoice's VAT line prints the rate beside the
+    amount, and reading order does not guarantee which comes first. Measured on
+    the bilingual layout, the value region for the VAT label is
+    ``(5%) AED 8,217.18``; taking the first number in it yields ``5``, a rate
+    reported as money. The rate is real information — it is recorded as a note
+    and used to cross-check the amount — but it is never the amount.
+    """
+    if text is None:
+        return None
+    match = _RATE_ANNOTATION_RE.match(normalize_text(text).strip())
+    if match is None:
+        return None
+    digits = match.group("before") or match.group("after")
+    return parse_decimal(digits)
+
+
+def is_rate_annotation(text: str | None) -> bool:
+    """True when the whole token is a percentage rate and nothing else."""
+    return parse_rate_annotation(text) is not None
+
+
+def is_amount_token(text: str | None) -> bool:
+    """True when this single token carries a monetary amount.
+
+    Stricter than :func:`looks_numeric`, which asks whether text is *mostly*
+    digits and is right for telling an amount column from a description column.
+    Here the question is "is this token the money itself", and one letter is
+    enough to say no: EasyOCR reads ``SAR`` as ``$4R``, which `looks_numeric`
+    accepts (one digit, one letter) and whose stray ``4`` then becomes the
+    extracted amount. Measured on `eval-en-001` and `eval-en-007`, where
+    ``$4R 145,503. 00`` was reported as ``Decimal('4')``.
+
+    A currency *symbol* is not a letter, so ``$1,234.56`` still qualifies.
+    """
+    if text is None:
+        return False
+    if is_rate_annotation(text):
+        return False
+    normalized = normalize_text(text)
+    if not normalized or any(char.isalpha() for char in normalized):
+        return False
+    return parse_decimal(normalized) is not None
+
+
 def format_decimal(value: Decimal, *, places: int = 2) -> str:
     """Render a decimal with fixed places, for display and export."""
     quantized = value.quantize(Decimal(10) ** -places)
