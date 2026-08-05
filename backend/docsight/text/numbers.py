@@ -210,6 +210,39 @@ def is_amount_token(text: str | None) -> bool:
     return parse_decimal(normalized) is not None
 
 
+def select_amount_text(text: str | None) -> str | None:
+    """Pick the substring of ``text`` that carries the monetary amount.
+
+    :func:`parse_decimal` takes the **first** number it finds, which is right
+    for a clean value and wrong when OCR fuses a garbled currency word onto the
+    amount. Measured: EasyOCR returns ``SAR 145,503.00`` as the *single* token
+    ``$4R 145,503. 00``, so the first number in it is the ``4`` from ``$4R``,
+    and `eval-en-001`, `-007` and `-009` reported their subtotal, VAT and total
+    as ``Decimal('4')``. Token-level filtering cannot reach this — there is only
+    one token.
+
+    Among the numeric runs the one with the most digits wins, ties going to the
+    earliest. An amount carries more digits than the debris around it, and a
+    stray digit from a mangled three-letter currency code cannot outweigh one.
+
+    A fully parenthesised value is returned unchanged, because the brackets are
+    the accounting negative sign and slicing them off would silently flip a
+    credit note's sign.
+    """
+    if text is None:
+        return None
+    normalized = normalize_text(text).strip()
+    if not normalized:
+        return None
+    if normalized.startswith("(") and normalized.endswith(")"):
+        return normalized
+
+    runs = [match.group(0) for match in _NUMBER_RE.finditer(normalized)]
+    if not runs:
+        return None
+    return max(runs, key=lambda run: sum(char.isdigit() for char in run))
+
+
 def format_decimal(value: Decimal, *, places: int = 2) -> str:
     """Render a decimal with fixed places, for display and export."""
     quantized = value.quantize(Decimal(10) ** -places)

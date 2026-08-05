@@ -29,6 +29,7 @@ from docsight.text import (
     parse_date,
     parse_decimal,
     parse_rate_annotation,
+    select_amount_text,
 )
 
 FieldKind = Literal["text", "decimal", "date", "identifier"]
@@ -107,7 +108,11 @@ def _pick_amount(tokens: list[OcrToken]) -> AmountRegion:
     A **misread currency word**. EasyOCR reads ``SAR`` as ``$4R``, whose ``4``
     is then the first number in ``$4R 145,503. 00``. Skipping forward to the
     first token that carries no letters at all fixes that without needing a
-    dictionary of every way a currency code can be misrecognised.
+    dictionary of every way a currency code can be misrecognised. When the
+    engine returns the whole thing as *one* token — which is what it actually
+    does on this corpus — there is no token boundary to cut on, and
+    :func:`docsight.text.select_amount_text` handles it at the substring level
+    instead.
 
     Everything from the first amount token onward is kept rather than just that
     token: OCR splits ``145,503.00`` into ``145,503.`` and ``00``, and taking a
@@ -203,6 +208,11 @@ def extract_scalar_field(
                 )
 
         raw = join_tokens(tokens)
+        if spec.kind == "decimal":
+            # The narrowing above works on whole tokens; OCR also fuses a
+            # misread currency word into the *same* token as the amount, which
+            # only a substring choice can undo.
+            raw = select_amount_text(raw) or raw
         if raw != region_text:
             # The reviewer must still be able to see what the page actually
             # said, not only the part we decided was the answer.

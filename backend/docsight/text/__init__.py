@@ -26,6 +26,7 @@ from docsight.text.numbers import (
     parse_decimal,
     parse_percentage,
     parse_rate_annotation,
+    select_amount_text,
 )
 from docsight.text.script import (
     detect_language,
@@ -58,6 +59,7 @@ __all__ = [
     "parse_decimal",
     "parse_percentage",
     "parse_rate_annotation",
+    "select_amount_text",
     "strip_diacritics",
     "strip_invisible",
     "strip_tatweel",

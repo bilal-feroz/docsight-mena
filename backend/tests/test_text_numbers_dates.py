@@ -23,6 +23,7 @@ from docsight.text import (
     parse_decimal,
     parse_percentage,
     parse_rate_annotation,
+    select_amount_text,
 )
 
 
@@ -363,6 +364,66 @@ class TestRateAnnotation:
     def test_not_a_rate(self, raw: str | None) -> None:
         assert parse_rate_annotation(raw) is None
         assert is_rate_annotation(raw) is False
+
+
+class TestSelectAmountText:
+    """EasyOCR fuses a misread currency word into the amount's own token."""
+
+    @pytest.mark.parametrize(
+        ("raw", "expected"),
+        [
+            # Measured single-token output from the real provider.
+            ("$4R 145,503. 00", "145,503. 00"),
+            ("$4R 69.248.50", "69.248.50"),
+            ("$4R 10,387.28", "10,387.28"),
+            ("$AR 21,825.45", "21,825.45"),
+            # Clean input is unaffected.
+            ("AED 32,137.50", "32,137.50"),
+            ("8,217.18", "8,217.18"),
+            ("0.00", "0.00"),
+            # A rate fused into the same token loses to the amount on digits.
+            ("VAT 5% 8,217.18", "8,217.18"),
+        ],
+    )
+    def test_amount_substring_wins_over_debris(self, raw: str, expected: str) -> None:
+        assert select_amount_text(raw) == expected
+
+    @pytest.mark.parametrize(
+        ("raw", "expected"),
+        [
+            ("$4R 145,503. 00", "145503.00"),
+            ("$4R 10,387.28", "10387.28"),
+            ("$AR 21,825.45", "21825.45"),
+            ("AED 32,137.50", "32137.50"),
+            ("VAT 5% 8,217.18", "8217.18"),
+        ],
+    )
+    def test_selected_substring_parses_to_the_amount(self, raw: str, expected: str) -> None:
+        assert parse_decimal(select_amount_text(raw)) == Decimal(expected)
+
+    def test_known_limitation_repeated_dot_separator(self) -> None:
+        """A comma OCRed as a dot is still misread, and that is not this
+        function's doing.
+
+        `select_amount_text` picks the right substring; `parse_decimal` then
+        applies its documented rule that a repeated separator is thousands
+        grouping, which turns `69.248.50` into 6,924,850. Pinned here so the
+        limitation is visible and a future change to the separator rule shows up
+        as a failing test rather than a silent metric shift.
+        """
+        assert select_amount_text("$4R 69.248.50") == "69.248.50"
+        assert parse_decimal("69.248.50") == Decimal("6924850")
+
+    def test_accounting_negative_is_not_sliced_apart(self) -> None:
+        """Slicing the brackets off would flip a credit note's sign."""
+        assert parse_decimal(select_amount_text("(1,234.56)")) == Decimal("-1234.56")
+
+    def test_leading_minus_survives(self) -> None:
+        assert parse_decimal(select_amount_text("SAR -1,234.56")) == Decimal("-1234.56")
+
+    @pytest.mark.parametrize("raw", [None, "", "no digits at all"])
+    def test_no_number_returns_none(self, raw: str | None) -> None:
+        assert select_amount_text(raw) is None
 
 
 class TestAmountToken:
