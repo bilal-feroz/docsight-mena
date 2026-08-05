@@ -345,7 +345,16 @@ def extract_vendor_block(
         if line.bbox.y0 >= upper_bound:
             continue
         side = [token for token in line.tokens if _on_leading_side(token, page, rtl=rtl)]
-        textual = [token for token in side if token.script in (Script.ARAB, Script.LATN)]
+        # MIXED counts as textual alongside ARAB/LATN. The document title is a
+        # bilingual string ("TAX INVOICE / فاتورة ضريبية") and EasyOCR reads it
+        # as a single fused token spanning both scripts on mixed-language pages
+        # (docs/... arabic-failure-taxonomy.md, Category 1) - excluding MIXED
+        # made that single token invisible to this filter, so the title never
+        # qualified as a row and "skip rows[0], the title" silently skipped the
+        # vendor name instead.
+        textual = [
+            token for token in side if token.script in (Script.ARAB, Script.LATN, Script.MIXED)
+        ]
         if len(textual) >= 2 or (textual and len(side) == len(textual)):
             rows.append((line.bbox.y0, side))
 

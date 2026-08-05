@@ -13,7 +13,8 @@ from decimal import Decimal
 import pytest
 
 from docsight.extract import extract_invoice_from_page
-from docsight.extract.fields import FieldSpec, extract_scalar_field
+from docsight.extract.fields import FieldSpec, extract_scalar_field, extract_vendor_block
+from docsight.extract.labels import FIELD_LABELS
 from docsight.extract.matching import LabelIndex
 from docsight.ocr import OracleOcrProvider
 from docsight.pages import PageImage
@@ -394,3 +395,118 @@ class TestVatLineParsing:
         page = _page_from_lines([["VAT", "/", "ضريبة", "القيمة", "المضافة", "(5%)"]])
         field = _decimal_field(page, "vat_amount")
         assert field.normalized_value is None
+
+
+class TestBilingualTokenFusion:
+    """EasyOCR returns a bilingual label as ONE token on every mixed document.
+
+    Verified against the real pipeline: ``"Bill To فاتورة إلى"`` is a single
+    detection on all 12 mixed-language documents in eval-corpus-v2. Before this
+    fix, the window matcher could only test it as one over-long string against
+    each spelling and never cleared the fuzzy threshold, so `customer_name`
+    fell through to a false match elsewhere, which in turn corrupted
+    `vendor_name`/`vendor_address` (their search region is anchored on
+    `customer_name`'s match position) and `payment_terms` never matched at
+    all. See docs/... reports/evaluation/arabic-failure-taxonomy.md, Category 1.
+    """
+
+    def test_fused_bilingual_label_resolves_the_real_value(self) -> None:
+        page = _page_from_lines(
+            [
+                ["Bill To فاتورة إلى"],
+                ["القابضة", "الكثبان", "الفضية"],
+            ]
+        )
+        index = LabelIndex.build(page)
+        field = extract_scalar_field(
+            page, index, FieldSpec("customer_name", "text", block_label=True)
+        )
+        assert field.normalized_value == "القابضة الكثبان الفضية"
+
+    def test_fused_label_match_scores_the_full_bilingual_pair(self) -> None:
+        page = _page_from_lines([["Bill To فاتورة إلى"]])
+        index = LabelIndex.build(page)
+        candidates = index.candidates("customer_name")
+        assert candidates
+        assert candidates[0].score == 100.0
+
+    def test_original_ocr_text_is_preserved(self) -> None:
+        """The fused token's raw text is untouched; only matching sees the split."""
+        page = _page_from_lines([["Bill To فاتورة إلى"]])
+        assert page.lines[0].tokens[0].text == "Bill To فاتورة إلى"
+
+    def test_bounding_box_still_covers_the_fused_token(self) -> None:
+        page = _page_from_lines([["Bill To فاتورة إلى"], ["القابضة", "الكثبان", "الفضية"]])
+        index = LabelIndex.build(page)
+        match = index.candidates("customer_name")[0]
+        assert match.bbox == page.lines[0].tokens[0].bbox
+
+    def test_identifier_tokens_are_not_split(self) -> None:
+        """Digits and dashes never make a token 'mixed'; nothing to recover."""
+        page = _page_from_lines([["INV-2026-123456"]])
+        index = LabelIndex.build(page)
+        for field_name in ("invoice_number", "customer_name", "vat_amount", "due_date"):
+            assert index.candidates(field_name) == []
+
+    def test_a_nonsense_mixed_token_matches_nothing(self) -> None:
+        """Mixing scripts is necessary but not sufficient - the halves still
+        have to mean something."""
+        page = _page_from_lines([["Falcon شاهين"]])
+        index = LabelIndex.build(page)
+        for field_name in FIELD_LABELS:
+            assert index.candidates(field_name) == []
+
+    def test_separate_tokens_spanning_scripts_are_not_treated_as_fused(self) -> None:
+        """The over-absorption regression this fix must not reintroduce.
+
+        `"Subtotal المجموع الفرعي AED 164,343.50"` mixes scripts in aggregate
+        across FIVE separate tokens, not one fused token. Splitting the whole
+        multi-token window would let the internal match on `"المجموع الفرعي"`
+        credit the entire window - swallowing the amount into the label span
+        and leaving the field unparseable. Multi-token windows already find
+        the correct boundary through the ordinary start/size search and must
+        never take the single-token fallback.
+        """
+        page = _page_from_lines([["Subtotal", "المجموع", "الفرعي", "AED", "164,343.50"]])
+        field = _decimal_field(page, "subtotal")
+        assert field.normalized_value == Decimal("164343.50")
+
+    def test_vendor_block_title_row_is_not_mistaken_for_vendor_content(self) -> None:
+        """The title is also a fused bilingual token ('TAX INVOICE / فاتورة
+        ضريبية'), and `extract_vendor_block` assumes the FIRST qualifying row
+        is always the title. Before treating MIXED-script tokens as textual,
+        the fused title failed to qualify as a row at all, so 'skip the
+        title' silently skipped the vendor name instead - vendor_name got the
+        address, and vendor_address had nothing left.
+        """
+        page = _page_from_lines(
+            [
+                ["TAX INVOICE فاتورة ضريبية"],
+                ["Falcon", "Bay", "Logistics"],
+                ["367", "Sheikh", "Zayed", "Road"],
+                ["Bill", "To"],
+            ]
+        )
+        index = LabelIndex.build(page)
+        name, address = extract_vendor_block(page, index)
+        assert name.normalized_value == "Falcon Bay Logistics"
+        assert address.normalized_value == "367 Sheikh Zayed Road"
+
+    def test_english_only_page_is_unaffected(self) -> None:
+        """No mixed-script token ever appears on an English page; the fix must
+        be a no-op there."""
+        page = _page_from_lines([["Bill", "To"], ["Blue", "Harbour", "Group"]])
+        index = LabelIndex.build(page)
+        field = extract_scalar_field(
+            page, index, FieldSpec("customer_name", "text", block_label=True)
+        )
+        assert field.normalized_value == "Blue Harbour Group"
+
+    def test_arabic_only_page_is_unaffected(self) -> None:
+        """No mixed-script token ever appears on an Arabic-only page either."""
+        page = _page_from_lines([["فاتورة", "إلى"], ["مؤسسة", "رياح", "الشمال"]])
+        index = LabelIndex.build(page)
+        field = extract_scalar_field(
+            page, index, FieldSpec("customer_name", "text", block_label=True)
+        )
+        assert field.normalized_value == "مؤسسة رياح الشمال"

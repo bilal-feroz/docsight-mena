@@ -83,6 +83,54 @@ def detect_script(text: str) -> Script:
     return Script.OTHER
 
 
+def split_by_script(text: str) -> list[str]:
+    """Split into maximal runs of the same letter script; digits/punctuation neutral.
+
+    Exists for exactly one purpose: recovering a fuzzy label match when an OCR
+    detector has fused two adjacent different-script words into one token — the
+    only way a token legitimately mixes Arabic and Latin *letters* in this
+    domain, since no real word does. Measured: EasyOCR returns the bilingual
+    label ``"Bill To / فاتورة إلى"`` as a single detection on every mixed
+    document, and the merged text is too long relative to either half's
+    dictionary spelling to ever clear a fuzzy-match threshold as a whole.
+    Splitting at the script boundary and testing each half on its own recovers
+    both real spellings.
+
+    A digit or punctuation character never starts or ends a run on its own; it
+    attaches to whichever scripted run is already open, matching how
+    ``word_direction`` treats digits as directionally neutral elsewhere.
+    Leading neutral characters (before any letter) are dropped, since there is
+    no run yet for them to attach to.
+    """
+    runs: list[str] = []
+    current: list[str] = []
+    current_script: Script | None = None
+
+    for char in text:
+        if is_arabic_char(char):
+            script = Script.ARAB
+        elif is_latin_char(char):
+            script = Script.LATN
+        else:
+            script = None
+
+        if script is None:
+            if current:
+                current.append(char)
+            continue
+        if current_script is None or script == current_script:
+            current_script = script
+            current.append(char)
+        else:
+            runs.append("".join(current).strip())
+            current = [char]
+            current_script = script
+
+    if current:
+        runs.append("".join(current).strip())
+    return [run for run in runs if run]
+
+
 def detect_language(texts: list[str], *, mixed_threshold: float = 0.15) -> Language:
     """Infer a document's dominant language from its tokens.
 

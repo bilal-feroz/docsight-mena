@@ -12,6 +12,7 @@ from docsight.text import (
     fold_presentation_forms,
     normalize_for_matching,
     normalize_text,
+    split_by_script,
     strip_diacritics,
     strip_invisible,
     strip_tatweel,
@@ -219,6 +220,63 @@ class TestScriptDetection:
         assert detect_script("٤٥٠ درهم") == Script.ARAB
         assert detect_script("AED 450") == Script.LATN
         assert detect_script("450 درهم AED") == Script.MIXED
+
+
+class TestSplitByScript:
+    """The recovery mechanism for a fused bilingual OCR token.
+
+    EasyOCR returns the bilingual customer-block label as one token —
+    ``"Bill To فاتورة إلى"`` — on every mixed-language document, verified via
+    the real pipeline. Splitting it at the script boundary is what lets label
+    matching recover both real spellings instead of failing on the fused
+    whole (docs/... arabic-failure-taxonomy.md, Category 1).
+    """
+
+    def test_splits_at_the_script_boundary(self) -> None:
+        assert split_by_script("Bill To فاتورة إلى") == ["Bill To", "فاتورة إلى"]
+
+    def test_arabic_then_latin(self) -> None:
+        assert split_by_script("فاتورة إلى Bill To") == ["فاتورة إلى", "Bill To"]
+
+    def test_digits_attach_to_the_open_run_not_split_off(self) -> None:
+        """A trailing amount fused onto a Latin label stays with that run.
+
+        This is what keeps a genuine multi-word window like
+        ``"Subtotal المجموع الفرعي AED 164,343.50"`` from being torn into three
+        pieces when it legitimately needs only the Arabic/Latin boundary
+        respected — the digits are not their own script.
+        """
+        assert split_by_script("AED 164,343.50") == ["AED 164,343.50"]
+
+    def test_single_script_is_not_split(self) -> None:
+        assert split_by_script("فاتورة ضريبية") == ["فاتورة ضريبية"]
+        assert split_by_script("TAX INVOICE") == ["TAX INVOICE"]
+
+    def test_identifier_is_not_split(self) -> None:
+        """Digits and dashes are script-neutral; a bare identifier is one run."""
+        assert split_by_script("INV-2026-123456") == ["INV-2026-123456"]
+        assert split_by_script("PO-2026-1433") == ["PO-2026-1433"]
+
+    def test_three_way_mix(self) -> None:
+        assert split_by_script("TAX INVOICE فاتورة ضريبية Total") == [
+            "TAX INVOICE",
+            "فاتورة ضريبية",
+            "Total",
+        ]
+
+    def test_leading_neutral_characters_are_dropped(self) -> None:
+        assert split_by_script(" : 123") == []
+        assert split_by_script("") == []
+
+    def test_pure_punctuation_and_digits_yield_no_runs(self) -> None:
+        assert split_by_script("12,450.00") == []
+        assert split_by_script("---") == []
+
+    def test_does_not_mutate_input(self) -> None:
+        text = "Bill To فاتورة إلى"
+        original = str(text)
+        split_by_script(text)
+        assert text == original
 
 
 class TestLanguageDetection:

@@ -29,9 +29,10 @@ from dataclasses import dataclass, field
 from rapidfuzz import fuzz
 
 from docsight.extract.labels import FIELD_LABELS, MAX_LABEL_TOKENS
+from docsight.schemas.enums import Script
 from docsight.schemas.geometry import BoundingBox
 from docsight.schemas.ocr import OcrLine, OcrPage, OcrToken
-from docsight.text import is_amount_token, normalize_for_matching
+from docsight.text import detect_script, is_amount_token, normalize_for_matching, split_by_script
 
 # Below this, a "match" is noise. Tuned against the observed OCR error rate:
 # high enough to reject unrelated text, low enough to survive VAT -> VA7.
@@ -71,6 +72,53 @@ def _window_text(line: OcrLine, start: int, size: int) -> str:
     return normalize_for_matching(" ".join(token.text for token in tokens))
 
 
+def _raw_window_text(line: OcrLine, start: int, size: int) -> str:
+    tokens = line.tokens[start : start + size]
+    return " ".join(token.text for token in tokens)
+
+
+def _window_score(line: OcrLine, start: int, size: int, spellings: tuple[str, ...]) -> float:
+    """Best fuzzy ratio for one window, trying script-split variants too.
+
+    The script-split fallback is scoped to **single-token windows only**
+    (``size == 1``). A single token whose raw text mixes Arabic and Latin
+    *letters* (digits are script-neutral, so an identifier like ``INV-2026``
+    never triggers this) can only be the product of an OCR detector fusing two
+    adjacent different-script words into one detection — no real word in this
+    domain mixes scripts. Measured: EasyOCR returns the bilingual label
+    ``"Bill To / فاتورة إلى"`` as a single token on every mixed document, and
+    the merged text is too long relative to either half's dictionary spelling
+    to ever clear the threshold as a whole.
+
+    Multi-token windows must **not** get this treatment. A window spanning
+    several genuinely separate tokens (say, ``"Subtotal المجموع الفرعي AED
+    164,343.50"``) also "mixes scripts" in aggregate, and splitting it would
+    let a high-scoring internal part (``"المجموع الفرعي"`` against the
+    ``subtotal`` spelling) credit the *entire* window as matched — silently
+    absorbing the amount into the label span. Ordinary multi-token windows
+    already have direct access to the correct token boundary via the normal
+    ``start``/``size`` search; they never needed this fallback, and the correct
+    fix for a truly fused *pair* of tokens is for each to be tested as its own
+    single-token window, not for this function to guess where within a
+    multi-token span the real boundary falls.
+    """
+    candidate = _window_text(line, start, size)
+    variants = [candidate] if candidate else []
+
+    if size == 1:
+        raw = _raw_window_text(line, start, size)
+        if detect_script(raw) == Script.MIXED:
+            variants.extend(
+                normalized
+                for part in split_by_script(raw)
+                if (normalized := normalize_for_matching(part))
+            )
+
+    if not variants:
+        return 0.0
+    return max(fuzz.ratio(variant, spelling) for variant in variants for spelling in spellings)
+
+
 def _matches_in_line(
     line: OcrLine,
     line_index: int,
@@ -89,7 +137,7 @@ def _matches_in_line(
             candidate = _window_text(line, start, size)
             if not candidate:
                 continue
-            score = max(fuzz.ratio(candidate, spelling) for spelling in spellings)
+            score = _window_score(line, start, size, spellings)
             if score < threshold:
                 continue
             better = best is None or (score, size) > (best.score, best.end - best.start)
@@ -145,7 +193,7 @@ def _absorb_translated_label(
             candidate = _window_text(line, end + offset, size)
             if not candidate:
                 continue
-            score = max(fuzz.ratio(candidate, spelling) for spelling in spellings)
+            score = _window_score(line, end + offset, size, spellings)
             if score >= threshold and (score, size) > best:
                 best = (score, size)
         if best[1] == 0:
