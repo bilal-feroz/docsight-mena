@@ -60,6 +60,62 @@ SCALAR_FIELDS: tuple[FieldSpec, ...] = (
 )
 
 
+# Leading characters EasyOCR consistently substitutes for a capital I opening
+# an identifier prefix. Measured across Arabic, English and mixed documents
+# alike on eval-corpus-v2: "INV-2026-296984" -> "[NV-2026-296984" on 12/12
+# Arabic and 12/12 mixed documents, plus multiple English ones - not a
+# language-specific defect, a font/engine one.
+_LEADING_BRACKET_CONFUSIONS: dict[str, str] = {"[": "I", "|": "I"}
+
+
+# A real identifier prefix in this domain is 2-3 letters ("INV", "PO"). Capped
+# well above that rather than tuned tight to it, so the guard is obviously a
+# domain-shape check and not a literal allowlist of those two strings.
+_MAX_PREFIX_LENGTH = 5
+
+
+def _normalize_identifier(raw: str) -> str:
+    """Correct known leading-character OCR confusions in an identifier.
+
+    Scoped tightly to the letter-prefix before the first ``-`` (``INV-``,
+    ``PO-``, the only two hyphenated identifier shapes in this domain) and
+    only when that prefix is short and contains a real letter. Both guards
+    matter, not just the letter one: a value-extraction defect elsewhere can
+    hand this function a whole contaminated phrase with no dash in it at all
+    (measured: ``vendor_tax_registration_number`` occasionally resolves to
+    ``"Due Date:  28/06/2026"`` when it grabs the wrong line). Without the
+    dash requirement, that whole phrase becomes "the prefix" and every ``0``
+    in the date gets rewritten to ``O`` - corrupting an already-wrong value
+    instead of leaving it alone. A pure-digit identifier such as a 15-digit
+    TRN has no dash and no letter either way, so it was never at risk, but the
+    guard is stated on shape, not on which field is being parsed.
+
+    Two corrections, both measured on real OCR output:
+
+    * A leading ``[`` or ``|`` is corrected to ``I`` - EasyOCR reads the
+      capital I opening ``INV-`` as one of these consistently.
+    * A ``0`` inside the (now known-short) alphabetic prefix is corrected to
+      ``O`` - the same stack reads the letter O opening ``PO-`` as a zero
+      (``PO-2026-0154`` -> ``P0-2026-0154``).
+
+    Confidence is already high on every one of these (0.67-0.99) before this
+    runs: the field was found, only its first character is wrong, and this is
+    the difference between 0% and a correct field. ``value`` (raw OCR text) is
+    never touched by this - only ``normalized_value`` is corrected, so the
+    reviewer still sees exactly what the page said.
+    """
+    if "-" not in raw:
+        return raw
+    prefix, separator, rest = raw.partition("-")
+    if not (1 <= len(prefix) <= _MAX_PREFIX_LENGTH and any(char.isalpha() for char in prefix)):
+        return raw
+    chars = list(prefix)
+    if chars[0] in _LEADING_BRACKET_CONFUSIONS:
+        chars[0] = _LEADING_BRACKET_CONFUSIONS[chars[0]]
+    chars = ["O" if char == "0" else char for char in chars]
+    return "".join(chars) + separator + rest
+
+
 def _pick_identifier(tokens: list[OcrToken]) -> list[OcrToken]:
     """Narrow a value region down to the token that is actually an identifier.
 
@@ -146,6 +202,13 @@ def _parse(kind: FieldKind, raw: str) -> tuple[object | None, list[str]]:
         elif is_date_ambiguous(raw):
             notes.append("date is ambiguous between day-first and month-first")
         return parsed_date, notes
+    if kind == "identifier":
+        normalized = _normalize_identifier(raw)
+        if normalized != raw:
+            notes.append(
+                f"corrected a likely leading-character OCR misread: {raw!r} -> {normalized!r}"
+            )
+        return (normalized or None), notes
     return (raw or None), notes
 
 

@@ -510,3 +510,93 @@ class TestBilingualTokenFusion:
             page, index, FieldSpec("customer_name", "text", block_label=True)
         )
         assert field.normalized_value == "مؤسسة رياح الشمال"
+
+
+def _identifier_field(page: OcrPage, name: str) -> ExtractedField[object]:
+    return extract_scalar_field(page, LabelIndex.build(page), FieldSpec(name, "identifier"))
+
+
+class TestIdentifierLeadingCharacterConfusion:
+    """EasyOCR reads the capital I opening ``INV-`` as ``[``, and the letter O
+    opening ``PO-`` as ``0`` - consistently, in Arabic, English and mixed
+    documents alike. Verified against the real pipeline on eval-corpus-v2:
+    12/12 Arabic and 12/12 mixed ``invoice_number`` values, and several
+    English ones, differ from ground truth only in this one leading
+    character, at confidence 0.67-0.99. See
+    reports/evaluation/arabic-failure-taxonomy.md, Category 3.
+    """
+
+    def test_bracket_for_capital_i_is_corrected(self) -> None:
+        page = _page_from_lines([["Invoice", "No.", "[NV-2026-296984"]])
+        field = _identifier_field(page, "invoice_number")
+        assert field.normalized_value == "INV-2026-296984"
+
+    def test_pipe_for_capital_i_is_corrected(self) -> None:
+        page = _page_from_lines([["Invoice", "No.", "|NV-2026-296984"]])
+        field = _identifier_field(page, "invoice_number")
+        assert field.normalized_value == "INV-2026-296984"
+
+    def test_zero_for_letter_o_is_corrected(self) -> None:
+        page = _page_from_lines([["PO", "Number", "P0-2026-0154"]])
+        field = _identifier_field(page, "purchase_order_number")
+        assert field.normalized_value == "PO-2026-0154"
+
+    def test_original_ocr_text_is_preserved(self) -> None:
+        """`value` keeps the raw OCR text; only `normalized_value` is corrected."""
+        page = _page_from_lines([["Invoice", "No.", "[NV-2026-296984"]])
+        field = _identifier_field(page, "invoice_number")
+        assert field.value == "[NV-2026-296984"
+        assert field.normalized_value == "INV-2026-296984"
+        assert any("corrected" in note for note in field.notes)
+
+    def test_a_correct_identifier_is_reported_unchanged(self) -> None:
+        page = _page_from_lines([["Invoice", "No.", "INV-2026-123456"]])
+        field = _identifier_field(page, "invoice_number")
+        assert field.value == "INV-2026-123456"
+        assert field.normalized_value == "INV-2026-123456"
+        assert not any("corrected" in note for note in field.notes)
+
+    def test_pure_digit_trn_is_never_touched(self) -> None:
+        """A TRN has no letter-prefix at all; the digits are the whole answer."""
+        page = _page_from_lines([["TRN", "336916494971273"]])
+        field = _identifier_field(page, "vendor_tax_registration_number")
+        assert field.normalized_value == "336916494971273"
+
+    def test_a_dashless_contaminated_value_is_left_alone(self) -> None:
+        """The counterexample this fix must not reintroduce.
+
+        Measured: `vendor_tax_registration_number` occasionally grabs the
+        wrong line entirely and resolves to `"Due Date:  28/06/2026"` — a
+        pre-existing, unrelated defect. That string has no dash, so an
+        earlier version of this fix treated the WHOLE phrase as "the prefix"
+        and rewrote every `0` to `O`, corrupting an already-wrong value
+        (`28/06/2026` -> `28/O6/2O26`) instead of leaving it alone. The dash
+        requirement means this never engages without a genuine
+        `PREFIX-YEAR-SERIAL` shape.
+        """
+        page = _page_from_lines([["TRN", "Due Date:  28/06/2026"]])
+        field = _identifier_field(page, "vendor_tax_registration_number")
+        assert field.normalized_value == "Due Date:  28/06/2026"
+
+    def test_a_long_prefix_is_not_corrected(self) -> None:
+        """Defensive cap: a genuine prefix in this domain is 2-3 letters. A
+        much longer alphabetic run before a dash is not one, even if it
+        happens to contain a zero."""
+        page = _page_from_lines([["Invoice", "No.", "SOMETHINGLONG-0123"]])
+        field = _identifier_field(page, "invoice_number")
+        assert field.normalized_value == "SOMETHINGLONG-0123"
+
+    def test_no_regression_on_english_only_document(self) -> None:
+        page = _page_from_lines([["PO", "Number", "P0-2026-9139"]])
+        field = _identifier_field(page, "purchase_order_number")
+        assert field.normalized_value == "PO-2026-9139"
+
+    def test_no_regression_on_arabic_only_document(self) -> None:
+        page = _page_from_lines([["رقم", "الفاتورة", "[NV-2026-522789"]])
+        field = _identifier_field(page, "invoice_number")
+        assert field.normalized_value == "INV-2026-522789"
+
+    def test_no_regression_on_mixed_document(self) -> None:
+        page = _page_from_lines([["Invoice", "No.", "الفاتورة", "[NV-2026-681900"]])
+        field = _identifier_field(page, "invoice_number")
+        assert field.normalized_value == "INV-2026-681900"
