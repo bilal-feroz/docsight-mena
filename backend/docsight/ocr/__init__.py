@@ -25,9 +25,10 @@ def build_provider(
 ) -> OcrProvider:
     """Construct the configured OCR provider.
 
-    The EasyOCR import is deliberately deferred to inside the branch: torch is an
-    optional dependency, and a default install that only uses the oracle provider
-    must not require a 1.2 GB deep-learning stack to be importable.
+    Real-provider imports are deliberately deferred to inside their branch:
+    torch and onnxruntime are optional dependencies, and a default install that
+    only uses the oracle provider must not require a deep-learning stack to be
+    importable.
     """
     resolved = settings or get_settings()
 
@@ -38,6 +39,15 @@ def build_provider(
         from docsight.ocr.easyocr_provider import EasyOcrProvider
 
         return EasyOcrProvider(
+            languages=resolved.ocr_languages,
+            device=resolved.ocr_device,
+            model_dir=resolved.ocr_model_dir,
+        )
+
+    if resolved.ocr_provider == "rapidocr":
+        from docsight.ocr.rapidocr_provider import RapidOcrProvider
+
+        return RapidOcrProvider(
             languages=resolved.ocr_languages,
             device=resolved.ocr_device,
             model_dir=resolved.ocr_model_dir,

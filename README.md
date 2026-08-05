@@ -29,13 +29,26 @@ cd backend
 uv sync
 ```
 
-Real OCR (EasyOCR) is an optional extra — the default install runs the full
-pipeline against the deterministic `oracle` provider, which needs no model
-download:
+Real OCR is an optional extra — the default install runs the full pipeline
+against the deterministic `oracle` provider, which needs no model download:
 
 ```bash
 uv sync --extra ocr
 ```
+
+There are two real providers, in separate extras because they share no
+dependencies. `ocr` installs EasyOCR and torch (~1.2 GB); `rapidocr` installs
+RapidOCR on ONNX Runtime (~13 MB of runtime, ~20 MB of models) and needs no
+deep-learning framework at all:
+
+```bash
+uv sync --extra rapidocr
+```
+
+Which to use is answered with measured numbers in
+[ADR-0008](docs/decisions/0008-ocr-provider-selection.md) — short version:
+EasyOCR is the default, RapidOCR is markedly better on Latin-script documents
+and markedly worse on Arabic digits and Arabic tables.
 
 GPU acceleration (CUDA) requires reinstalling torch from the PyTorch CUDA
 index after syncing — see [`docs/setup-gpu.md`](docs/setup-gpu.md).
@@ -78,7 +91,7 @@ file contains and the full methodology.
 
 ### Evaluation results
 
-**Measured on 2026-08-04**, commit `ce7a414`, EasyOCR 1.7.2 on an NVIDIA RTX
+**Measured on 2026-08-05**, commit `29b0cce`, EasyOCR 1.7.2 on an NVIDIA RTX
 3050 Laptop GPU (CUDA). Full report:
 [`reports/evaluation/latest.md`](reports/evaluation/latest.md).
 
@@ -86,47 +99,93 @@ file contains and the full methodology.
 > real-world scanned invoices.** No public Arabic invoice dataset with
 > field-level ground truth exists (see
 > [`docs/data-strategy.md`](docs/data-strategy.md)), so there is nothing to
-> validate against beyond synthetic documents rendered in a font
-> (Scheherazade New) held out from development. Do not read these as
+> validate against beyond synthetic documents. Do not read these as
 > real-world accuracy figures.
+>
+> **The Arabic and mixed columns below do not measure Arabic OCR at all.**
+> The held-out evaluation font, Scheherazade New, encodes 1 of 144 codepoints
+> in the Arabic Presentation Forms block, and the generator draws pre-shaped
+> Presentation Forms ([ADR-0006](docs/decisions/0006-arabic-rendering-without-raqm.md)),
+> so every Arabic glyph on every evaluation page renders as a `.notdef` box.
+> Both providers read those boxes correctly and score terribly for it. This is
+> a defect in the corpus, not in the recognisers — see
+> [`docs/ocr-provider-research.md`](docs/ocr-provider-research.md) and
+> [ADR-0008](docs/decisions/0008-ocr-provider-selection.md) for the evidence.
+> **Fixing it is the next piece of work.**
 
-| | Overall | English | Arabic | Mixed |
+| | Overall | English | Arabic† | Mixed† |
 |---|---|---|---|---|
 | Documents | 36 | 12 | 12 | 12 |
 | OCR character error rate | 45.0% | 6.4% | 57.9% | 64.0% |
+| OCR word error rate | 70.5% | 40.1% | 85.0% | 80.9% |
 | OCR digit error rate | 5.5% | 2.8% | 6.1% | 7.8% |
-| Field exact match (normalized, micro) | 30.4% | 72.0% | 4.2% | 14.9% |
-| Field F1 | 46.6% | 83.7% | 8.0% | 25.9% |
+| Field exact match (raw, micro) | 23.2% | 57.7% | 4.2% | 7.7% |
+| Field exact match (normalized, micro) | 34.5% | 84.5% | 4.2% | 14.9% |
+| Field F1 | 51.3% | 91.6% | 8.0% | 25.9% |
 | Line-item cell accuracy | 8.2% | 24.3% | 0.0% | 0.0% |
-| p50 total latency | 2,176 ms | — | — | — |
-| p50 OCR-stage latency | 2,126 ms | — | — | — |
+| Arithmetic consistency | 66.7% | 66.7% | n/a | n/a |
+| p50 / p95 total latency | 2,186 / 2,573 ms | — | — | — |
+| p50 / p95 OCR-stage latency | 2,139 / 2,513 ms | — | — | — |
+| p50 extraction-stage latency | 24 ms | — | — | — |
 
-**The Arabic and mixed-language numbers are dominated by one specific,
-confirmed failure mode**, not a general "Arabic is hard" statement: EasyOCR
-1.7.2 essentially fails to read this specific held-out font (Scheherazade
-New), repeatedly outputting a garbled `شاشاشا...` hallucination pattern in
-place of real Arabic text, while numbers and Latin identifiers on the same
-lines are read comparatively well. Verified by inspecting raw OCR output
-directly — see the Methodology and Representative Failures sections of
-[`latest.md`](reports/evaluation/latest.md). Whether this is specific to this
-font, to EasyOCR's Arabic model generally, or to this rendering pipeline is
-not yet known; the held-out-font corpus is a single font, not a
-representative sample of typefaces (also stated as a limitation in the
-report itself).
+† Not a measurement of Arabic recognition. See the caveat above.
 
-**Oracle-OCR baseline** (same extraction code, perfect ground-truth OCR
-input instead of EasyOCR) scores 97.6% field exact match overall — this
-isolates the gap above to OCR quality on this font, not to the extraction
-rules. The full oracle-vs-real comparison, per language, is in
-[`latest.md`](reports/evaluation/latest.md).
+**Oracle-OCR baseline** (same extraction code, perfect ground-truth OCR input)
+scores **100.0% field exact match on all three languages**. The extraction
+rules have no remaining gap on this corpus; every point of the shortfall above
+is recognition or rendering.
 
-A large share of the field-level misses trace to two identified, narrow root
-causes rather than random noise: (1) EasyOCR visually confuses the date
-separator `/` with `|`, and the date parser correctly refuses to guess a date
-it cannot parse rather than fabricate one; (2) a pre-existing rule-engine gap
-in parsing a bilingual VAT line's trailing rate annotation. Neither has been
-fixed as part of this evaluation slice — the harness's job is to measure and
-report, not to silently improve the score it produces.
+### Parser fixes, measured against the unchanged corpus
+
+Two confirmed extraction defects were fixed and the identical evaluation re-run
+— same seeds, same fonts, same scoring, same provider and device. Every OCR
+metric came back **identical to the digit**, so the movement below is
+attributable to the parser and to nothing else. Full table:
+[`comparison.md`](reports/evaluation/comparison.md).
+
+| | Before (`ce7a414`) | After (`29b0cce`) |
+|---|---|---|
+| Field exact match (normalized) — overall | 30.4% | 34.5% |
+| Field exact match (normalized) — English | 72.0% | 84.5% |
+| Field F1 — English | 83.7% | 91.6% |
+| `issue_date` | 5.6% | 33.3% |
+| `due_date` | 8.3% | 27.8% |
+| Arithmetic consistency | 50.0% | 66.7% |
+| Oracle-OCR field exact match | 97.6% | 100.0% |
+
+The two defects: EasyOCR reads a date's `/` as `|`, so numeric date components
+now accept an OCR-plausible separator run (never a global pipe substitution —
+`4|August|2026` is still rejected); and a bilingual VAT line's `(5%)` rate
+annotation was being returned as the VAT *amount*, verified under perfect OCR.
+
+### Provider comparison
+
+Two real providers now sit behind the same interface. Measured on the
+development fonts, because that is the only run in which Arabic renders — a
+**diagnostic, not a headline result**, since those are the fonts the system was
+developed against. EasyOCR on CUDA, RapidOCR on CPU (the ONNX Runtime CPU wheel
+has no CUDA provider), so the latency row is not like-for-like.
+
+| Metric | EasyOCR (cuda) | RapidOCR (cpu) |
+|---|---|---|
+| CER — English | 2.4% | **0.1%** |
+| CER — Arabic | **14.7%** | 26.7% |
+| Digit error rate — overall | **7.2%** | 22.5% |
+| Digit error rate — Arabic | **4.0%** | 34.1% |
+| Field exact match (normalized) — overall | 39.3% | **54.2%** |
+| Field exact match — English | 57.7% | **98.2%** |
+| Field exact match — Arabic | **44.0%** | 35.1% |
+| Line-item cell accuracy — Arabic | **49.1%** | 6.4% |
+| Arithmetic consistency | **90.5%** | 65.2% |
+| p50 total latency | 2,305 ms | **1,113 ms** |
+
+**EasyOCR remains the default.** RapidOCR wins on aggregate accuracy and is
+twice as fast on a CPU as EasyOCR is on a GPU, but it loses on the two things
+an invoice product cannot compromise: Arabic digits (34.1% error against 4.0%)
+and Arabic table structure. Both have the same cause, documented in ADR-0008 —
+RapidOCR's word boxes are sliced in visual order, which reverses RTL text, so
+this adapter emits Arabic lines whole and Arabic table rows cannot be split
+into columns.
 
 Calibration (ECE) was computed (0.145, n=263) but is intentionally not
 headlined as a primary result — see the report for why.

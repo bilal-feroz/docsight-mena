@@ -44,6 +44,14 @@ ocr = [
     "torchvision==0.28.0",
     "easyocr==1.7.2",
 ]
+# The second real provider. Deliberately a SEPARATE extra from `ocr`: its whole
+# advantage over EasyOCR is that it needs no deep-learning framework at all
+# (ONNX Runtime is ~13 MB against torch's ~1.2 GB), and folding it into `ocr`
+# would throw that away by making torch a transitive requirement of using it.
+rapidocr = [
+    "rapidocr==3.9.2",
+    "onnxruntime==1.28.0",
+]
 
 [dependency-groups]
 dev = [
@@ -134,6 +142,8 @@ module = [
     "bidi.*",             # rust extension, no stubs
     "pypdfium2.*",        # ctypes bindings, no py.typed
     "jiwer.*",
+    "rapidocr.*",         # no py.typed
+    "onnxruntime.*",      # partial stubs only
 ]
 ignore_missing_imports = true
 

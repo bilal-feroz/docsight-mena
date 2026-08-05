@@ -97,8 +97,8 @@ Reproduced with the **oracle** provider (perfect OCR) and from
 - [x] Phase 1 — parser fixes (dates, VAT) + regression tests, committed
 - [x] Phase 2 — unchanged evaluation rerun + comparison report, committed
 - [x] Phase 3 — Arabic OCR provider research, written before implementation
-- [ ] Phase 4 — provider implementation + benchmark on the same 36 docs
-- [ ] Final — ADR, README measured results, verification sweep
+- [x] Phase 4 — provider implementation + benchmark on the same 36 docs
+- [x] Final — ADR, README measured results, verification sweep
 
 ## Log
 
@@ -246,11 +246,104 @@ uv run --with rapidocr --with onnxruntime --no-project python <scratch probe>
 uv run --with fonttools --no-project python <scratch cmap probe>
 ```
 
+### Phase 4 — complete. See ADR-0008
+
+Added `docsight/ocr/rapidocr_provider.py`, the `rapidocr` extra (separate from
+`ocr` — its whole advantage is needing no torch), `Settings.ocr_provider`
+gained `"rapidocr"`, `build_provider` gained a branch, and
+`evaluation/run.py --provider` gained a choice. `evaluation/run.py` now also
+builds the report's `reproduce_command` from the actual arguments; it was
+hardcoded to `--provider easyocr --device cuda`, so any non-default run printed
+a false statement in a generated report.
+
+`tests/test_ocr_rapidocr.py`: 10 fast tests (device resolution, detection
+flattening, missing-dependency message) + 9 `slow` tests (full provider
+contract on all three languages, logical order, no presentation forms,
+word-level boxes). No model download in the fast path.
+
+**The word-box / RTL trade-off, which explains RapidOCR's Arabic numbers.**
+`return_word_box=True` gives per-word text, confidence and polygon — much better
+evidence than EasyOCR's phrases (`Invoice No.INV-2026-612317` as one detection).
+But RapidOCR derives word boxes by slicing the recognised line left to right,
+which is visual order, so on an RTL line every word's characters come back
+reversed. Caught by `assert_reads_logical_order`: reversed scored 100, logical
+60. Line-level output *is* logical (100 vs 67). So `_iter_detections` emits any
+Arabic-bearing line whole and splits only Latin lines into words. Correct and
+safe, and the direct cause of RapidOCR's Arabic table-cell collapse — the whole
+row arrives as one token, so no cell can be assigned to a column.
+
+Commands run (all 36 documents, 0 failures in all four):
+
+```
+uv run python -m evaluation.run --provider rapidocr --device cpu \
+    --out ../reports/evaluation/providers/rapidocr
+uv run python -m evaluation.run --provider rapidocr --device cpu --no-held-out-fonts \
+    --out ../reports/evaluation/diagnostic-dev-fonts/rapidocr
+uv run python -m evaluation.run --provider easyocr --device cuda --no-held-out-fonts \
+    --out ../reports/evaluation/diagnostic-dev-fonts/easyocr
+uv run python -m evaluation.compare --baseline ... --current ... --out ...
+```
+
+Dev-font diagnostic — the only run in which Arabic renders. **Diagnostic, not a
+reported result**: these are the fonts the system was developed against.
+
+| Metric | EasyOCR (cuda) | RapidOCR (cpu) |
+|---|---|---|
+| CER en / ar / mixed | 2.4 / **14.7** / **27.9%** | **0.1** / 26.7 / 40.6% |
+| WER en / ar / mixed | 14.5 / 35.8 / 47.9% | **0.9** / 37.2 / 58.5% |
+| Digit ER overall / ar | **7.2 / 4.0%** | 22.5 / 34.1% |
+| Field norm overall | 39.3% | **54.2%** |
+| Field norm en / ar / mixed | 57.7 / **44.0** / 16.1% | **98.2** / 35.1 / **29.2%** |
+| Field F1 overall | 56.4% | **70.3%** |
+| Cells overall / en / ar / mixed | **58.2** / 75.7 / **49.1 / 49.5%** | 36.0 / **99.5** / 6.4 / 0.0% |
+| Arithmetic consistency | **90.5%** | 65.2% |
+| p50 / p95 total latency | 2,305 / 2,688 ms | **1,113 / 1,322 ms** |
+| Oracle-OCR field norm | 100.0% | 100.0% |
+
+Held-out corpus (English is real; Arabic and mixed are the tofu pages):
+
+| Metric | EasyOCR (cuda) | RapidOCR (cpu) |
+|---|---|---|
+| CER / WER — English | 6.4 / 40.1% | **0.5 / 4.8%** |
+| Field norm — English | 84.5% | **92.3%** |
+| Field F1 — English | 91.6% | **96.0%** |
+| Cells — English | 24.3% | **96.2%** |
+| Arithmetic consistency | 66.7% | **100.0%** |
+| p50 total latency | 2,186 ms | **1,456 ms** |
+
+Devices differ (the `onnxruntime` CPU wheel has no `CUDAExecutionProvider`), so
+latency is not like-for-like — and RapidOCR is still twice as fast on CPU as
+EasyOCR on GPU. GPU memory was not measurable for RapidOCR for the same reason.
+
+**Decision: EasyOCR stays the default.** RapidOCR wins aggregate accuracy and
+speed but loses on Arabic digits (34.1% vs 4.0%) and Arabic tables (6.4% vs
+49.1%), which an invoice product cannot trade away. RapidOCR ships as a
+selectable provider and is the recommended choice for Latin-dominant documents.
+
+### Unresolved issues
+
+1. **The corpus does not render Arabic.** Highest-value fix in the project.
+   Scheherazade New encodes 1/144 Presentation Forms; the generator draws them.
+   `uharfbuzz` is installed and ADR-0006 already names it as the reserved
+   fallback for exactly this. Cairo (89/144) means the dev corpus is partly
+   affected too. Not fixed here: changing fonts or the generator is outside
+   this slice's stated scope.
+2. **RapidOCR word boxes are visual-order on RTL lines.** Fixing this — and
+   proving it with `assert_reads_logical_order` — is the single change that
+   would make RapidOCR the default outright. Not guessed at, because a wrong
+   bidi transform is the exact defect class ADR-0006 exists to prevent.
+3. `AED 4.733.45` (a comma OCRed as a dot) still normalizes to `473345`.
+   `_resolve_separators` treats a repeated separator as thousands grouping —
+   the documented ambiguity rule, pinned by a test, not this slice's defect.
+4. `due_date` on mixed documents carries a polluted raw prefix; the date parses
+   correctly, raw exact match suffers.
+5. `purchase_order_number` is 0.0% on the held-out corpus in both providers.
+   Not investigated.
+
 ### Next exact action
 
-Phase 4: implement `RapidOcrProvider` behind the existing `OcrProvider`
-interface, wire it into `build_provider`, `Settings.ocr_provider` and
-`evaluation/run.py --provider`, then benchmark it against EasyOCR on the
-unchanged 36-document corpus **and** on a clearly-labelled dev-font diagnostic
-run (`--no-held-out-fonts`), because only the latter can say anything about
-Arabic recognition.
+Fix the generator's Arabic rendering so it does not depend on the deprecated
+Presentation Forms block — `uharfbuzz` shaping in `synthetic/shaping.py`, per
+ADR-0006's own reserved fallback — then re-run all four evaluations. Every
+Arabic number in this repository is meaningless until that is done. **Frontend
+work should not start before it.**
