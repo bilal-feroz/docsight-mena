@@ -8,6 +8,7 @@ recognition rather than to extraction logic (ADR-0003).
 
 from __future__ import annotations
 
+from datetime import date
 from decimal import Decimal
 
 import pytest
@@ -600,3 +601,92 @@ class TestIdentifierLeadingCharacterConfusion:
         page = _page_from_lines([["Invoice", "No.", "الفاتورة", "[NV-2026-681900"]])
         field = _identifier_field(page, "invoice_number")
         assert field.normalized_value == "INV-2026-681900"
+
+
+def _date_field(page: OcrPage, name: str) -> ExtractedField[object]:
+    return extract_scalar_field(page, LabelIndex.build(page), FieldSpec(name, "date"))
+
+
+class TestLabelValueTokenFusion:
+    """EasyOCR sometimes fuses a label's tail with its own value into one
+    token, with no space in between: ``"الاستحقاق : 2026|04|13"``. Measured
+    on eval-corpus-v2, `due_date`'s Arabic label continuation and its value
+    fuse this way on Arabic-only documents. Whole-string ratio against the
+    spelling ``"تاريخ الاستحقاق"`` scores 73.2 - just under the 78 threshold -
+    so the label never matched at all, and `due_date` fell back to a
+    cross-field false match on `issue_date`'s own label, returning
+    *issue_date's value*. See
+    reports/evaluation/arabic-failure-taxonomy.md, Category 2.
+    """
+
+    def test_fused_label_and_value_resolves_the_real_date(self) -> None:
+        page = _page_from_lines([["تاريخ", "الاستحقاق : 2026|04|13"]])
+        field = _date_field(page, "due_date")
+        assert field.normalized_value == date(2026, 4, 13)
+
+    def test_fused_match_scores_the_full_label(self) -> None:
+        page = _page_from_lines([["تاريخ", "الاستحقاق : 2026|04|13"]])
+        index = LabelIndex.build(page)
+        candidates = index.candidates("due_date")
+        assert candidates
+        assert candidates[0].score == 100.0
+        assert candidates[0].inline_value == "2026|04|13"
+
+    def test_original_ocr_text_is_preserved(self) -> None:
+        page = _page_from_lines([["تاريخ", "الاستحقاق : 2026|04|13"]])
+        assert page.lines[0].tokens[1].text == "الاستحقاق : 2026|04|13"
+
+    def test_recovered_value_is_noted(self) -> None:
+        page = _page_from_lines([["تاريخ", "الاستحقاق : 2026|04|13"]])
+        field = _date_field(page, "due_date")
+        assert any("recovered from inside the label" in note for note in field.notes)
+
+    def test_bounding_box_is_the_fused_tokens_own_box(self) -> None:
+        page = _page_from_lines([["تاريخ", "الاستحقاق : 2026|04|13"]])
+        field = _date_field(page, "due_date")
+        assert field.bbox == page.lines[0].tokens[1].bbox
+
+    def test_unparseable_recovered_text_falls_through_honestly(self) -> None:
+        """When the label recovers but the embedded digits are not a shape
+        `parse_date` accepts, the field must report absence, not a guess.
+
+        This is a genuine, separate gap from the fusion this fix targets: the
+        digit *groups* inside the token were scrambled by OCR/bidi
+        (`"12/2026|15"` for an expected `15/12/2026`), which no amount of
+        label-matching can recover. `extract_scalar_field`'s "first candidate
+        that actually parses" rule must still hold with an inline value in
+        the mix - a match that cannot be parsed is a fallback, never a result.
+        """
+        page = _page_from_lines([["تاريخ", "الاستحقاق : 12/2026|15"]])
+        field = _date_field(page, "due_date")
+        assert field.normalized_value is None
+        assert any("could not parse a date" in note for note in field.notes)
+        assert any("recovered from inside the label" in note for note in field.notes)
+
+    def test_identifiers_never_trigger_this_fallback(self) -> None:
+        """No identifier in this domain contains a colon; the anchor cannot
+        misfire on one."""
+        page = _page_from_lines([["Invoice", "No.", "INV-2026-123456"]])
+        index = LabelIndex.build(page)
+        match = index.candidates("invoice_number")[0]
+        assert match.inline_value is None
+
+    def test_a_bare_value_with_no_label_prefix_does_not_match(self) -> None:
+        """The colon anchor is necessary but not sufficient - the label side
+        still has to mean something."""
+        page = _page_from_lines([["مرحبا", ": 2026|04|13"]])
+        index = LabelIndex.build(page)
+        assert index.candidates("due_date") == []
+
+    def test_ordinary_unfused_labels_are_unaffected(self) -> None:
+        """A clean, already-separate label and value must not be routed
+        through the fusion fallback at all."""
+        page = _page_from_lines([["Due", "Date", "13/04/2026"]])
+        field = _date_field(page, "due_date")
+        assert field.normalized_value == date(2026, 4, 13)
+        assert not any("recovered from inside the label" in note for note in field.notes)
+
+    def test_english_only_document_is_unaffected(self) -> None:
+        page = _page_from_lines([["Due", "Date:", "13/04/2026"]])
+        field = _date_field(page, "due_date")
+        assert field.normalized_value == date(2026, 4, 13)

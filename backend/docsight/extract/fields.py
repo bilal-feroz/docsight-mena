@@ -22,10 +22,12 @@ from docsight.schemas.invoice import ExtractedField
 from docsight.schemas.ocr import OcrPage, OcrToken
 from docsight.text import (
     detect_currency,
+    detect_script,
     is_amount_token,
     is_date_ambiguous,
     is_rate_annotation,
     normalize_for_matching,
+    normalize_text,
     parse_date,
     parse_decimal,
     parse_rate_annotation,
@@ -232,6 +234,29 @@ def _candidate_tokens(
     return tokens_below(page, match.bbox) or beside
 
 
+def _inline_value_token(match: LabelMatch) -> OcrToken:
+    """Wrap a label:value fusion's recovered value fragment as one token.
+
+    There is no token boundary to point ``value_tokens`` at: the value never
+    existed as its own OCR detection, it was fused into the label's own last
+    token (``docsight.extract.matching._split_fused_label_value``). The fused
+    token's own bounding box and confidence are reused as evidence — an
+    honest box that contains the value's pixels, even though it is not a
+    tight crop around only the digits.
+    """
+    source = match.tokens[-1]
+    value = match.inline_value
+    assert value is not None, "caller must check match.inline_value first"
+    return OcrToken(
+        text=value,
+        normalized_text=normalize_text(value),
+        confidence=source.confidence,
+        bbox=source.bbox,
+        page_number=source.page_number,
+        script=detect_script(value),
+    )
+
+
 def extract_scalar_field(
     page: OcrPage, index: LabelIndex, spec: FieldSpec
 ) -> ExtractedField[object]:
@@ -252,11 +277,16 @@ def extract_scalar_field(
 
     for match in candidates:
         tokens = _candidate_tokens(page, index, match, spec)
+        extra_notes: list[str] = []
+        if not tokens and match.inline_value is not None:
+            tokens = [_inline_value_token(match)]
+            extra_notes.append(
+                f"value recovered from inside the label's own token: {match.inline_value!r}"
+            )
         if not tokens:
             continue
 
         region_text = join_tokens(tokens)
-        extra_notes: list[str] = []
         if spec.kind == "identifier":
             tokens = _pick_identifier(tokens)
         elif spec.kind == "decimal":
