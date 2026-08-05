@@ -14,42 +14,6 @@
       "was_flagged_for_review": true
     },
     {
-      "confidence": 0.6219298346373516,
-      "doc_id": "eval-en-000",
-      "expected_normalized": "115062057645687",
-      "expected_value": "115062057645687",
-      "field": "vendor_tax_registration_number",
-      "kind": "field_mismatch",
-      "language": "en",
-      "predicted_normalized": "Due Date:  28/06/2026",
-      "predicted_value": "Due Date:  28/06/2026",
-      "was_flagged_for_review": true
-    },
-    {
-      "confidence": 0.7738053467654011,
-      "doc_id": "eval-en-000",
-      "expected_normalized": "PO-2026-5243",
-      "expected_value": "PO-2026-5243",
-      "field": "purchase_order_number",
-      "kind": "field_mismatch",
-      "language": "en",
-      "predicted_normalized": "P0-2026-5243",
-      "predicted_value": "P0-2026-5243",
-      "was_flagged_for_review": false
-    },
-    {
-      "confidence": 0.0,
-      "doc_id": "eval-en-000",
-      "expected_normalized": "2026-06-28",
-      "expected_value": "28/06/2026",
-      "field": "due_date",
-      "kind": "field_mismatch",
-      "language": "en",
-      "predicted_normalized": null,
-      "predicted_value": null,
-      "was_flagged_for_review": true
-    },
-    {
       "confidence": 0.12013341901056862,
       "doc_id": "eval-en-000",
       "expected_normalized": "0.00",
@@ -155,30 +119,6 @@
       "language": "en",
       "predicted_normalized": "248 King Fahd Road Jeddah",
       "predicted_value": "248 King Fahd Road Jeddah",
-      "was_flagged_for_review": true
-    },
-    {
-      "confidence": 0.7675975889180392,
-      "doc_id": "eval-en-001",
-      "expected_normalized": "PO-2026-3110",
-      "expected_value": "PO-2026-3110",
-      "field": "purchase_order_number",
-      "kind": "field_mismatch",
-      "language": "en",
-      "predicted_normalized": "P0-2026-3110",
-      "predicted_value": "P0-2026-3110",
-      "was_flagged_for_review": false
-    },
-    {
-      "confidence": 0.0,
-      "doc_id": "eval-en-001",
-      "expected_normalized": "2026-11-26",
-      "expected_value": "26/11/2026",
-      "field": "issue_date",
-      "kind": "field_mismatch",
-      "language": "en",
-      "predicted_normalized": null,
-      "predicted_value": null,
       "was_flagged_for_review": true
     },
     {
@@ -302,54 +242,6 @@
       "was_flagged_for_review": true
     },
     {
-      "confidence": 0.7648672625936975,
-      "doc_id": "eval-en-002",
-      "expected_normalized": "329084704421193",
-      "expected_value": "329084704421193",
-      "field": "vendor_tax_registration_number",
-      "kind": "field_mismatch",
-      "language": "en",
-      "predicted_normalized": "Due Date:  22/02/2026",
-      "predicted_value": "Due Date:  22/02/2026",
-      "was_flagged_for_review": false
-    },
-    {
-      "confidence": 0.7366768044049377,
-      "doc_id": "eval-en-002",
-      "expected_normalized": "PO-2026-9139",
-      "expected_value": "PO-2026-9139",
-      "field": "purchase_order_number",
-      "kind": "field_mismatch",
-      "language": "en",
-      "predicted_normalized": "P0-2026-9139",
-      "predicted_value": "P0-2026-9139",
-      "was_flagged_for_review": true
-    },
-    {
-      "confidence": 0.0,
-      "doc_id": "eval-en-002",
-      "expected_normalized": "2026-01-08",
-      "expected_value": "08/01/2026",
-      "field": "issue_date",
-      "kind": "field_mismatch",
-      "language": "en",
-      "predicted_normalized": null,
-      "predicted_value": null,
-      "was_flagged_for_review": true
-    },
-    {
-      "confidence": 0.0,
-      "doc_id": "eval-en-002",
-      "expected_normalized": "2026-02-22",
-      "expected_value": "22/02/2026",
-      "field": "due_date",
-      "kind": "field_mismatch",
-      "language": "en",
-      "predicted_normalized": null,
-      "predicted_value": null,
-      "was_flagged_for_review": true
-    },
-    {
       "confidence": 0.7578755796921723,
       "doc_id": "eval-en-002",
       "expected_normalized": "SAR",
@@ -455,54 +347,6 @@
       "language": "en",
       "predicted_normalized": "46 Corniche Street  Riyadh",
       "predicted_value": "46 Corniche Street  Riyadh",
-      "was_flagged_for_review": true
-    },
-    {
-      "confidence": 0.38891204463322626,
-      "doc_id": "eval-en-003",
-      "expected_normalized": "221117164367116",
-      "expected_value": "221117164367116",
-      "field": "vendor_tax_registration_number",
-      "kind": "field_mismatch",
-      "language": "en",
-      "predicted_normalized": "Due Date:   04/08/2026",
-      "predicted_value": "Due Date:   04/08/2026",
-      "was_flagged_for_review": true
-    },
-    {
-      "confidence": 0.7532810611946431,
-      "doc_id": "eval-en-003",
-      "expected_normalized": "PO-2026-0430",
-      "expected_value": "PO-2026-0430",
-      "field": "purchase_order_number",
-      "kind": "field_mismatch",
-      "language": "en",
-      "predicted_normalized": "P0-2026-0430",
-      "predicted_value": "P0-2026-0430",
-      "was_flagged_for_review": false
-    },
-    {
-      "confidence": 0.0,
-      "doc_id": "eval-en-003",
-      "expected_normalized": "2026-06-05",
-      "expected_value": "05/06/2026",
-      "field": "issue_date",
-      "kind": "field_mismatch",
-      "language": "en",
-      "predicted_normalized": null,
-      "predicted_value": null,
-      "was_flagged_for_review": true
-    },
-    {
-      "confidence": 0.0,
-      "doc_id": "eval-en-003",
-      "expected_normalized": "2026-08-04",
-      "expected_value": "04/08/2026",
-      "field": "due_date",
-      "kind": "field_mismatch",
-      "language": "en",
-      "predicted_normalized": null,
-      "predicted_value": null,
       "was_flagged_for_review": true
     },
     {
@@ -638,42 +482,6 @@
       "was_flagged_for_review": true
     },
     {
-      "confidence": 0.6946522178268664,
-      "doc_id": "eval-en-004",
-      "expected_normalized": "INV-2026-050049",
-      "expected_value": "INV-2026-050049",
-      "field": "invoice_number",
-      "kind": "field_mismatch",
-      "language": "en",
-      "predicted_normalized": "[NV-2026-050049",
-      "predicted_value": "[NV-2026-050049",
-      "was_flagged_for_review": true
-    },
-    {
-      "confidence": 0.7192143798554529,
-      "doc_id": "eval-en-004",
-      "expected_normalized": "PO-2026-2821",
-      "expected_value": "PO-2026-2821",
-      "field": "purchase_order_number",
-      "kind": "field_mismatch",
-      "language": "en",
-      "predicted_normalized": "P0-2026-2821",
-      "predicted_value": "P0-2026-2821",
-      "was_flagged_for_review": true
-    },
-    {
-      "confidence": 0.0,
-      "doc_id": "eval-en-004",
-      "expected_normalized": "2026-12-21",
-      "expected_value": "21/12/2026",
-      "field": "issue_date",
-      "kind": "field_mismatch",
-      "language": "en",
-      "predicted_normalized": null,
-      "predicted_value": null,
-      "was_flagged_for_review": true
-    },
-    {
       "confidence": 0.12013341901056862,
       "doc_id": "eval-en-004",
       "expected_normalized": "0.00",
@@ -755,42 +563,6 @@
       "language": "en",
       "predicted_normalized": "55.5",
       "predicted_value": "٥٥ ،٥",
-      "was_flagged_for_review": true
-    },
-    {
-      "confidence": 0.48625004803516914,
-      "doc_id": "eval-en-005",
-      "expected_normalized": "743712690290986",
-      "expected_value": "743712690290986",
-      "field": "vendor_tax_registration_number",
-      "kind": "field_mismatch",
-      "language": "en",
-      "predicted_normalized": "Due Date:   08/03|2026",
-      "predicted_value": "Due Date:   08/03|2026",
-      "was_flagged_for_review": true
-    },
-    {
-      "confidence": 0.994579485898838,
-      "doc_id": "eval-en-005",
-      "expected_normalized": "PO-2026-9832",
-      "expected_value": "PO-2026-9832",
-      "field": "purchase_order_number",
-      "kind": "field_mismatch",
-      "language": "en",
-      "predicted_normalized": "P0-2026-9832",
-      "predicted_value": "P0-2026-9832",
-      "was_flagged_for_review": false
-    },
-    {
-      "confidence": 0.0,
-      "doc_id": "eval-en-005",
-      "expected_normalized": "2026-03-08",
-      "expected_value": "08/03/2026",
-      "field": "due_date",
-      "kind": "field_mismatch",
-      "language": "en",
-      "predicted_normalized": null,
-      "predicted_value": null,
       "was_flagged_for_review": true
     },
     {
@@ -887,42 +659,6 @@
       "language": "en",
       "predicted_normalized": "41 Olaya Street  Jeddah",
       "predicted_value": "41 Olaya Street  Jeddah",
-      "was_flagged_for_review": true
-    },
-    {
-      "confidence": 0.33681303738222784,
-      "doc_id": "eval-en-006",
-      "expected_normalized": "944599827892095",
-      "expected_value": "944599827892095",
-      "field": "vendor_tax_registration_number",
-      "kind": "field_mismatch",
-      "language": "en",
-      "predicted_normalized": "Due Date:   06/04/2026",
-      "predicted_value": "Due Date:   06/04/2026",
-      "was_flagged_for_review": true
-    },
-    {
-      "confidence": 0.7111493373502734,
-      "doc_id": "eval-en-006",
-      "expected_normalized": "PO-2026-8836",
-      "expected_value": "PO-2026-8836",
-      "field": "purchase_order_number",
-      "kind": "field_mismatch",
-      "language": "en",
-      "predicted_normalized": "P0-2026-8836",
-      "predicted_value": "P0-2026-8836",
-      "was_flagged_for_review": true
-    },
-    {
-      "confidence": 0.0,
-      "doc_id": "eval-en-006",
-      "expected_normalized": "2026-04-06",
-      "expected_value": "06/04/2026",
-      "field": "due_date",
-      "kind": "field_mismatch",
-      "language": "en",
-      "predicted_normalized": null,
-      "predicted_value": null,
       "was_flagged_for_review": true
     },
     {
@@ -1031,18 +767,6 @@
       "language": "en",
       "predicted_normalized": "215 Olaya Street Abu Dhabi",
       "predicted_value": "215 Olaya Street Abu Dhabi",
-      "was_flagged_for_review": true
-    },
-    {
-      "confidence": 0.6015270855369896,
-      "doc_id": "eval-en-007",
-      "expected_normalized": "PO-2026-4616",
-      "expected_value": "PO-2026-4616",
-      "field": "purchase_order_number",
-      "kind": "field_mismatch",
-      "language": "en",
-      "predicted_normalized": "P0-2026-4616",
-      "predicted_value": "P0-2026-4616",
       "was_flagged_for_review": true
     },
     {
@@ -1166,18 +890,6 @@
       "was_flagged_for_review": false
     },
     {
-      "confidence": 0.7376512104459468,
-      "doc_id": "eval-en-008",
-      "expected_normalized": "PO-2026-9064",
-      "expected_value": "PO-2026-9064",
-      "field": "purchase_order_number",
-      "kind": "field_mismatch",
-      "language": "en",
-      "predicted_normalized": "P0-2026-9064",
-      "predicted_value": "P0-2026-9064",
-      "was_flagged_for_review": true
-    },
-    {
       "confidence": 0.48310277046652256,
       "doc_id": "eval-en-008",
       "expected_normalized": "24426.68",
@@ -1295,42 +1007,6 @@
       "language": "en",
       "predicted_normalized": "Io0 Sheikh Zayed Road, Dubai",
       "predicted_value": "Io0 Sheikh Zayed Road, Dubai",
-      "was_flagged_for_review": true
-    },
-    {
-      "confidence": 0.6675680183204689,
-      "doc_id": "eval-en-009",
-      "expected_normalized": "INV-2026-600369",
-      "expected_value": "INV-2026-600369",
-      "field": "invoice_number",
-      "kind": "field_mismatch",
-      "language": "en",
-      "predicted_normalized": "[NV-2026-600369",
-      "predicted_value": "[NV-2026-600369",
-      "was_flagged_for_review": true
-    },
-    {
-      "confidence": 0.763859476963114,
-      "doc_id": "eval-en-009",
-      "expected_normalized": "PO-2026-6357",
-      "expected_value": "PO-2026-6357",
-      "field": "purchase_order_number",
-      "kind": "field_mismatch",
-      "language": "en",
-      "predicted_normalized": "P0-2026-6357",
-      "predicted_value": "P0-2026-6357",
-      "was_flagged_for_review": false
-    },
-    {
-      "confidence": 0.0,
-      "doc_id": "eval-en-009",
-      "expected_normalized": "2026-07-28",
-      "expected_value": "28/07/2026",
-      "field": "issue_date",
-      "kind": "field_mismatch",
-      "language": "en",
-      "predicted_normalized": null,
-      "predicted_value": null,
       "was_flagged_for_review": true
     },
     {
@@ -1466,18 +1142,6 @@
       "was_flagged_for_review": false
     },
     {
-      "confidence": 0.673536196062962,
-      "doc_id": "eval-en-010",
-      "expected_normalized": "PO-2026-4455",
-      "expected_value": "PO-2026-4455",
-      "field": "purchase_order_number",
-      "kind": "field_mismatch",
-      "language": "en",
-      "predicted_normalized": "P0-2026-4455",
-      "predicted_value": "P0-2026-4455",
-      "was_flagged_for_review": true
-    },
-    {
       "confidence": 0.12013341901056862,
       "doc_id": "eval-en-010",
       "expected_normalized": "0.00",
@@ -1571,42 +1235,6 @@
       "language": "en",
       "predicted_normalized": "55.5",
       "predicted_value": "٥٥ ،٥",
-      "was_flagged_for_review": true
-    },
-    {
-      "confidence": 0.5280092457014627,
-      "doc_id": "eval-en-011",
-      "expected_normalized": "073825502943136",
-      "expected_value": "073825502943136",
-      "field": "vendor_tax_registration_number",
-      "kind": "field_mismatch",
-      "language": "en",
-      "predicted_normalized": "Due Date:   09|12/2026",
-      "predicted_value": "Due Date:   09|12/2026",
-      "was_flagged_for_review": true
-    },
-    {
-      "confidence": 0.5197212056848031,
-      "doc_id": "eval-en-011",
-      "expected_normalized": "PO-2026-4874",
-      "expected_value": "PO-2026-4874",
-      "field": "purchase_order_number",
-      "kind": "field_mismatch",
-      "language": "en",
-      "predicted_normalized": "P0-2026-4874",
-      "predicted_value": "P0-2026-4874",
-      "was_flagged_for_review": true
-    },
-    {
-      "confidence": 0.0,
-      "doc_id": "eval-en-011",
-      "expected_normalized": "2026-12-09",
-      "expected_value": "09/12/2026",
-      "field": "due_date",
-      "kind": "field_mismatch",
-      "language": "en",
-      "predicted_normalized": null,
-      "predicted_value": null,
       "was_flagged_for_review": true
     },
     {
@@ -1718,18 +1346,6 @@
       "was_flagged_for_review": true
     },
     {
-      "confidence": 0.8508954213651478,
-      "doc_id": "eval-ar-000",
-      "expected_normalized": "INV-2026-296984",
-      "expected_value": "INV-2026-296984",
-      "field": "invoice_number",
-      "kind": "field_mismatch",
-      "language": "ar",
-      "predicted_normalized": "[NV-2026-296984",
-      "predicted_value": "[NV-2026-296984",
-      "was_flagged_for_review": false
-    },
-    {
       "confidence": 0.0,
       "doc_id": "eval-ar-000",
       "expected_normalized": "PO-2026-9128",
@@ -1739,18 +1355,6 @@
       "language": "ar",
       "predicted_normalized": null,
       "predicted_value": null,
-      "was_flagged_for_review": true
-    },
-    {
-      "confidence": 0.5054508891549709,
-      "doc_id": "eval-ar-000",
-      "expected_normalized": "2026-04-13",
-      "expected_value": "13/04/2026",
-      "field": "due_date",
-      "kind": "field_mismatch",
-      "language": "ar",
-      "predicted_normalized": "2026-02-27",
-      "predicted_value": "27|02/2026",
       "was_flagged_for_review": true
     },
     {
@@ -1874,30 +1478,6 @@
       "was_flagged_for_review": true
     },
     {
-      "confidence": 0.8596660700327292,
-      "doc_id": "eval-ar-001",
-      "expected_normalized": "INV-2026-352606",
-      "expected_value": "INV-2026-352606",
-      "field": "invoice_number",
-      "kind": "field_mismatch",
-      "language": "ar",
-      "predicted_normalized": "[NV-2026-352606",
-      "predicted_value": "[NV-2026-352606",
-      "was_flagged_for_review": false
-    },
-    {
-      "confidence": 0.785879389710347,
-      "doc_id": "eval-ar-001",
-      "expected_normalized": "PO-2026-0154",
-      "expected_value": "PO-2026-0154",
-      "field": "purchase_order_number",
-      "kind": "field_mismatch",
-      "language": "ar",
-      "predicted_normalized": "P0-2026-0154",
-      "predicted_value": "P0-2026-0154",
-      "was_flagged_for_review": false
-    },
-    {
       "confidence": 0.481402066433623,
       "doc_id": "eval-ar-001",
       "expected_normalized": "2026-12-15",
@@ -2004,18 +1584,6 @@
       "predicted_normalized": "شارع الوصل  الشارقة",
       "predicted_value": "شارع الوصل  الشارقة",
       "was_flagged_for_review": true
-    },
-    {
-      "confidence": 0.817051500196056,
-      "doc_id": "eval-ar-002",
-      "expected_normalized": "INV-2026-332229",
-      "expected_value": "INV-2026-332229",
-      "field": "invoice_number",
-      "kind": "field_mismatch",
-      "language": "ar",
-      "predicted_normalized": "[NV-2026-332229",
-      "predicted_value": "[NV-2026-332229",
-      "was_flagged_for_review": false
     },
     {
       "confidence": 0.0,
@@ -2330,42 +1898,6 @@
       "was_flagged_for_review": true
     },
     {
-      "confidence": 0.8497043634892053,
-      "doc_id": "eval-ar-003",
-      "expected_normalized": "INV-2026-395125",
-      "expected_value": "INV-2026-395125",
-      "field": "invoice_number",
-      "kind": "field_mismatch",
-      "language": "ar",
-      "predicted_normalized": "[NV-2026-395125",
-      "predicted_value": "[NV-2026-395125",
-      "was_flagged_for_review": false
-    },
-    {
-      "confidence": 0.7586843006513643,
-      "doc_id": "eval-ar-003",
-      "expected_normalized": "PO-2026-5974",
-      "expected_value": "PO-2026-5974",
-      "field": "purchase_order_number",
-      "kind": "field_mismatch",
-      "language": "ar",
-      "predicted_normalized": "P0-2026-5974",
-      "predicted_value": "P0-2026-5974",
-      "was_flagged_for_review": false
-    },
-    {
-      "confidence": 0.6837989776908218,
-      "doc_id": "eval-ar-003",
-      "expected_normalized": "2026-02-11",
-      "expected_value": "11/02/2026",
-      "field": "due_date",
-      "kind": "field_mismatch",
-      "language": "ar",
-      "predicted_normalized": "2026-01-27",
-      "predicted_value": "27|01/2026",
-      "was_flagged_for_review": true
-    },
-    {
       "confidence": 0.4481481481481483,
       "doc_id": "eval-ar-003",
       "expected_normalized": "154251.30",
@@ -2486,18 +2018,6 @@
       "was_flagged_for_review": true
     },
     {
-      "confidence": 0.8093250303418609,
-      "doc_id": "eval-ar-004",
-      "expected_normalized": "INV-2026-738096",
-      "expected_value": "INV-2026-738096",
-      "field": "invoice_number",
-      "kind": "field_mismatch",
-      "language": "ar",
-      "predicted_normalized": "[NV-2026-738096",
-      "predicted_value": "[NV-2026-738096",
-      "was_flagged_for_review": false
-    },
-    {
       "confidence": 0.0,
       "doc_id": "eval-ar-004",
       "expected_normalized": "PO-2026-9858",
@@ -2591,30 +2111,6 @@
       "language": "ar",
       "predicted_normalized": "شارع الوصل  الرياض",
       "predicted_value": "شارع الوصل  الرياض",
-      "was_flagged_for_review": true
-    },
-    {
-      "confidence": 0.8482249018575193,
-      "doc_id": "eval-ar-005",
-      "expected_normalized": "INV-2026-716285",
-      "expected_value": "INV-2026-716285",
-      "field": "invoice_number",
-      "kind": "field_mismatch",
-      "language": "ar",
-      "predicted_normalized": "[NV-2026-716285",
-      "predicted_value": "[NV-2026-716285",
-      "was_flagged_for_review": false
-    },
-    {
-      "confidence": 0.6904955338271906,
-      "doc_id": "eval-ar-005",
-      "expected_normalized": "PO-2026-8207",
-      "expected_value": "PO-2026-8207",
-      "field": "purchase_order_number",
-      "kind": "field_mismatch",
-      "language": "ar",
-      "predicted_normalized": "P0-2026-8207",
-      "predicted_value": "P0-2026-8207",
       "was_flagged_for_review": true
     },
     {
@@ -2736,18 +2232,6 @@
       "predicted_normalized": "شارع العلياء الشارقة",
       "predicted_value": "شارع العلياء الشارقة",
       "was_flagged_for_review": true
-    },
-    {
-      "confidence": 0.846467637529081,
-      "doc_id": "eval-ar-006",
-      "expected_normalized": "INV-2026-799859",
-      "expected_value": "INV-2026-799859",
-      "field": "invoice_number",
-      "kind": "field_mismatch",
-      "language": "ar",
-      "predicted_normalized": "[NV-2026-799859",
-      "predicted_value": "[NV-2026-799859",
-      "was_flagged_for_review": false
     },
     {
       "confidence": 0.0,
@@ -2882,18 +2366,6 @@
       "was_flagged_for_review": true
     },
     {
-      "confidence": 0.8546931214110007,
-      "doc_id": "eval-ar-007",
-      "expected_normalized": "INV-2026-634893",
-      "expected_value": "INV-2026-634893",
-      "field": "invoice_number",
-      "kind": "field_mismatch",
-      "language": "ar",
-      "predicted_normalized": "[NV-2026-634893",
-      "predicted_value": "[NV-2026-634893",
-      "was_flagged_for_review": false
-    },
-    {
       "confidence": 0.0,
       "doc_id": "eval-ar-007",
       "expected_normalized": "PO-2026-4216",
@@ -3014,18 +2486,6 @@
       "was_flagged_for_review": true
     },
     {
-      "confidence": 0.6157518287652982,
-      "doc_id": "eval-ar-008",
-      "expected_normalized": "2026-03-03",
-      "expected_value": "03/03/2026",
-      "field": "due_date",
-      "kind": "field_mismatch",
-      "language": "ar",
-      "predicted_normalized": "2026-01-17",
-      "predicted_value": "17/01/2026",
-      "was_flagged_for_review": true
-    },
-    {
       "confidence": 0.6248733985848769,
       "doc_id": "eval-ar-008",
       "expected_normalized": "SAR",
@@ -3083,30 +2543,6 @@
       "language": "ar",
       "predicted_normalized": "شارع الوصل  أبوظبي",
       "predicted_value": "شارع الوصل  أبوظبي",
-      "was_flagged_for_review": true
-    },
-    {
-      "confidence": 0.7557805535275994,
-      "doc_id": "eval-ar-009",
-      "expected_normalized": "INV-2026-117388",
-      "expected_value": "INV-2026-117388",
-      "field": "invoice_number",
-      "kind": "field_mismatch",
-      "language": "ar",
-      "predicted_normalized": "[NV-2026-117388",
-      "predicted_value": "[NV-2026-117388",
-      "was_flagged_for_review": false
-    },
-    {
-      "confidence": 0.7272580586070586,
-      "doc_id": "eval-ar-009",
-      "expected_normalized": "PO-2026-2701",
-      "expected_value": "PO-2026-2701",
-      "field": "purchase_order_number",
-      "kind": "field_mismatch",
-      "language": "ar",
-      "predicted_normalized": "P0-2026-2701",
-      "predicted_value": "P0-2026-2701",
       "was_flagged_for_review": true
     },
     {
@@ -3206,18 +2642,6 @@
       "was_flagged_for_review": true
     },
     {
-      "confidence": 0.856462189896879,
-      "doc_id": "eval-ar-010",
-      "expected_normalized": "INV-2026-522789",
-      "expected_value": "INV-2026-522789",
-      "field": "invoice_number",
-      "kind": "field_mismatch",
-      "language": "ar",
-      "predicted_normalized": "[NV-2026-522789",
-      "predicted_value": "[NV-2026-522789",
-      "was_flagged_for_review": false
-    },
-    {
       "confidence": 0.0,
       "doc_id": "eval-ar-010",
       "expected_normalized": "PO-2026-9129",
@@ -3227,18 +2651,6 @@
       "language": "ar",
       "predicted_normalized": null,
       "predicted_value": null,
-      "was_flagged_for_review": true
-    },
-    {
-      "confidence": 0.42888186750030205,
-      "doc_id": "eval-ar-010",
-      "expected_normalized": "2026-03-09",
-      "expected_value": "09/03/2026",
-      "field": "due_date",
-      "kind": "field_mismatch",
-      "language": "ar",
-      "predicted_normalized": "2026-02-07",
-      "predicted_value": "07/02/2026",
       "was_flagged_for_review": true
     },
     {
@@ -3314,18 +2726,6 @@
       "was_flagged_for_review": true
     },
     {
-      "confidence": 0.8597922354065569,
-      "doc_id": "eval-ar-011",
-      "expected_normalized": "INV-2026-565325",
-      "expected_value": "INV-2026-565325",
-      "field": "invoice_number",
-      "kind": "field_mismatch",
-      "language": "ar",
-      "predicted_normalized": "[NV-2026-565325",
-      "predicted_value": "[NV-2026-565325",
-      "was_flagged_for_review": false
-    },
-    {
       "confidence": 0.0,
       "doc_id": "eval-ar-011",
       "expected_normalized": "PO-2026-2755",
@@ -3386,52 +2786,28 @@
       "was_flagged_for_review": true
     },
     {
-      "confidence": 0.0,
+      "confidence": 0.14010260218216158,
       "doc_id": "eval-mixed-000",
       "expected_normalized": "النور للتجارة ذ.م.م",
       "expected_value": "النور للتجارة ذ.م.م",
       "field": "vendor_name",
       "kind": "field_mismatch",
       "language": "mixed",
-      "predicted_normalized": null,
-      "predicted_value": null,
+      "predicted_normalized": "النور للتجارة ذ .م .م",
+      "predicted_value": "النور للتجارة ذ .م .م",
       "was_flagged_for_review": true
     },
     {
-      "confidence": 0.0,
+      "confidence": 0.3638414489521307,
       "doc_id": "eval-mixed-000",
       "expected_normalized": "شارع الشيخ زايد، أبوظبي",
       "expected_value": "شارع الشيخ زايد، أبوظبي",
       "field": "vendor_address",
       "kind": "field_mismatch",
       "language": "mixed",
-      "predicted_normalized": null,
-      "predicted_value": null,
+      "predicted_normalized": "شارع الشيخ زايد  أبوظبى",
+      "predicted_value": "شارع الشيخ زايد  أبوظبى",
       "was_flagged_for_review": true
-    },
-    {
-      "confidence": 0.36199528541575615,
-      "doc_id": "eval-mixed-000",
-      "expected_normalized": "القابضة الكثبان الفضية",
-      "expected_value": "القابضة الكثبان الفضية",
-      "field": "customer_name",
-      "kind": "field_mismatch",
-      "language": "mixed",
-      "predicted_normalized": "شارع الشيخ زايد  أبوظبى Issue Date تارخ الإصدار : 24||02|2026",
-      "predicted_value": "شارع الشيخ زايد  أبوظبى Issue Date تارخ الإصدار : 24||02|2026",
-      "was_flagged_for_review": true
-    },
-    {
-      "confidence": 0.8481426646215429,
-      "doc_id": "eval-mixed-000",
-      "expected_normalized": "INV-2026-681900",
-      "expected_value": "INV-2026-681900",
-      "field": "invoice_number",
-      "kind": "field_mismatch",
-      "language": "mixed",
-      "predicted_normalized": "[NV-2026-681900",
-      "predicted_value": "[NV-2026-681900",
-      "was_flagged_for_review": false
     },
     {
       "confidence": 0.0,
@@ -3446,7 +2822,7 @@
       "was_flagged_for_review": true
     },
     {
-      "confidence": 0.49905384963916294,
+      "confidence": 0.2510609125569829,
       "doc_id": "eval-mixed-000",
       "expected_normalized": "2026-04-10",
       "expected_value": "10/04/2026",
@@ -3454,19 +2830,7 @@
       "kind": "field_mismatch",
       "language": "mixed",
       "predicted_normalized": null,
-      "predicted_value": "509130556560161",
-      "was_flagged_for_review": true
-    },
-    {
-      "confidence": 0.44000000000000006,
-      "doc_id": "eval-mixed-000",
-      "expected_normalized": "164343.50",
-      "expected_value": "164,343.50",
-      "field": "subtotal",
-      "kind": "field_mismatch",
-      "language": "mixed",
-      "predicted_normalized": "30",
-      "predicted_value": "30",
+      "predicted_value": "04/2026|10",
       "was_flagged_for_review": true
     },
     {
@@ -3479,18 +2843,6 @@
       "language": "mixed",
       "predicted_normalized": "509130556560161",
       "predicted_value": "509130556560161",
-      "was_flagged_for_review": true
-    },
-    {
-      "confidence": 0.0,
-      "doc_id": "eval-mixed-000",
-      "expected_normalized": "صافي 30 يوم",
-      "expected_value": "صافي 30 يوم",
-      "field": "payment_terms",
-      "kind": "field_mismatch",
-      "language": "mixed",
-      "predicted_normalized": null,
-      "predicted_value": null,
       "was_flagged_for_review": true
     },
     {
@@ -3590,52 +2942,28 @@
       "was_flagged_for_review": true
     },
     {
-      "confidence": 0.0,
+      "confidence": 0.87938807800984,
       "doc_id": "eval-mixed-001",
       "expected_normalized": "خليج الصقر للخدمات اللوجستية",
       "expected_value": "خليج الصقر للخدمات اللوجستية",
       "field": "vendor_name",
       "kind": "field_mismatch",
       "language": "mixed",
-      "predicted_normalized": null,
-      "predicted_value": null,
-      "was_flagged_for_review": true
+      "predicted_normalized": "الصقر للخدمات اللوجستية",
+      "predicted_value": "الصقر للخدمات اللوجستية",
+      "was_flagged_for_review": false
     },
     {
-      "confidence": 0.0,
+      "confidence": 0.2875295018052322,
       "doc_id": "eval-mixed-001",
       "expected_normalized": "شارع الكورنيش، الرياض",
       "expected_value": "شارع الكورنيش، الرياض",
       "field": "vendor_address",
       "kind": "field_mismatch",
       "language": "mixed",
-      "predicted_normalized": null,
-      "predicted_value": null,
+      "predicted_normalized": "شارع الكورنيش . الرياض",
+      "predicted_value": "شارع الكورنيش . الرياض",
       "was_flagged_for_review": true
-    },
-    {
-      "confidence": 0.3594118772565402,
-      "doc_id": "eval-mixed-001",
-      "expected_normalized": "مؤسسة رياح الشمال",
-      "expected_value": "مؤسسة رياح الشمال",
-      "field": "customer_name",
-      "kind": "field_mismatch",
-      "language": "mixed",
-      "predicted_normalized": "شارع الكورنيش . الرياض Issue Date تارخ الإصدار : 06/07/2026",
-      "predicted_value": "شارع الكورنيش . الرياض Issue Date تارخ الإصدار : 06/07/2026",
-      "was_flagged_for_review": true
-    },
-    {
-      "confidence": 0.8385718451041447,
-      "doc_id": "eval-mixed-001",
-      "expected_normalized": "INV-2026-898149",
-      "expected_value": "INV-2026-898149",
-      "field": "invoice_number",
-      "kind": "field_mismatch",
-      "language": "mixed",
-      "predicted_normalized": "[NV-2026-898149",
-      "predicted_value": "[NV-2026-898149",
-      "was_flagged_for_review": false
     },
     {
       "confidence": 0.0,
@@ -3650,7 +2978,7 @@
       "was_flagged_for_review": true
     },
     {
-      "confidence": 0.3841365764808781,
+      "confidence": 0.2751460446226222,
       "doc_id": "eval-mixed-001",
       "expected_normalized": "2026-08-05",
       "expected_value": "05/08/2026",
@@ -3658,23 +2986,11 @@
       "kind": "field_mismatch",
       "language": "mixed",
       "predicted_normalized": null,
-      "predicted_value": "677094271500165",
+      "predicted_value": "08/2026|05",
       "was_flagged_for_review": true
     },
     {
-      "confidence": 0.0,
-      "doc_id": "eval-mixed-001",
-      "expected_normalized": "141309.50",
-      "expected_value": "141,309.50",
-      "field": "subtotal",
-      "kind": "field_mismatch",
-      "language": "mixed",
-      "predicted_normalized": null,
-      "predicted_value": null,
-      "was_flagged_for_review": true
-    },
-    {
-      "confidence": 0.7682731529617562,
+      "confidence": 0.422550234128966,
       "doc_id": "eval-mixed-001",
       "expected_normalized": "0.00",
       "expected_value": "0.00",
@@ -3683,18 +2999,6 @@
       "language": "mixed",
       "predicted_normalized": "677094271500165",
       "predicted_value": "677094271500165",
-      "was_flagged_for_review": false
-    },
-    {
-      "confidence": 0.0,
-      "doc_id": "eval-mixed-001",
-      "expected_normalized": "مستحق عند الاستلام",
-      "expected_value": "مستحق عند الاستلام",
-      "field": "payment_terms",
-      "kind": "field_mismatch",
-      "language": "mixed",
-      "predicted_normalized": null,
-      "predicted_value": null,
       "was_flagged_for_review": true
     },
     {
@@ -3794,52 +3098,28 @@
       "was_flagged_for_review": true
     },
     {
-      "confidence": 0.0,
+      "confidence": 0.87938807800984,
       "doc_id": "eval-mixed-002",
       "expected_normalized": "خليج الصقر للخدمات اللوجستية",
       "expected_value": "خليج الصقر للخدمات اللوجستية",
       "field": "vendor_name",
       "kind": "field_mismatch",
       "language": "mixed",
-      "predicted_normalized": null,
-      "predicted_value": null,
-      "was_flagged_for_review": true
+      "predicted_normalized": "الصقر للخدمات اللوجستية",
+      "predicted_value": "الصقر للخدمات اللوجستية",
+      "was_flagged_for_review": false
     },
     {
-      "confidence": 0.0,
+      "confidence": 0.47217432494990447,
       "doc_id": "eval-mixed-002",
       "expected_normalized": "شارع العليا، الرياض",
       "expected_value": "شارع العليا، الرياض",
       "field": "vendor_address",
       "kind": "field_mismatch",
       "language": "mixed",
-      "predicted_normalized": null,
-      "predicted_value": null,
+      "predicted_normalized": "شارع العلياء الرياض",
+      "predicted_value": "شارع العلياء الرياض",
       "was_flagged_for_review": true
-    },
-    {
-      "confidence": 0.36199528541575615,
-      "doc_id": "eval-mixed-002",
-      "expected_normalized": "شركة الحقل الزمردي",
-      "expected_value": "شركة الحقل الزمردي",
-      "field": "customer_name",
-      "kind": "field_mismatch",
-      "language": "mixed",
-      "predicted_normalized": "شارع العلياء الرياض Issue Date تارخ الإصدار : 20/03|2026",
-      "predicted_value": "شارع العلياء الرياض Issue Date تارخ الإصدار : 20/03|2026",
-      "was_flagged_for_review": true
-    },
-    {
-      "confidence": 0.8444414398715293,
-      "doc_id": "eval-mixed-002",
-      "expected_normalized": "INV-2026-351399",
-      "expected_value": "INV-2026-351399",
-      "field": "invoice_number",
-      "kind": "field_mismatch",
-      "language": "mixed",
-      "predicted_normalized": "[NV-2026-351399",
-      "predicted_value": "[NV-2026-351399",
-      "was_flagged_for_review": false
     },
     {
       "confidence": 0.0,
@@ -3854,7 +3134,7 @@
       "was_flagged_for_review": true
     },
     {
-      "confidence": 0.4942732039826401,
+      "confidence": 0.3033096623953707,
       "doc_id": "eval-mixed-002",
       "expected_normalized": "2026-04-19",
       "expected_value": "19/04/2026",
@@ -3862,19 +3142,7 @@
       "kind": "field_mismatch",
       "language": "mixed",
       "predicted_normalized": null,
-      "predicted_value": "806089405263403",
-      "was_flagged_for_review": true
-    },
-    {
-      "confidence": 0.44000000000000006,
-      "doc_id": "eval-mixed-002",
-      "expected_normalized": "45575.50",
-      "expected_value": "45,575.50",
-      "field": "subtotal",
-      "kind": "field_mismatch",
-      "language": "mixed",
-      "predicted_normalized": "60",
-      "predicted_value": "60",
+      "predicted_value": "04/2026|19",
       "was_flagged_for_review": true
     },
     {
@@ -3887,18 +3155,6 @@
       "language": "mixed",
       "predicted_normalized": "806089405263403",
       "predicted_value": "806089405263403",
-      "was_flagged_for_review": true
-    },
-    {
-      "confidence": 0.0,
-      "doc_id": "eval-mixed-002",
-      "expected_normalized": "صافي 60 يوم",
-      "expected_value": "صافي 60 يوم",
-      "field": "payment_terms",
-      "kind": "field_mismatch",
-      "language": "mixed",
-      "predicted_normalized": null,
-      "predicted_value": null,
       "was_flagged_for_review": true
     },
     {
@@ -3926,52 +3182,16 @@
       "was_flagged_for_review": true
     },
     {
-      "confidence": 0.0,
-      "doc_id": "eval-mixed-003",
-      "expected_normalized": "الرمال المضيئة للخدمات الفنية",
-      "expected_value": "الرمال المضيئة للخدمات الفنية",
-      "field": "vendor_name",
-      "kind": "field_mismatch",
-      "language": "mixed",
-      "predicted_normalized": null,
-      "predicted_value": null,
-      "was_flagged_for_review": true
-    },
-    {
-      "confidence": 0.0,
+      "confidence": 0.48553498867503636,
       "doc_id": "eval-mixed-003",
       "expected_normalized": "طريق الملك فهد، الشارقة",
       "expected_value": "طريق الملك فهد، الشارقة",
       "field": "vendor_address",
       "kind": "field_mismatch",
       "language": "mixed",
-      "predicted_normalized": null,
-      "predicted_value": null,
+      "predicted_normalized": "طريق الملك فهدء الشارقة",
+      "predicted_value": "طريق الملك فهدء الشارقة",
       "was_flagged_for_review": true
-    },
-    {
-      "confidence": 0.36199528541575615,
-      "doc_id": "eval-mixed-003",
-      "expected_normalized": "القابضة الكثبان الفضية",
-      "expected_value": "القابضة الكثبان الفضية",
-      "field": "customer_name",
-      "kind": "field_mismatch",
-      "language": "mixed",
-      "predicted_normalized": "طريق الملك فهدء الشارقة Issue Date تارخ الإصدار : 24|01/2026",
-      "predicted_value": "طريق الملك فهدء الشارقة Issue Date تارخ الإصدار : 24|01/2026",
-      "was_flagged_for_review": true
-    },
-    {
-      "confidence": 0.8398466251304717,
-      "doc_id": "eval-mixed-003",
-      "expected_normalized": "INV-2026-873832",
-      "expected_value": "INV-2026-873832",
-      "field": "invoice_number",
-      "kind": "field_mismatch",
-      "language": "mixed",
-      "predicted_normalized": "[NV-2026-873832",
-      "predicted_value": "[NV-2026-873832",
-      "was_flagged_for_review": false
     },
     {
       "confidence": 0.0,
@@ -3986,30 +3206,6 @@
       "was_flagged_for_review": true
     },
     {
-      "confidence": 0.3641511285327278,
-      "doc_id": "eval-mixed-003",
-      "expected_normalized": "2026-03-10",
-      "expected_value": "10/03/2026",
-      "field": "due_date",
-      "kind": "field_mismatch",
-      "language": "mixed",
-      "predicted_normalized": null,
-      "predicted_value": "537219610507169",
-      "was_flagged_for_review": true
-    },
-    {
-      "confidence": 0.44000000000000006,
-      "doc_id": "eval-mixed-003",
-      "expected_normalized": "39927.50",
-      "expected_value": "39,927.50",
-      "field": "subtotal",
-      "kind": "field_mismatch",
-      "language": "mixed",
-      "predicted_normalized": "30",
-      "predicted_value": "30",
-      "was_flagged_for_review": true
-    },
-    {
       "confidence": 0.4005662413860006,
       "doc_id": "eval-mixed-003",
       "expected_normalized": "1996.38",
@@ -4019,18 +3215,6 @@
       "language": "mixed",
       "predicted_normalized": "537219610507169",
       "predicted_value": "537219610507169",
-      "was_flagged_for_review": true
-    },
-    {
-      "confidence": 0.0,
-      "doc_id": "eval-mixed-003",
-      "expected_normalized": "صافي 30 يوم",
-      "expected_value": "صافي 30 يوم",
-      "field": "payment_terms",
-      "kind": "field_mismatch",
-      "language": "mixed",
-      "predicted_normalized": null,
-      "predicted_value": null,
       "was_flagged_for_review": true
     },
     {
@@ -4070,52 +3254,16 @@
       "was_flagged_for_review": true
     },
     {
-      "confidence": 0.0,
-      "doc_id": "eval-mixed-004",
-      "expected_normalized": "قمة الصحراء للحلول",
-      "expected_value": "قمة الصحراء للحلول",
-      "field": "vendor_name",
-      "kind": "field_mismatch",
-      "language": "mixed",
-      "predicted_normalized": null,
-      "predicted_value": null,
-      "was_flagged_for_review": true
-    },
-    {
-      "confidence": 0.0,
+      "confidence": 0.31942030892127143,
       "doc_id": "eval-mixed-004",
       "expected_normalized": "شارع الكورنيش، أبوظبي",
       "expected_value": "شارع الكورنيش، أبوظبي",
       "field": "vendor_address",
       "kind": "field_mismatch",
       "language": "mixed",
-      "predicted_normalized": null,
-      "predicted_value": null,
+      "predicted_normalized": "شارع الكورنيش أبوظبي",
+      "predicted_value": "شارع الكورنيش أبوظبي",
       "was_flagged_for_review": true
-    },
-    {
-      "confidence": 0.36199528541575615,
-      "doc_id": "eval-mixed-004",
-      "expected_normalized": "القابضة الكثبان الفضية",
-      "expected_value": "القابضة الكثبان الفضية",
-      "field": "customer_name",
-      "kind": "field_mismatch",
-      "language": "mixed",
-      "predicted_normalized": "شارع الكورنيش أبوظبي Issue Date تارخ الإصدار : 03|11/2026",
-      "predicted_value": "شارع الكورنيش أبوظبي Issue Date تارخ الإصدار : 03|11/2026",
-      "was_flagged_for_review": true
-    },
-    {
-      "confidence": 0.8425526330517887,
-      "doc_id": "eval-mixed-004",
-      "expected_normalized": "INV-2026-141302",
-      "expected_value": "INV-2026-141302",
-      "field": "invoice_number",
-      "kind": "field_mismatch",
-      "language": "mixed",
-      "predicted_normalized": "[NV-2026-141302",
-      "predicted_value": "[NV-2026-141302",
-      "was_flagged_for_review": false
     },
     {
       "confidence": 0.0,
@@ -4127,18 +3275,6 @@
       "language": "mixed",
       "predicted_normalized": null,
       "predicted_value": null,
-      "was_flagged_for_review": true
-    },
-    {
-      "confidence": 0.4523780355159278,
-      "doc_id": "eval-mixed-004",
-      "expected_normalized": "2026-12-18",
-      "expected_value": "18/12/2026",
-      "field": "due_date",
-      "kind": "field_mismatch",
-      "language": "mixed",
-      "predicted_normalized": null,
-      "predicted_value": "353130146657123",
       "was_flagged_for_review": true
     },
     {
@@ -4154,19 +3290,7 @@
       "was_flagged_for_review": true
     },
     {
-      "confidence": 0.0,
-      "doc_id": "eval-mixed-004",
-      "expected_normalized": "138288.00",
-      "expected_value": "138,288.00",
-      "field": "subtotal",
-      "kind": "field_mismatch",
-      "language": "mixed",
-      "predicted_normalized": null,
-      "predicted_value": null,
-      "was_flagged_for_review": true
-    },
-    {
-      "confidence": 0.8571428571428572,
+      "confidence": 0.4714285714285715,
       "doc_id": "eval-mixed-004",
       "expected_normalized": "20743.20",
       "expected_value": "20,743.20",
@@ -4175,18 +3299,6 @@
       "language": "mixed",
       "predicted_normalized": "353130146657123",
       "predicted_value": "353130146657123",
-      "was_flagged_for_review": false
-    },
-    {
-      "confidence": 0.0,
-      "doc_id": "eval-mixed-004",
-      "expected_normalized": "مستحق عند الاستلام",
-      "expected_value": "مستحق عند الاستلام",
-      "field": "payment_terms",
-      "kind": "field_mismatch",
-      "language": "mixed",
-      "predicted_normalized": null,
-      "predicted_value": null,
       "was_flagged_for_review": true
     },
     {
@@ -4250,52 +3362,16 @@
       "was_flagged_for_review": false
     },
     {
-      "confidence": 0.0,
-      "doc_id": "eval-mixed-005",
-      "expected_normalized": "قمة الصحراء للحلول",
-      "expected_value": "قمة الصحراء للحلول",
-      "field": "vendor_name",
-      "kind": "field_mismatch",
-      "language": "mixed",
-      "predicted_normalized": null,
-      "predicted_value": null,
-      "was_flagged_for_review": true
-    },
-    {
-      "confidence": 0.0,
+      "confidence": 0.36162104754103097,
       "doc_id": "eval-mixed-005",
       "expected_normalized": "شارع الوصل، الرياض",
       "expected_value": "شارع الوصل، الرياض",
       "field": "vendor_address",
       "kind": "field_mismatch",
       "language": "mixed",
-      "predicted_normalized": null,
-      "predicted_value": null,
+      "predicted_normalized": "شارع الوصل  الرياض",
+      "predicted_value": "شارع الوصل  الرياض",
       "was_flagged_for_review": true
-    },
-    {
-      "confidence": 0.36199528541575615,
-      "doc_id": "eval-mixed-005",
-      "expected_normalized": "بوابة العنبر للتجارة",
-      "expected_value": "بوابة العنبر للتجارة",
-      "field": "customer_name",
-      "kind": "field_mismatch",
-      "language": "mixed",
-      "predicted_normalized": "شارع الوصل  الرياض Issue Date تارخ الإصدار : 25|03|2026",
-      "predicted_value": "شارع الوصل  الرياض Issue Date تارخ الإصدار : 25|03|2026",
-      "was_flagged_for_review": true
-    },
-    {
-      "confidence": 0.855455433465281,
-      "doc_id": "eval-mixed-005",
-      "expected_normalized": "INV-2026-634115",
-      "expected_value": "INV-2026-634115",
-      "field": "invoice_number",
-      "kind": "field_mismatch",
-      "language": "mixed",
-      "predicted_normalized": "[NV-2026-634115",
-      "predicted_value": "[NV-2026-634115",
-      "was_flagged_for_review": false
     },
     {
       "confidence": 0.0,
@@ -4310,7 +3386,7 @@
       "was_flagged_for_review": true
     },
     {
-      "confidence": 0.4073153148959109,
+      "confidence": 0.23806813967315738,
       "doc_id": "eval-mixed-005",
       "expected_normalized": "2026-04-24",
       "expected_value": "24/04/2026",
@@ -4318,19 +3394,7 @@
       "kind": "field_mismatch",
       "language": "mixed",
       "predicted_normalized": null,
-      "predicted_value": "810077801413894",
-      "was_flagged_for_review": true
-    },
-    {
-      "confidence": 0.37572310592926844,
-      "doc_id": "eval-mixed-005",
-      "expected_normalized": "141464.50",
-      "expected_value": "141,464.50",
-      "field": "subtotal",
-      "kind": "field_mismatch",
-      "language": "mixed",
-      "predicted_normalized": "45",
-      "predicted_value": "45",
+      "predicted_value": "04/2026|24",
       "was_flagged_for_review": true
     },
     {
@@ -4343,18 +3407,6 @@
       "language": "mixed",
       "predicted_normalized": "810077801413894",
       "predicted_value": "810077801413894",
-      "was_flagged_for_review": true
-    },
-    {
-      "confidence": 0.0,
-      "doc_id": "eval-mixed-005",
-      "expected_normalized": "صافي 45 يوم",
-      "expected_value": "صافي 45 يوم",
-      "field": "payment_terms",
-      "kind": "field_mismatch",
-      "language": "mixed",
-      "predicted_normalized": null,
-      "predicted_value": null,
       "was_flagged_for_review": true
     },
     {
@@ -4442,52 +3494,28 @@
       "was_flagged_for_review": true
     },
     {
-      "confidence": 0.0,
+      "confidence": 0.20052561440771688,
       "doc_id": "eval-mixed-006",
       "expected_normalized": "النور للتجارة ذ.م.م",
       "expected_value": "النور للتجارة ذ.م.م",
       "field": "vendor_name",
       "kind": "field_mismatch",
       "language": "mixed",
-      "predicted_normalized": null,
-      "predicted_value": null,
+      "predicted_normalized": "النور للتجارة ذ م .م",
+      "predicted_value": "النور للتجارة ذ م .م",
       "was_flagged_for_review": true
     },
     {
-      "confidence": 0.0,
+      "confidence": 0.7050799056739212,
       "doc_id": "eval-mixed-006",
       "expected_normalized": "شارع الوصل، جدة",
       "expected_value": "شارع الوصل، جدة",
       "field": "vendor_address",
       "kind": "field_mismatch",
       "language": "mixed",
-      "predicted_normalized": null,
-      "predicted_value": null,
+      "predicted_normalized": "شارع الوصل جدة",
+      "predicted_value": "شارع الوصل جدة",
       "was_flagged_for_review": true
-    },
-    {
-      "confidence": 0.36199528541575615,
-      "doc_id": "eval-mixed-006",
-      "expected_normalized": "صناعات ساحة النخيل",
-      "expected_value": "صناعات ساحة النخيل",
-      "field": "customer_name",
-      "kind": "field_mismatch",
-      "language": "mixed",
-      "predicted_normalized": "شارع الوصل جدة Issue Date تارخ الإصدار : 10/02/2026",
-      "predicted_value": "شارع الوصل جدة Issue Date تارخ الإصدار : 10/02/2026",
-      "was_flagged_for_review": true
-    },
-    {
-      "confidence": 0.867511337529249,
-      "doc_id": "eval-mixed-006",
-      "expected_normalized": "INV-2026-146700",
-      "expected_value": "INV-2026-146700",
-      "field": "invoice_number",
-      "kind": "field_mismatch",
-      "language": "mixed",
-      "predicted_normalized": "[NV-2026-146700",
-      "predicted_value": "[NV-2026-146700",
-      "was_flagged_for_review": false
     },
     {
       "confidence": 0.0,
@@ -4499,30 +3527,6 @@
       "language": "mixed",
       "predicted_normalized": null,
       "predicted_value": null,
-      "was_flagged_for_review": true
-    },
-    {
-      "confidence": 0.41839027539995205,
-      "doc_id": "eval-mixed-006",
-      "expected_normalized": "2026-04-11",
-      "expected_value": "11/04/2026",
-      "field": "due_date",
-      "kind": "field_mismatch",
-      "language": "mixed",
-      "predicted_normalized": null,
-      "predicted_value": "515720220632390",
-      "was_flagged_for_review": true
-    },
-    {
-      "confidence": 0.31791191914567307,
-      "doc_id": "eval-mixed-006",
-      "expected_normalized": "56762.50",
-      "expected_value": "56,762.50",
-      "field": "subtotal",
-      "kind": "field_mismatch",
-      "language": "mixed",
-      "predicted_normalized": "45",
-      "predicted_value": "45",
       "was_flagged_for_review": true
     },
     {
@@ -4538,15 +3542,15 @@
       "was_flagged_for_review": true
     },
     {
-      "confidence": 0.0,
+      "confidence": 0.578021671173951,
       "doc_id": "eval-mixed-006",
       "expected_normalized": "صافي 45 يوم",
       "expected_value": "صافي 45 يوم",
       "field": "payment_terms",
       "kind": "field_mismatch",
       "language": "mixed",
-      "predicted_normalized": null,
-      "predicted_value": null,
+      "predicted_normalized": "صافي 45",
+      "predicted_value": "صافي 45",
       "was_flagged_for_review": true
     },
     {
@@ -4622,52 +3626,16 @@
       "was_flagged_for_review": true
     },
     {
-      "confidence": 0.0,
-      "doc_id": "eval-mixed-007",
-      "expected_normalized": "قمة المارينا للمعدات",
-      "expected_value": "قمة المارينا للمعدات",
-      "field": "vendor_name",
-      "kind": "field_mismatch",
-      "language": "mixed",
-      "predicted_normalized": null,
-      "predicted_value": null,
-      "was_flagged_for_review": true
-    },
-    {
-      "confidence": 0.0,
+      "confidence": 0.48553498867503636,
       "doc_id": "eval-mixed-007",
       "expected_normalized": "طريق الملك فهد، الشارقة",
       "expected_value": "طريق الملك فهد، الشارقة",
       "field": "vendor_address",
       "kind": "field_mismatch",
       "language": "mixed",
-      "predicted_normalized": null,
-      "predicted_value": null,
+      "predicted_normalized": "طريق الملك فهدء الشارقة",
+      "predicted_value": "طريق الملك فهدء الشارقة",
       "was_flagged_for_review": true
-    },
-    {
-      "confidence": 0.36199528541575615,
-      "doc_id": "eval-mixed-007",
-      "expected_normalized": "صناعات ساحة النخيل",
-      "expected_value": "صناعات ساحة النخيل",
-      "field": "customer_name",
-      "kind": "field_mismatch",
-      "language": "mixed",
-      "predicted_normalized": "طريق الملك فهدء الشارقة Issue Date تارخ الإصدار : 05|07/2026",
-      "predicted_value": "طريق الملك فهدء الشارقة Issue Date تارخ الإصدار : 05|07/2026",
-      "was_flagged_for_review": true
-    },
-    {
-      "confidence": 0.8478126350431355,
-      "doc_id": "eval-mixed-007",
-      "expected_normalized": "INV-2026-909980",
-      "expected_value": "INV-2026-909980",
-      "field": "invoice_number",
-      "kind": "field_mismatch",
-      "language": "mixed",
-      "predicted_normalized": "[NV-2026-909980",
-      "predicted_value": "[NV-2026-909980",
-      "was_flagged_for_review": false
     },
     {
       "confidence": 0.0,
@@ -4682,7 +3650,7 @@
       "was_flagged_for_review": true
     },
     {
-      "confidence": 0.49590975836490625,
+      "confidence": 0.33661988515279384,
       "doc_id": "eval-mixed-007",
       "expected_normalized": "2026-08-19",
       "expected_value": "19/08/2026",
@@ -4690,19 +3658,7 @@
       "kind": "field_mismatch",
       "language": "mixed",
       "predicted_normalized": null,
-      "predicted_value": "058982647805767",
-      "was_flagged_for_review": true
-    },
-    {
-      "confidence": 0.44000000000000006,
-      "doc_id": "eval-mixed-007",
-      "expected_normalized": "127537.00",
-      "expected_value": "127,537.00",
-      "field": "subtotal",
-      "kind": "field_mismatch",
-      "language": "mixed",
-      "predicted_normalized": "60",
-      "predicted_value": "60",
+      "predicted_value": "08/2026|19",
       "was_flagged_for_review": true
     },
     {
@@ -4715,18 +3671,6 @@
       "language": "mixed",
       "predicted_normalized": "58982647805767",
       "predicted_value": "058982647805767",
-      "was_flagged_for_review": true
-    },
-    {
-      "confidence": 0.0,
-      "doc_id": "eval-mixed-007",
-      "expected_normalized": "صافي 60 يوم",
-      "expected_value": "صافي 60 يوم",
-      "field": "payment_terms",
-      "kind": "field_mismatch",
-      "language": "mixed",
-      "predicted_normalized": null,
-      "predicted_value": null,
       "was_flagged_for_review": true
     },
     {
@@ -4766,52 +3710,16 @@
       "was_flagged_for_review": true
     },
     {
-      "confidence": 0.0,
-      "doc_id": "eval-mixed-008",
-      "expected_normalized": "وردة الصحراء للمقاولات",
-      "expected_value": "وردة الصحراء للمقاولات",
-      "field": "vendor_name",
-      "kind": "field_mismatch",
-      "language": "mixed",
-      "predicted_normalized": null,
-      "predicted_value": null,
-      "was_flagged_for_review": true
-    },
-    {
-      "confidence": 0.0,
+      "confidence": 0.3541311206476279,
       "doc_id": "eval-mixed-008",
       "expected_normalized": "شارع الوصل، الرياض",
       "expected_value": "شارع الوصل، الرياض",
       "field": "vendor_address",
       "kind": "field_mismatch",
       "language": "mixed",
-      "predicted_normalized": null,
-      "predicted_value": null,
+      "predicted_normalized": "شارع الوصل   الرياض",
+      "predicted_value": "شارع الوصل   الرياض",
       "was_flagged_for_review": true
-    },
-    {
-      "confidence": 0.36199528541575615,
-      "doc_id": "eval-mixed-008",
-      "expected_normalized": "صناعات ساحة النخيل",
-      "expected_value": "صناعات ساحة النخيل",
-      "field": "customer_name",
-      "kind": "field_mismatch",
-      "language": "mixed",
-      "predicted_normalized": "شارع الوصل   الرياض Issue Date تارخ الإصدار : 31/05|2026",
-      "predicted_value": "شارع الوصل   الرياض Issue Date تارخ الإصدار : 31/05|2026",
-      "was_flagged_for_review": true
-    },
-    {
-      "confidence": 0.864170087886091,
-      "doc_id": "eval-mixed-008",
-      "expected_normalized": "INV-2026-985007",
-      "expected_value": "INV-2026-985007",
-      "field": "invoice_number",
-      "kind": "field_mismatch",
-      "language": "mixed",
-      "predicted_normalized": "[NV-2026-985007",
-      "predicted_value": "[NV-2026-985007",
-      "was_flagged_for_review": false
     },
     {
       "confidence": 0.0,
@@ -4826,7 +3734,7 @@
       "was_flagged_for_review": true
     },
     {
-      "confidence": 0.4994654890757873,
+      "confidence": 0.32313181751658987,
       "doc_id": "eval-mixed-008",
       "expected_normalized": "2026-06-15",
       "expected_value": "15/06/2026",
@@ -4834,19 +3742,7 @@
       "kind": "field_mismatch",
       "language": "mixed",
       "predicted_normalized": null,
-      "predicted_value": "227253805073803",
-      "was_flagged_for_review": true
-    },
-    {
-      "confidence": 0.44000000000000006,
-      "doc_id": "eval-mixed-008",
-      "expected_normalized": "5971.00",
-      "expected_value": "5,971.00",
-      "field": "subtotal",
-      "kind": "field_mismatch",
-      "language": "mixed",
-      "predicted_normalized": "30",
-      "predicted_value": "30",
+      "predicted_value": "06/2026|15",
       "was_flagged_for_review": true
     },
     {
@@ -4864,18 +3760,6 @@
     {
       "confidence": 0.0,
       "doc_id": "eval-mixed-008",
-      "expected_normalized": "صافي 30 يوم",
-      "expected_value": "صافي 30 يوم",
-      "field": "payment_terms",
-      "kind": "field_mismatch",
-      "language": "mixed",
-      "predicted_normalized": null,
-      "predicted_value": null,
-      "was_flagged_for_review": true
-    },
-    {
-      "confidence": 0.0,
-      "doc_id": "eval-mixed-008",
       "expected_normalized": "1",
       "expected_value": "1",
       "field": "line_items.quantity",
@@ -4886,52 +3770,28 @@
       "was_flagged_for_review": true
     },
     {
-      "confidence": 0.0,
+      "confidence": 0.09059084818095142,
       "doc_id": "eval-mixed-009",
       "expected_normalized": "النور للتجارة ذ.م.م",
       "expected_value": "النور للتجارة ذ.م.م",
       "field": "vendor_name",
       "kind": "field_mismatch",
       "language": "mixed",
-      "predicted_normalized": null,
-      "predicted_value": null,
+      "predicted_normalized": "النور للتجارة ذ .م .م",
+      "predicted_value": "النور للتجارة ذ .م .م",
       "was_flagged_for_review": true
     },
     {
-      "confidence": 0.0,
+      "confidence": 0.5841883827529583,
       "doc_id": "eval-mixed-009",
       "expected_normalized": "شارع العليا، الشارقة",
       "expected_value": "شارع العليا، الشارقة",
       "field": "vendor_address",
       "kind": "field_mismatch",
       "language": "mixed",
-      "predicted_normalized": null,
-      "predicted_value": null,
+      "predicted_normalized": "شارع العليا الشارقة",
+      "predicted_value": "شارع العليا الشارقة",
       "was_flagged_for_review": true
-    },
-    {
-      "confidence": 0.36199528541575615,
-      "doc_id": "eval-mixed-009",
-      "expected_normalized": "شركة الحقل الزمردي",
-      "expected_value": "شركة الحقل الزمردي",
-      "field": "customer_name",
-      "kind": "field_mismatch",
-      "language": "mixed",
-      "predicted_normalized": "شارع العليا الشارقة Issue Date تارخ الإصدار : 19|08/2026",
-      "predicted_value": "شارع العليا الشارقة Issue Date تارخ الإصدار : 19|08/2026",
-      "was_flagged_for_review": true
-    },
-    {
-      "confidence": 0.8472945390664961,
-      "doc_id": "eval-mixed-009",
-      "expected_normalized": "INV-2026-763931",
-      "expected_value": "INV-2026-763931",
-      "field": "invoice_number",
-      "kind": "field_mismatch",
-      "language": "mixed",
-      "predicted_normalized": "[NV-2026-763931",
-      "predicted_value": "[NV-2026-763931",
-      "was_flagged_for_review": false
     },
     {
       "confidence": 0.0,
@@ -4946,7 +3806,7 @@
       "was_flagged_for_review": true
     },
     {
-      "confidence": 0.49980121843205677,
+      "confidence": 0.30387017252650383,
       "doc_id": "eval-mixed-009",
       "expected_normalized": "2026-10-18",
       "expected_value": "18/10/2026",
@@ -4954,23 +3814,23 @@
       "kind": "field_mismatch",
       "language": "mixed",
       "predicted_normalized": null,
-      "predicted_value": "425212208371099",
+      "predicted_value": "2026|18/10",
       "was_flagged_for_review": true
     },
     {
-      "confidence": 0.0,
+      "confidence": 0.3476842515958939,
       "doc_id": "eval-mixed-009",
       "expected_normalized": "108475.00",
       "expected_value": "108,475.00",
       "field": "subtotal",
       "kind": "field_mismatch",
       "language": "mixed",
-      "predicted_normalized": null,
-      "predicted_value": null,
+      "predicted_normalized": "10847500",
+      "predicted_value": "108.475.00",
       "was_flagged_for_review": true
     },
     {
-      "confidence": 0.8571428571428572,
+      "confidence": 0.4714285714285715,
       "doc_id": "eval-mixed-009",
       "expected_normalized": "0.00",
       "expected_value": "0.00",
@@ -4979,18 +3839,6 @@
       "language": "mixed",
       "predicted_normalized": "425212208371099",
       "predicted_value": "425212208371099",
-      "was_flagged_for_review": false
-    },
-    {
-      "confidence": 0.0,
-      "doc_id": "eval-mixed-009",
-      "expected_normalized": "مستحق عند الاستلام",
-      "expected_value": "مستحق عند الاستلام",
-      "field": "payment_terms",
-      "kind": "field_mismatch",
-      "language": "mixed",
-      "predicted_normalized": null,
-      "predicted_value": null,
       "was_flagged_for_review": true
     },
     {
@@ -5090,52 +3938,16 @@
       "was_flagged_for_review": true
     },
     {
-      "confidence": 0.0,
-      "doc_id": "eval-mixed-010",
-      "expected_normalized": "قمة المارينا للمعدات",
-      "expected_value": "قمة المارينا للمعدات",
-      "field": "vendor_name",
-      "kind": "field_mismatch",
-      "language": "mixed",
-      "predicted_normalized": null,
-      "predicted_value": null,
-      "was_flagged_for_review": true
-    },
-    {
-      "confidence": 0.0,
+      "confidence": 0.2997801554376909,
       "doc_id": "eval-mixed-010",
       "expected_normalized": "طريق الملك فهد، جدة",
       "expected_value": "طريق الملك فهد، جدة",
       "field": "vendor_address",
       "kind": "field_mismatch",
       "language": "mixed",
-      "predicted_normalized": null,
-      "predicted_value": null,
+      "predicted_normalized": "طريق الملك فهدء جدة",
+      "predicted_value": "طريق الملك فهدء جدة",
       "was_flagged_for_review": true
-    },
-    {
-      "confidence": 0.36199528541575615,
-      "doc_id": "eval-mixed-010",
-      "expected_normalized": "صناعات ساحة النخيل",
-      "expected_value": "صناعات ساحة النخيل",
-      "field": "customer_name",
-      "kind": "field_mismatch",
-      "language": "mixed",
-      "predicted_normalized": "طريق الملك فهدء جدة Issue Date تارخ الإصدار : 10/03|2026",
-      "predicted_value": "طريق الملك فهدء جدة Issue Date تارخ الإصدار : 10/03|2026",
-      "was_flagged_for_review": true
-    },
-    {
-      "confidence": 0.8374233054159442,
-      "doc_id": "eval-mixed-010",
-      "expected_normalized": "INV-2026-019724",
-      "expected_value": "INV-2026-019724",
-      "field": "invoice_number",
-      "kind": "field_mismatch",
-      "language": "mixed",
-      "predicted_normalized": "[NV-2026-019724",
-      "predicted_value": "[NV-2026-019724",
-      "was_flagged_for_review": false
     },
     {
       "confidence": 0.0,
@@ -5147,18 +3959,6 @@
       "language": "mixed",
       "predicted_normalized": null,
       "predicted_value": null,
-      "was_flagged_for_review": true
-    },
-    {
-      "confidence": 0.496414171081691,
-      "doc_id": "eval-mixed-010",
-      "expected_normalized": "2026-03-25",
-      "expected_value": "25/03/2026",
-      "field": "due_date",
-      "kind": "field_mismatch",
-      "language": "mixed",
-      "predicted_normalized": null,
-      "predicted_value": "393314524575663",
       "was_flagged_for_review": true
     },
     {
@@ -5174,15 +3974,15 @@
       "was_flagged_for_review": true
     },
     {
-      "confidence": 0.31791191914567307,
+      "confidence": 0.5199503913693428,
       "doc_id": "eval-mixed-010",
       "expected_normalized": "54415.00",
       "expected_value": "54,415.00",
       "field": "subtotal",
       "kind": "field_mismatch",
       "language": "mixed",
-      "predicted_normalized": "45",
-      "predicted_value": "45",
+      "predicted_normalized": "5441500",
+      "predicted_value": "54.415.00",
       "was_flagged_for_review": true
     },
     {
@@ -5198,15 +3998,15 @@
       "was_flagged_for_review": true
     },
     {
-      "confidence": 0.0,
+      "confidence": 0.578021671173951,
       "doc_id": "eval-mixed-010",
       "expected_normalized": "صافي 45 يوم",
       "expected_value": "صافي 45 يوم",
       "field": "payment_terms",
       "kind": "field_mismatch",
       "language": "mixed",
-      "predicted_normalized": null,
-      "predicted_value": null,
+      "predicted_normalized": "صافي 45",
+      "predicted_value": "صافي 45",
       "was_flagged_for_review": true
     },
     {
@@ -5318,51 +4118,15 @@
       "was_flagged_for_review": false
     },
     {
-      "confidence": 0.0,
-      "doc_id": "eval-mixed-011",
-      "expected_normalized": "خليج الصقر للخدمات اللوجستية",
-      "expected_value": "خليج الصقر للخدمات اللوجستية",
-      "field": "vendor_name",
-      "kind": "field_mismatch",
-      "language": "mixed",
-      "predicted_normalized": null,
-      "predicted_value": null,
-      "was_flagged_for_review": true
-    },
-    {
-      "confidence": 0.0,
+      "confidence": 0.588487197044066,
       "doc_id": "eval-mixed-011",
       "expected_normalized": "شارع العليا، الشارقة",
       "expected_value": "شارع العليا، الشارقة",
       "field": "vendor_address",
       "kind": "field_mismatch",
       "language": "mixed",
-      "predicted_normalized": null,
-      "predicted_value": null,
-      "was_flagged_for_review": true
-    },
-    {
-      "confidence": 0.36199528541575615,
-      "doc_id": "eval-mixed-011",
-      "expected_normalized": "شركة الحقل الزمردي",
-      "expected_value": "شركة الحقل الزمردي",
-      "field": "customer_name",
-      "kind": "field_mismatch",
-      "language": "mixed",
-      "predicted_normalized": "شارع العليا الشارقة Issue Date تارخ الإصدار : 20|11/2026",
-      "predicted_value": "شارع العليا الشارقة Issue Date تارخ الإصدار : 20|11/2026",
-      "was_flagged_for_review": true
-    },
-    {
-      "confidence": 0.6884410010277812,
-      "doc_id": "eval-mixed-011",
-      "expected_normalized": "INV-2026-171482",
-      "expected_value": "INV-2026-171482",
-      "field": "invoice_number",
-      "kind": "field_mismatch",
-      "language": "mixed",
-      "predicted_normalized": "[NV-2026-171482",
-      "predicted_value": "[NV-2026-171482",
+      "predicted_normalized": "شارع العليا الشارقة",
+      "predicted_value": "شارع العليا الشارقة",
       "was_flagged_for_review": true
     },
     {
@@ -5378,7 +4142,7 @@
       "was_flagged_for_review": true
     },
     {
-      "confidence": 0.4995574198418485,
+      "confidence": 0.2518681224512225,
       "doc_id": "eval-mixed-011",
       "expected_normalized": "2026-12-20",
       "expected_value": "20/12/2026",
@@ -5386,7 +4150,7 @@
       "kind": "field_mismatch",
       "language": "mixed",
       "predicted_normalized": null,
-      "predicted_value": "301413743014253",
+      "predicted_value": "12/2026|20",
       "was_flagged_for_review": true
     },
     {
@@ -5402,18 +4166,6 @@
       "was_flagged_for_review": false
     },
     {
-      "confidence": 0.44000000000000006,
-      "doc_id": "eval-mixed-011",
-      "expected_normalized": "55538.00",
-      "expected_value": "55,538.00",
-      "field": "subtotal",
-      "kind": "field_mismatch",
-      "language": "mixed",
-      "predicted_normalized": "30",
-      "predicted_value": "30",
-      "was_flagged_for_review": true
-    },
-    {
       "confidence": 0.4714285714285715,
       "doc_id": "eval-mixed-011",
       "expected_normalized": "8330.70",
@@ -5424,21 +4176,9 @@
       "predicted_normalized": "301413743014253",
       "predicted_value": "301413743014253",
       "was_flagged_for_review": true
-    },
-    {
-      "confidence": 0.0,
-      "doc_id": "eval-mixed-011",
-      "expected_normalized": "صافي 30 يوم",
-      "expected_value": "صافي 30 يوم",
-      "field": "payment_terms",
-      "kind": "field_mismatch",
-      "language": "mixed",
-      "predicted_normalized": null,
-      "predicted_value": null,
-      "was_flagged_for_review": true
     }
   ],
   "n_document_failures": 0,
-  "n_field_mismatches": 453,
+  "n_field_mismatches": 348,
   "schema_version": "1.0"
 }

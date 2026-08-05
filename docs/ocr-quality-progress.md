@@ -51,12 +51,12 @@ Full detail: `reports/evaluation/latest.md`, `docs/decisions/0008-ocr-provider-s
 - [x] T1 — failure taxonomy from `failures.json` + pipeline inspection
       (`reports/evaluation/arabic-failure-taxonomy.md`, commit `3abc043`)
 - [x] T2 — select ≤3 fixes, documented before coding (this file, below)
-- [ ] T3a — Fix 1: bilingual-label token-fusion matching
-- [ ] T3b — Fix 2: identifier leading-character OCR normalization
-- [ ] T3c — Fix 3: label:value token-fusion inline extraction
-- [ ] T4 — unchanged-corpus rerun, baseline-vs-new comparison
-- [ ] T5 — decision gate (frontend go/no-go)
-- [ ] T6 — final verification sweep
+- [x] T3a — Fix 1: bilingual-label token-fusion matching (`ddb2ea5`)
+- [x] T3b — Fix 2: identifier leading-character OCR normalization (`ba10179`)
+- [x] T3c — Fix 3: label:value token-fusion inline extraction (`35342fd`)
+- [x] T4 — unchanged-corpus rerun, baseline-vs-new comparison
+- [x] T5 — decision gate: **PASSED**, condition A
+- [x] T6 — final verification sweep
 
 ## T2 — selected fixes (documented before coding, per instructions)
 
@@ -103,6 +103,145 @@ bilingual blocks — needs absorption-logic redesign), Category 6 (currency `$`
 false positive — no safe discriminating rule designed yet), Category 7
 (line-item row/column misassignment — table reconstruction, bigger project),
 Category 8 (genuine OCR character errors — no safe fix exists by definition).
+
+## T3 — implementation log (measured against the real pipeline, not assumed)
+
+**Fix 1 (`ddb2ea5`)** — `docsight/text/script.py:split_by_script`,
+`docsight/extract/matching.py:_window_score` (script-split fallback, **strictly
+`size==1`** — an earlier version applied it to any window and let an internal
+match on `"المجموع الفرعي"` credit a 5-token window, silently absorbing an
+amount into a label span; caught by a regression test before landing, not in
+production). Also fixed `extract_vendor_block`'s "skip the title" assumption:
+the title is itself a fused bilingual token, so excluding `Script.MIXED` from
+"textual" meant it never qualified as a row and vendor_name/vendor_address
+were shifted by one. **Verified on eval-mixed-000/001**: customer_name,
+subtotal, payment_terms, vendor_name, vendor_address all now resolve
+correctly (previously None or contaminated on 12/12 mixed docs).
+
+**Fix 2 (`ba10179`)** — `docsight/extract/fields.py:_normalize_identifier`.
+Scoped to the dash-separated prefix, capped at 5 chars, requires a letter
+present. **Caught a real bug before landing**: without the "must contain a
+dash" guard, a pre-existing unrelated defect (`vendor_tax_registration_number`
+occasionally grabbing `"Due Date:  28/06/2026"`, no dash) got its digits
+corrupted (`06`→`O6`) by treating the whole phrase as a prefix. Fixed by
+requiring an actual `-` before this engages at all. **Verified**:
+`invoice_number` correct on eval-ar-000/001, eval-mixed-000, eval-en-000;
+`purchase_order_number` correct on eval-ar-001; TRNs (pure digit, no dash)
+confirmed untouched everywhere.
+
+**Fix 3 (`35342fd`)** — `docsight/extract/matching.py:_split_fused_label_value`
+(colon-anchored, value side digits/separators only — never matches an
+identifier), `LabelMatch.inline_value`, `docsight/extract/fields.py:_inline_value_token`
+(synthetic token reusing the fused token's own bbox/confidence, consumed only
+when the normal value region is empty). **Measured impact, not assumed: 4/12**
+Arabic `due_date` now correct (eval-ar-000/003/008/010). The label match
+itself recovers on **all 12** (confirmed via `LabelIndex.candidates`), but
+**8/12 hit a separate, newly-discovered gap**: EasyOCR scrambles the digit
+*group* order within the fused token itself (`"12/2026|15"` for an expected
+`15/12/2026` — month/year/day, not day/month/year), which `parse_date`'s
+patterns don't cover regardless of separator tolerance. This is a different
+root cause from label:value fusion, outside the 3-fix budget, and is recorded
+here rather than silently left unexplained.
+
+## T4 — unchanged benchmark rerun
+
+Same corpus, same command, same seeds, same scoring — only the three fixes
+changed:
+
+```bash
+uv run python -m evaluation.run --provider easyocr --device cuda   # 36/36, 0 failed, 108s
+uv run python -m evaluation.compare \
+    --baseline ../reports/evaluation/baseline-pre-arabic-quality.json \
+    --current ../reports/evaluation/latest.json \
+    --out ../reports/evaluation/baseline-vs-new-comparison.md
+```
+
+`reports/evaluation/baseline-pre-arabic-quality.json` is the frozen pre-fix
+report (commit `2f6c475`), kept for reproducible comparison the same way
+`baseline.json` and `baseline-v1-easyocr.json` already are.
+
+| Metric | Before (`2f6c475`) | After (`35342fd`) |
+|---|---|---|
+| OCR CER/WER/digit-ER, all languages | — | **identical to the decimal** |
+| Field norm — overall | 54.4% | **75.2%** |
+| Field norm — English | 69.6% | **88.1%** |
+| Field norm — Arabic | 59.5% | **70.8%** |
+| Field norm — mixed | 33.9% | **66.7%** |
+| Precision / Recall / F1 — overall | 63.3 / 79.4 / 70.4% | **78.5 / 94.8 / 85.8%** |
+| Line-item cells | 64.0% | 64.0% (unchanged — none of the 3 fixes touch line items) |
+| Arithmetic consistency | 36.4% (33 evaluable) | 33.3% (**36** evaluable) |
+| p50 extraction latency | 25 ms | 78 ms (more matching work; still ~30x smaller than the OCR stage) |
+
+**OCR rows identical on every language — the proof these are extraction-layer
+fixes and nothing else.** Full table, every metric, both directions:
+`reports/evaluation/baseline-vs-new-comparison.md`.
+
+Arithmetic's apparent drop is the SAME denominator trap ADR-0008 already
+documented for the EasyOCR-vs-RapidOCR comparison: mixed went from
+`0 consistent / 9 inconsistent / 3 unknown` to `0 / 12 / 0` — three documents
+that previously had no amount at all (excluded as `unknown`) now resolve
+*some* amount via the newly-fixed fields and are honestly counted as wrong
+rather than dropped. Not a regression in the three fixes; a side effect of
+measuring 3 more documents than before.
+
+Per-field moves (`ar`): `due_date` 0→33.3%, `invoice_number` 0→91.7%,
+`purchase_order_number` 0→33.3%. Per-field moves (`mixed`): `customer_name`
+0→100%, `due_date` 0→33.3%, `invoice_number` 0→100%, `payment_terms` 0→83.3%,
+`subtotal` 0→83.3%, `vendor_name` 0→58.3%. `vendor_address` stayed at 0% on
+both — genuine OCR character noise (comma read as a stray hamza/semicolon),
+Category 8, not attempted.
+
+## T5 — decision gate
+
+**Condition A met.** Arabic normalized field accuracy 59.52% → **70.83%**
+(≥70%), English improved alongside it (69.64% → 88.10%, not regressed).
+Verified directly from `latest.json`, not estimated.
+
+**Frontend work may begin.**
+
+## Remaining Arabic failures (honest accounting)
+
+1. `vendor_address` 0% on Arabic and mixed — genuine OCR punctuation noise
+   (Category 8), no safe fix exists.
+2. `due_date` still wrong on 8/12 Arabic docs — Fix 3 recovers the label
+   match on all 12, but 8 expose a NEW, separate gap: EasyOCR scrambles the
+   digit-*group* order within the fused token itself (`"12/2026|15"` for an
+   expected `15/12/2026`), which `parse_date` doesn't cover. Documented in
+   Fix 3's commit and tests; not attempted (outside the 3-fix budget).
+3. `due_date`/`vat_amount` on mixed docs partially still resolve to the
+   vendor's TRN number — taxonomy Category 5 (interleaved bilingual blocks),
+   explicitly deferred, unchanged by this pass.
+4. Arabic root-similarity collisions (Category 4: `الضريبي`/`الضريبة`,
+   `صافي`/`الصافي`) — explicitly deferred, needs verified threshold tuning.
+5. `purchase_order_number` still 0% on mixed docs, and partially on Arabic
+   (33.3%, up from 0%) — some cases are Fix 2's leading-character correction
+   working; others still have the label entirely unfound, un-investigated.
+6. Line-item quantity/description misalignment (Category 7) — unchanged,
+   table reconstruction under high CER, bigger project.
+7. Provider comparison in the README is now **stale**: the 3 fixes live in
+   the provider-agnostic extraction layer and apply to RapidOCR too, but only
+   EasyOCR was re-benchmarked (out of this task's stated scope). Re-running
+   RapidOCR under the same corpus is the natural next step before trusting
+   that comparison again.
+
+## T6 — final verification
+
+```
+uv run pytest tests/test_extraction.py tests/test_text_normalize.py -q  # 163 passed
+uv run pytest -q                                                        # 838 passed, 2 skipped (hardware-gated)
+uv run ruff check .                                                     # clean
+uv run ruff format --check .                                            # clean, 97 files
+uv run mypy                                                             # clean, 98 files
+uv run python -m evaluation.run --provider easyocr --device cuda        # 36/36, 0 failed
+report consistency                                                      # corpus=eval-corpus-v2,
+                                                                         # renderer=harfbuzz-glyphs-v1,
+                                                                         # invalidity caveat present
+git status                                                              # clean after this commit
+```
+
+All required report files present: `latest.json`, `latest.md`,
+`failures.json`, `arabic-failure-taxonomy.md`,
+`baseline-vs-new-comparison.md`, `baseline-pre-arabic-quality.json`.
 
 ## Environment note
 
