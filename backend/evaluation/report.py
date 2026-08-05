@@ -275,6 +275,8 @@ class CorpusModel(BaseModel):
     seeds_by_language: dict[str, list[int]]
     held_out_fonts: bool
     font_names: list[str]
+    font_sha256: dict[str, str]
+    renderer: str
 
 
 class DocumentFailureModel(BaseModel):
@@ -357,6 +359,8 @@ def build_report(
             seeds_by_language=manifest.seeds_by_language,
             held_out_fonts=manifest.held_out_fonts,
             font_names=manifest.font_names,
+            font_sha256=manifest.font_sha256,
+            renderer=manifest.renderer,
         ),
         wall_time_seconds=timed_run.wall_time_seconds,
         n_attempted=run.n_attempted,

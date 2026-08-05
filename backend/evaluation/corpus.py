@@ -21,13 +21,24 @@ provides.
 
 from __future__ import annotations
 
+import hashlib
 from dataclasses import dataclass
 
 from docsight.schemas.enums import Language
-from synthetic.fonts import DEV_FONTS, EVAL_FONTS, require_fonts
+from synthetic.fonts import DEV_FONTS, EVAL_FONTS, FontSpec, fonts_dir, require_fonts
 from synthetic.generate import DOCUMENT_SCHEMA_VERSION, GeneratedDocument, generate_document
 
-CORPUS_VERSION = "eval-corpus-v1"
+# Bumped from v1 when the renderer changed. v1's pages drew deprecated Arabic
+# Presentation Forms, which the evaluation font does not encode, so every Arabic
+# glyph on every v1 page was a .notdef box (docs/arabic-rendering-fix.md).
+# Verified byte-for-byte: 0 of 36 v1 pages are identical to their v2 counterpart,
+# English included, because one glyph path now serves every script. v1 and v2
+# numbers are therefore not comparable for ANY language.
+CORPUS_VERSION = "eval-corpus-v2"
+
+# What produced the pixels. Recorded in every report so a number can never be
+# read without knowing which renderer made the page it was measured on.
+RENDERER = "harfbuzz-glyphs-v1"
 
 DOCS_PER_LANGUAGE = 12
 
@@ -61,7 +72,25 @@ class CorpusManifest:
     seeds_by_language: dict[str, list[int]]
     held_out_fonts: bool
     font_names: list[str]
+    font_sha256: dict[str, str]
+    """Content hash per font file. A silent font update changes the pixels and
+    therefore every number measured on them; this makes that visible."""
+    renderer: str
     generator_schema_version: str
+
+
+def _font_hashes(specs: tuple[FontSpec, ...]) -> dict[str, str]:
+    """SHA-256 of each font file actually used.
+
+    Fonts are fetched rather than committed, so a upstream release could change
+    them under the corpus without any code change. Hashing them makes a
+    re-rendered corpus attributable.
+    """
+    directory = fonts_dir()
+    return {
+        spec.filename: hashlib.sha256((directory / spec.filename).read_bytes()).hexdigest()
+        for spec in specs
+    }
 
 
 def seeds_for(language: Language, count: int = DOCS_PER_LANGUAGE) -> list[int]:
@@ -103,6 +132,8 @@ def build_corpus(
         seeds_by_language=seeds_by_language,
         held_out_fonts=held_out_fonts,
         font_names=[spec.name for spec in font_specs],
+        font_sha256=_font_hashes(font_specs),
+        renderer=RENDERER,
         generator_schema_version=DOCUMENT_SCHEMA_VERSION,
     )
     return documents, manifest

@@ -1,0 +1,130 @@
+# Corpus migration — `eval-corpus-v1` → `eval-corpus-v2`
+
+Why the corpus version changed, what changed with it, and which previously
+reported numbers are void.
+
+## The short version
+
+**Every Arabic and mixed-language metric ever published from `eval-corpus-v1`
+is invalid.** Those pages contained no readable Arabic. They contained rows of
+`.notdef` boxes, and both OCR providers read the boxes correctly.
+
+English v1 numbers are not directly comparable either — verified rather than
+assumed, see below.
+
+| | v1 | v2 |
+|---|---|---|
+| Corpus version | `eval-corpus-v1` | `eval-corpus-v2` |
+| Renderer | Presentation Forms via `arabic_reshaper` + `python-bidi`, drawn by Pillow | `harfbuzz-glyphs-v1` — HarfBuzz shaping, FreeType rasterisation |
+| Documents | 36 (12 en / 12 ar / 12 mixed) | 36 (12 en / 12 ar / 12 mixed) — unchanged |
+| Seeds | en 10000–10011, ar 20000–20011, mixed 30000–30011 | unchanged |
+| Held-out font | Scheherazade New | unchanged |
+| Scoring, metrics, degradations | — | unchanged |
+| Arabic legible on the page | **no** | yes |
+
+## The rendering change
+
+The generator drew **Arabic Presentation Forms** (`U+FB50–FEFF`), a deprecated
+Unicode block that modern OpenType fonts are not obliged to encode because they
+implement contextual shaping through `GSUB` instead. Coverage of the block, in
+the fonts the corpus uses:
+
+| Font | Role | Base Arabic | Presentation Forms |
+|---|---|---|---|
+| Amiri | development | 6/6 | 140/144 |
+| Noto Naskh Arabic | development | 6/6 | 141/144 |
+| Cairo | development | 6/6 | **89/144** |
+| **Scheherazade New** | **evaluation** | 6/6 | **1/144** |
+
+v2 shapes with HarfBuzz into positioned glyph IDs and rasterises those with
+FreeType. No Unicode string exists between shaping and pixels, so no
+codepoint-coverage assumption survives. Full design: `docs/arabic-rendering-fix.md`.
+
+Visual proof, per font: `reports/rendering-diagnostics/`.
+
+## What was preserved
+
+Deliberately unchanged, so the corpus remains the same benchmark:
+
+- The 36 seeds, and the language they map to.
+- All generated content — field values, vendors, line items, currencies, VAT
+  rates, payment terms — because content generation is seeded separately from
+  rendering and was not touched.
+- Page size, layout template (`two_column_header_v1`), font selection per seed.
+- Degradations: still none. The corpus remains undegraded.
+- Every scoring definition, metric and exclusion rule.
+- Provider configuration.
+
+Evidence that content survived: the corpus produces **2,994 ground-truth tokens
+in both v1 and v2**, and the per-document counts match exactly. Word
+segmentation and field values are identical; only pixels differ.
+
+## English pixels: verified, not assumed
+
+The task of checking whether English comparisons survive was answered by
+extracting the v1 generator (`git archive 6cec0a0`) and hashing both corpora
+page by page with the same font files.
+
+**0 of 12 English pages are byte-identical. 0 of 36 overall.**
+
+| Document | v1 page SHA-256 | v2 page SHA-256 | tokens v1 / v2 |
+|---|---|---|---|
+| `eval-en-000` | `d38c85bae5488e2d…` | `baa5f69ed9b93088…` | 68 / 68 |
+| `eval-ar-000` | `d900e4042bddfc49…` | `ba2602c3fd26de87…` | 85 / 85 |
+| `eval-mixed-000` | `9bbf1e2631cb33b5…` | `1be91a2e54e047ac…` | 114 / 114 |
+
+English was never broken — it renders correctly in both. Its pixels still moved
+because v2 uses **one glyph path for every script**, so Latin text moved from
+Pillow's rasteriser to FreeType's. That decision, and why a dual path was
+rejected, is argued in `docs/arabic-rendering-fix.md`; the short reason is that
+a dual path would put Latin and Arabic on different vertical metrics inside the
+mixed lines this project exists to handle.
+
+**Consequence:** v1 English numbers are treated as a different measurement, not
+as a baseline to diff against. They are reported alongside v2 for context and
+labelled, never subtracted.
+
+## Provenance
+
+| | |
+|---|---|
+| Generator commit (v2) | `0fd4047` — *fix: render Arabic through HarfBuzz glyph positioning* |
+| Generator commit (v1, for the hash comparison) | `6cec0a0` |
+| Renderer id | `harfbuzz-glyphs-v1` |
+| HarfBuzz | `uharfbuzz` 0.56.0 (HarfBuzz 14.3.0) |
+| FreeType | `freetype-py` 2.5.1 (FreeType 2.13.2) |
+| Pillow | 12.2.0, `features.check("raqm")` → `False` (unchanged; RAQM is still absent and no longer relevant) |
+
+Font files are fetched, not committed, so their content hashes are recorded in
+every report's `corpus.font_sha256` and repeated here:
+
+| Font | SHA-256 |
+|---|---|
+| `Amiri-Regular.ttf` | `ab391c4147d054c48976e98322ad0eefe1427aa0e0502a12a4c75d80a70cfcd7` |
+| `Cairo-Regular.ttf` | `667c987182391c91f4e57a2f455b1794fb5e3ee6ca4ef3383e86bb690fa9c964` |
+| `NotoNaskhArabic-Regular.ttf` | `67b5a525a661b607971fbd3f96a81b89d3a768e74534fca84f18ac97e6fab72f` |
+| `ScheherazadeNew-Regular.ttf` | `794bac8dc9e83d1d620bc471ea694f5f31d0965ce8006490a79dfc51a2d283b3` |
+
+## Reproducing
+
+The corpus is never committed as images — it is regenerated byte-identically
+from its seeds (`docs/data-strategy.md`).
+
+```bash
+cd backend
+python -m synthetic.fonts                  # fetch the OFL fonts, once
+python -m evaluation.run --provider easyocr  --device cuda
+python -m evaluation.run --provider rapidocr --device cpu \
+    --out ../reports/evaluation/providers/rapidocr
+python -m synthetic.diagnostics            # regenerate the before/after strips
+```
+
+## Still true after this migration
+
+The corrected corpus is **still synthetic**. It measures the system against its
+own renderer. No real-world Arabic invoice performance has been measured, and
+none can be inferred from these numbers — no public Arabic invoice dataset with
+field-level ground truth exists (`docs/data-strategy.md`).
+
+Correct pixels make the Arabic numbers *meaningful*. They do not make them
+*general*.
