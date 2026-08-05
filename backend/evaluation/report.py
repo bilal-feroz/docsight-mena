@@ -43,6 +43,17 @@ REPRODUCE_COMMAND = "python -m evaluation.run --provider easyocr --device cuda"
 # - each corresponds to a specific decision documented in docs/data-strategy.md,
 # docs/evaluation-plan.md or an ADR.
 STANDARD_CAVEATS: tuple[str, ...] = (
+    "Metrics published from corpus version eval-corpus-v1 are INVALID for "
+    "Arabic and mixed-language documents and must not be compared against "
+    "these. v1 rendered Arabic as Presentation Forms, which the evaluation "
+    "font does not encode, so its Arabic pages contained only .notdef boxes "
+    "and both providers read those boxes correctly "
+    "(reports/evaluation/rendering-corpus-migration.md). v1 English numbers "
+    "are also not directly comparable: 0 of 36 v1 pages are byte-identical to "
+    "v2, verified by hashing both corpora.",
+    "Correct rendering makes the Arabic numbers meaningful, not general. No "
+    "real-world Arabic invoice performance has been measured and none can be "
+    "inferred from these results.",
     "Synthetic corpus only. These numbers measure the system against its own "
     "renderer and do not predict accuracy on real-world scanned invoices - no "
     "public Arabic invoice dataset with field-level ground truth exists "

@@ -340,10 +340,183 @@ selectable provider and is the recommended choice for Latin-dominant documents.
 5. `purchase_order_number` is 0.0% on the held-out corpus in both providers.
    Not investigated.
 
+---
+
+# Session 2 — Arabic rendering fix (`eval-corpus-v2`)
+
+## Checklist
+
+- [x] R1 — design doc `docs/arabic-rendering-fix.md` (`766358c`)
+- [x] R2 — HarfBuzz glyph renderer (`0fd4047`)
+- [x] R3 — pixel/box/determinism tests + diagnostics (`d5e44ea`)
+- [x] R4 — corpus regenerated as `eval-corpus-v2` (`2f6c475`)
+- [x] R5 — provider re-benchmark on the corrected corpus
+- [x] R6 — revised provider decision (ADR-0008)
+
+### R1–R2 — the fix
+
+Root cause: the generator drew deprecated Arabic **Presentation Forms**
+(`U+FB50–FEFF`). Scheherazade New encodes **1 of 144** of them, so every Arabic
+glyph on every evaluation page was `.notdef`. `uharfbuzz` was *not* installed
+despite ADR-0006 claiming it was.
+
+New flow — logical Unicode → HarfBuzz shaping → positioned glyph IDs → FreeType
+rasterisation → blit. No Unicode string exists between shaping and pixels.
+
+Files: `synthetic/glyphs.py` (new — `GlyphFont`, `ShapedRun`, `PositionedGlyph`,
+`assert_renders_arabic`, `FontCoverageError`), `synthetic/shaping.py` (layout
+over glyph runs; `PlacedWord.shaped` removed), `synthetic/canvas.py` (numpy page
+buffer; `ImageDraw` gone from the render path), `synthetic/generate.py`
+(`load_font`, per-document Arabic coverage check), `pyproject.toml`
+(`uharfbuzz==0.56.0`, `freetype-py==2.5.1` as **core** deps).
+
+Verified on the broken font: shaping `فاتورة` yields 6 real glyphs, 0 `.notdef`.
+
+### R3 — rendering evidence
+
+`tests/test_shaping.py` rewritten to assert on **pixels and glyph IDs, never on
+a transformed string** — the old suite's assertions passed while the pages were
+tofu. Runs across `ALL_FONTS` (dev *and* eval); excluding the eval font is
+exactly the gap that let this ship.
+
+`reports/rendering-diagnostics/` — before/after strips per font, inspected
+manually. Scheherazade New BEFORE is empty boxes, AFTER is connected Naskh.
+Cairo (89/144) shows the milder form: dropped individual letters, so the
+**development** corpus was quietly affected too.
+
+Two of my own test assumptions were wrong and were corrected rather than the
+code: lam-alef does not collapse to one glyph in Noto or Amiri, and an isolated
+glyph can legitimately reappear inside a word in fonts that decompose letters
+into skeleton + dot marks. Both are font-dependent.
+
+### R4 — corpus migration
+
+`eval-corpus-v1` → `eval-corpus-v2`; renderer id `harfbuzz-glyphs-v1`.
+`CorpusManifest` now carries `renderer` and `font_sha256`, both flowing into
+every report.
+
+Preserved: seeds, content, layouts, document count, degradations (still none),
+scoring, provider config. **2,994 ground-truth tokens in both v1 and v2**, per
+document identical — content survived, only pixels changed.
+
+English pixel identity **verified, not assumed**: v1 generator extracted with
+`git archive 6cec0a0`, both corpora hashed page by page →
+**0 of 12 English pages identical, 0 of 36 overall**. English was never broken;
+its pixels moved because one glyph path now serves every script. So v1 English
+is a *different measurement*, reported for context and never subtracted.
+
+Full record: `reports/evaluation/rendering-corpus-migration.md`.
+
+Commands run:
+
+```
+uv sync --extra ocr --extra rapidocr
+uv pip install --reinstall --index-url https://download.pytorch.org/whl/cu126 \
+    torch==2.13.0 torchvision==0.28.0      # uv sync reverts CUDA torch
+uv run python -m synthetic.diagnostics
+uv run pytest -q -m "not slow"             # 778 passed, 2 skipped
+uv run ruff check . && uv run ruff format --check . && uv run mypy   # all clean
+```
+
+### R5 — provider benchmark on `eval-corpus-v2`
+
+Both providers, 36/36 documents, **0 failures, 0 crashes, 0 empty OCR pages, 0
+fields present without a bounding box** on either side. Every field mismatch is
+preserved in `failures.json` (easyocr 453, rapidocr 699).
+
+```
+uv run python -m evaluation.run --provider easyocr  --device cuda
+uv run python -m evaluation.run --provider rapidocr --device cpu \
+    --out ../reports/evaluation/providers/rapidocr
+uv run python -m evaluation.compare --baseline ../reports/evaluation/latest.json \
+    --current ../reports/evaluation/providers/rapidocr/latest.json \
+    --out ../reports/evaluation/provider-comparison.md
+```
+
+| Metric | EasyOCR (cuda) | RapidOCR (cpu) |
+|---|---|---|
+| CER overall / en / ar / mixed | **12.8 / 4.8 / 12.9 / 18.8%** | 31.4 / **0.5** / 39.0 / 48.9% |
+| WER overall / en / ar / mixed | **39.1** / 26.6 / **41.1 / 46.4%** | 40.1 / **3.3** / 45.7 / 61.5% |
+| Digit ER overall / en / ar / mixed | **9.4** / 5.3 / **10.2 / 12.8%** | 23.4 / **0.1** / 33.2 / 37.5% |
+| Field raw overall | 40.7% | **41.7%** |
+| Field norm overall / en / ar / mixed | **54.4** / 69.6 / **59.5 / 33.9%** | 48.8 / **91.1** / 25.6 / 29.8% |
+| Precision / Recall / F1 | 63.3 / **79.4** / **70.4%** | **78.3** / 56.4 / 65.6% |
+| Cells overall / en / ar / mixed | **64.0** / 56.7 / **67.3 / 68.4%** | 28.9 / **85.2** / 0.0 / 0.0% |
+| Row-count match | **94.4%** | 27.8% |
+| Arithmetic (evaluable docs) | 36.4% (**33**/36) | 100.0% (**11**/36) |
+| p50 / p95 total latency | 2,262 / 2,666 ms | **956 / 1,093 ms** |
+| p50 / p95 OCR latency | 2,221 / 2,614 ms | **916 / 1,043 ms** |
+| p50 / p95 extraction latency | 26 / 34 ms | 20 / 38 ms |
+| Device / GPU memory | cuda / not instrumented | cpu / n/a (CPU wheel) |
+| Oracle-OCR ceiling | 100.0% | 100.0% |
+
+**The arithmetic row inverts if read alone.** RapidOCR's 100% is on eleven
+evaluable documents; on the other twenty-five it never found the amounts, so
+they drop out of the denominator as `unknown`. EasyOCR attempts thirty-three.
+Denominators are quoted everywhere this number appears.
+
+Devices differ — the `onnxruntime` CPU wheel has no `CUDAExecutionProvider`, so
+latency is not like-for-like and RapidOCR's GPU memory is unmeasurable.
+
+### R6 — revised provider decision
+
+**EasyOCR stays the default, and the reasoning changed.** ADR-0008's first
+version claimed RapidOCR won aggregate accuracy and framed the choice as trading
+that for digit safety. On correctly rendered Arabic there is no such trade:
+EasyOCR wins normalized field accuracy outright (54.4% vs 48.8%) *and* Arabic
+*and* cells *and* row counts.
+
+Arabic per field, EasyOCR vs RapidOCR: `subtotal` 100.0/0.0, `TRN` 100.0/0.0,
+`issue_date` 100.0/0.0, `customer_name` 83.3/0.0, `payment_terms` 75.0/0.0,
+`total_amount` 58.3/0.0. RapidOCR returns nothing usable for eight of fourteen
+Arabic fields and **zero** line-item cells on Arabic and mixed pages.
+
+Cause, documented not hidden: RapidOCR's word boxes are sliced left-to-right —
+visual order — so RTL words come back character-reversed (contract assertion:
+reversed 100, logical 60). `_iter_detections` therefore emits Arabic-bearing
+lines whole, and a whole row has no columns. Its Arabic CER of 39.0% vs 12.9% is
+a separate, independent weakness that fixing the word boxes would not close.
+
+**Recommended, deliberately not implemented:** language-aware selection.
+RapidOCR wins every English metric and loses every Arabic one, so routing is
+attractive — but the language is not known until after OCR has run. That makes
+it a pipeline design decision needing its own ADR, not a benchmark result. A
+**fallback chain is not justified**: both providers completed 36/36 with zero
+crashes, so there is no failure to fall back from.
+
+### Unresolved issues
+
+1. **EasyOCR Arabic CER is 12.9% and mixed 18.8%.** Now a real recognition
+   question rather than a rendering artefact, and answerable for the first time.
+2. **RapidOCR RTL word boxes are visual-order**, costing all Arabic table
+   structure. Fixing it — and proving it with `assert_reads_logical_order` —
+   would make RapidOCR competitive, though not on Arabic CER.
+3. **Mixed-language arithmetic consistency is 0.0%** (0 of 9 evaluable) with
+   EasyOCR. Not investigated.
+4. `invoice_number`, `due_date` and `purchase_order_number` are 0.0% on Arabic
+   for both providers. Not investigated; likely the Latin-identifier-inside-RTL
+   line case.
+5. Tesseract 5 still deferred — needs a machine-wide binary install that is the
+   user's to authorise. Its numbers would now mean something.
+6. `uv sync` reverts the CUDA torch build; `docs/setup-gpu.md` documents the
+   reinstall, and it must be re-run after every sync.
+
+### Verification (final)
+
+```
+uv run pytest tests/test_shaping.py -q     # 78 passed
+uv run pytest -q                            # 798 passed, 2 skipped (hardware-gated)
+uv run ruff check .                         # clean
+uv run ruff format --check .                # clean, 97 files
+uv run mypy                                 # clean, 98 files
+report consistency                          # both reports v2/harfbuzz-glyphs-v1,
+                                            # 36/36, 0 failed, invalidity caveat present
+git status                                  # clean
+```
+
 ### Next exact action
 
-Fix the generator's Arabic rendering so it does not depend on the deprecated
-Presentation Forms block — `uharfbuzz` shaping in `synthetic/shaping.py`, per
-ADR-0006's own reserved fallback — then re-run all four evaluations. Every
-Arabic number in this repository is meaningless until that is done. **Frontend
-work should not start before it.**
+Investigate EasyOCR's 12.9% Arabic CER against `eval-corpus-v2` — inspect
+`reports/evaluation/failures.json` for the dominant Arabic error pattern, the
+same way the date-separator and VAT defects were found in session 1. This is now
+a well-posed question with a corpus that can answer it.
