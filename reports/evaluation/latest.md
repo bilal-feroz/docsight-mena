@@ -2,10 +2,10 @@
 
 **This report measures the real pipeline (rendering, orientation correction, easyocr OCR, normalization, rule-based field extraction) against a synthetic, held-out-font corpus. It is not a measurement of real-world accuracy.** See Limitations.
 
-- Run ID: `01KZ754DG3KTVPVZWZE4JARRGV`
-- Generated: 2026-08-04T19:48:42.115115+00:00
-- Git commit: `ce7a414a3ba4b52429e160d48c9af5cfb335cf27`
-- Wall time: 123.4 s for 36 attempted documents
+- Run ID: `01KZ8B2M7FYZ1SC42N732RHZX4`
+- Generated: 2026-08-05T06:51:49.359634+00:00
+- Git commit: `29b0ccedd27fedbe47d8110cec8dcf7cedb303c7`
+- Wall time: 92.2 s for 36 attempted documents
 
 ## Environment
 
@@ -48,13 +48,13 @@ Processed: 36 succeeded, 0 failed, 36 attempted.
 
 | Metric | Value |
 |---|---|
-| Field-level exact match (micro, pooled over all field instances) | 20.0% |
-| Normalized field exact match (micro) | 30.4% |
-| Field-level exact match (macro, mean over fields) | 20.0% |
-| Normalized field exact match (macro) | 30.4% |
-| Precision | 58.2% |
-| Recall | 38.8% |
-| F1 | 46.6% |
+| Field-level exact match (micro, pooled over all field instances) | 23.2% |
+| Normalized field exact match (micro) | 34.5% |
+| Field-level exact match (macro, mean over fields) | 23.2% |
+| Normalized field exact match (macro) | 34.5% |
+| Precision | 66.2% |
+| Recall | 41.9% |
+| F1 | 51.3% |
 
 ### Line items
 
@@ -71,30 +71,30 @@ Processed: 36 succeeded, 0 failed, 36 attempted.
 
 ### Arithmetic consistency
 
-`subtotal + vat == total` held on 6/12 evaluable documents (50.0%); 24 document(s) had a missing amount and could not be evaluated.
+`subtotal + vat == total` held on 8/12 evaluable documents (66.7%); 24 document(s) had a missing amount and could not be evaluated.
 
 ### Performance
 
 | Stage | N | p50 | p95 | mean | min | max |
 |---|---|---|---|---|---|---|
-| Total | 36 | 2,176 ms | 2,642 ms | 2,189 ms | 1,587 ms | 3,269 ms |
-| OCR | 36 | 2,126 ms | 2,582 ms | 2,140 ms | 1,544 ms | 3,220 ms |
-| Extraction | 36 | 26 ms | 39 ms | 26 ms | 15 ms | 42 ms |
+| Total | 36 | 2,186 ms | 2,573 ms | 2,149 ms | 1,549 ms | 2,689 ms |
+| OCR | 36 | 2,139 ms | 2,513 ms | 2,102 ms | 1,513 ms | 2,635 ms |
+| Extraction | 36 | 24 ms | 38 ms | 25 ms | 14 ms | 46 ms |
 
 ### Confidence and calibration
 
 **Confidence vs. correctness** (fields the system actually attempted):
 
-- Mean confidence when correct: 0.755 (n=153)
-- Mean confidence when incorrect: 0.516 (n=110)
-- Gap (correct minus incorrect): 0.238 — positive and large is the healthy direction; near zero means confidence carries little information about correctness.
+- Mean confidence when correct: 0.744 (n=174)
+- Mean confidence when incorrect: 0.563 (n=89)
+- Gap (correct minus incorrect): 0.181 — positive and large is the healthy direction; near zero means confidence carries little information about correctness.
 
 **Review flag quality** — recall is ranked above precision: a wrong field that is not flagged is the worst outcome for a reviewer.
 
-- Review recall (of wrong fields, fraction flagged): 92.9%
-- Review precision (of flagged fields, fraction actually wrong): 82.1%
+- Review recall (of wrong fields, fraction flagged): 92.4%
+- Review precision (of flagged fields, fraction actually wrong): 78.4%
 
-**Expected calibration error (ECE): 0.145** (n=263, >= 200 required).
+**Expected calibration error (ECE): 0.149** (n=263, >= 200 required).
 
 ## Oracle OCR vs. real OCR — overall
 
@@ -102,10 +102,10 @@ Isolates extraction-rule quality from recognition quality: the left column runs 
 
 | Metric | Oracle OCR (perfect recognition) | Real OCR (system under test) | Gap |
 |---|---|---|---|
-| Field exact match (normalized, micro) | 97.6% | 30.4% | +67.3 pts |
-| Field F1 | 98.8% | 46.6% | +52.2 pts |
+| Field exact match (normalized, micro) | 100.0% | 34.5% | +65.5 pts |
+| Field F1 | 100.0% | 51.3% | +48.7 pts |
 | Line-item cell accuracy | 100.0% | 8.2% | +91.8 pts |
-| Arithmetic consistency rate | 66.7% | 50.0% | +16.7 pts |
+| Arithmetic consistency rate | 100.0% | 66.7% | +33.3 pts |
 
 ## Results — English
 
@@ -123,13 +123,13 @@ Isolates extraction-rule quality from recognition quality: the left column runs 
 
 | Metric | Value |
 |---|---|
-| Field-level exact match (micro, pooled over all field instances) | 48.2% |
-| Normalized field exact match (micro) | 72.0% |
-| Field-level exact match (macro, mean over fields) | 48.2% |
-| Normalized field exact match (macro) | 72.0% |
-| Precision | 72.0% |
+| Field-level exact match (micro, pooled over all field instances) | 57.7% |
+| Normalized field exact match (micro) | 84.5% |
+| Field-level exact match (macro, mean over fields) | 57.7% |
+| Normalized field exact match (macro) | 84.5% |
+| Precision | 84.5% |
 | Recall | 100.0% |
-| F1 | 83.7% |
+| F1 | 91.6% |
 
 **Line items**
 
@@ -144,16 +144,16 @@ Isolates extraction-rule quality from recognition quality: the left column runs 
 | Cell accuracy — `total` | 0.0% |
 | Cell accuracy — `unit_price` | 35.7% |
 
-**Arithmetic:** `subtotal + vat == total` held on 6/12 evaluable documents (50.0%); 0 document(s) had a missing amount and could not be evaluated.
+**Arithmetic:** `subtotal + vat == total` held on 8/12 evaluable documents (66.7%); 0 document(s) had a missing amount and could not be evaluated.
 
 **Oracle vs. real**
 
 | Metric | Oracle OCR (perfect recognition) | Real OCR (system under test) | Gap |
 |---|---|---|---|
-| Field exact match (normalized, micro) | 100.0% | 72.0% | +28.0 pts |
-| Field F1 | 100.0% | 83.7% | +16.3 pts |
+| Field exact match (normalized, micro) | 100.0% | 84.5% | +15.5 pts |
+| Field F1 | 100.0% | 91.6% | +8.4 pts |
 | Line-item cell accuracy | 100.0% | 24.3% | +75.7 pts |
-| Arithmetic consistency rate | 100.0% | 50.0% | +50.0 pts |
+| Arithmetic consistency rate | 100.0% | 66.7% | +33.3 pts |
 
 ## Results — Arabic
 
@@ -246,10 +246,10 @@ Isolates extraction-rule quality from recognition quality: the left column runs 
 
 | Metric | Oracle OCR (perfect recognition) | Real OCR (system under test) | Gap |
 |---|---|---|---|
-| Field exact match (normalized, micro) | 92.9% | 14.9% | +78.0 pts |
-| Field F1 | 96.3% | 25.9% | +70.4 pts |
+| Field exact match (normalized, micro) | 100.0% | 14.9% | +85.1 pts |
+| Field F1 | 100.0% | 25.9% | +74.1 pts |
 | Line-item cell accuracy | 100.0% | 0.0% | +100.0 pts |
-| Arithmetic consistency rate | 0.0% | n/a | n/a |
+| Arithmetic consistency rate | 100.0% | n/a | n/a |
 
 ## Results by field (overall)
 
@@ -258,14 +258,14 @@ Isolates extraction-rule quality from recognition quality: the left column runs 
 | `currency` | 36 | 69.4% | 69.4% | 69.4% | 100.0% | 82.0% |
 | `customer_name` | 36 | 33.3% | 33.3% | 50.0% | 50.0% | 50.0% |
 | `document_type` | 36 | 0.0% | 66.7% | 100.0% | 66.7% | 80.0% |
-| `due_date` | 36 | 8.3% | 8.3% | 25.0% | 11.1% | 15.4% |
+| `due_date` | 36 | 8.3% | 27.8% | 83.3% | 29.4% | 43.5% |
 | `invoice_number` | 36 | 36.1% | 36.1% | 81.2% | 39.4% | 53.1% |
-| `issue_date` | 36 | 5.6% | 5.6% | 14.3% | 8.3% | 10.5% |
+| `issue_date` | 36 | 5.6% | 33.3% | 85.7% | 35.3% | 50.0% |
 | `payment_terms` | 36 | 33.3% | 33.3% | 100.0% | 33.3% | 50.0% |
 | `purchase_order_number` | 36 | 0.0% | 0.0% | 0.0% | 0.0% | n/a |
-| `subtotal` | 36 | 0.0% | 27.8% | 83.3% | 29.4% | 43.5% |
-| `total_amount` | 36 | 0.0% | 22.2% | 66.7% | 25.0% | 36.4% |
-| `vat_amount` | 36 | 0.0% | 27.8% | 83.3% | 29.4% | 43.5% |
+| `subtotal` | 36 | 11.1% | 30.6% | 91.7% | 31.4% | 46.8% |
+| `total_amount` | 36 | 16.7% | 27.8% | 83.3% | 29.4% | 43.5% |
+| `vat_amount` | 36 | 16.7% | 30.6% | 91.7% | 31.4% | 46.8% |
 | `vendor_address` | 36 | 27.8% | 27.8% | 58.8% | 34.5% | 43.5% |
 | `vendor_name` | 36 | 33.3% | 33.3% | 33.3% | 100.0% | 50.0% |
 | `vendor_tax_registration_number` | 36 | 33.3% | 33.3% | 50.0% | 50.0% | 50.0% |
@@ -283,15 +283,15 @@ Isolates extraction-rule quality from recognition quality: the left column runs 
 | `document_type` | eval-ar-000 | ar | `tax_invoice` | `unknown` | 0.00 | yes |
 | `document_type` | eval-ar-001 | ar | `tax_invoice` | `unknown` | 0.00 | yes |
 | `document_type` | eval-ar-002 | ar | `tax_invoice` | `unknown` | 0.00 | yes |
-| `due_date` | eval-en-000 | en | `2026-06-28` | `None` | 0.23 | yes |
-| `due_date` | eval-en-002 | en | `2026-02-22` | `None` | 0.44 | yes |
-| `due_date` | eval-en-003 | en | `2026-08-04` | `None` | 0.30 | yes |
+| `due_date` | eval-en-005 | en | `2026-03-08` | `None` | 0.20 | yes |
+| `due_date` | eval-en-007 | en | `2026-08-31` | `None` | 0.16 | yes |
+| `due_date` | eval-ar-000 | ar | `2026-04-13` | `None` | 0.00 | yes |
 | `invoice_number` | eval-en-007 | en | `INV-2026-599240` | `1NV-2026-599240` | 0.54 | yes |
 | `invoice_number` | eval-en-008 | en | `INV-2026-898565` | `1NV-2026-898565` | 0.54 | yes |
 | `invoice_number` | eval-ar-000 | ar | `INV-2026-296984` | `None` | 0.00 | yes |
-| `issue_date` | eval-en-000 | en | `2026-05-14` | `None` | 0.36 | yes |
-| `issue_date` | eval-en-001 | en | `2026-11-26` | `None` | 0.35 | yes |
-| `issue_date` | eval-en-002 | en | `2026-01-08` | `None` | 0.17 | yes |
+| `issue_date` | eval-ar-000 | ar | `2026-02-27` | `None` | 0.00 | yes |
+| `issue_date` | eval-ar-001 | ar | `2026-10-16` | `None` | 0.00 | yes |
+| `issue_date` | eval-ar-002 | ar | `2026-12-23` | `None` | 0.00 | yes |
 | `line_items.description` | eval-en-001 | en | `Annual maintenance` | `Annual Iaintenance` | 0.50 | yes |
 | `line_items.description` | eval-en-003 | en | `Annual maintenance` | `Annual Iaintenance` | 0.50 | yes |
 | `line_items.description` | eval-en-006 | en | `Annual maintenance` | `Annual Iaintenance` | 0.50 | yes |
@@ -313,15 +313,15 @@ Isolates extraction-rule quality from recognition quality: the left column runs 
 | `purchase_order_number` | eval-en-000 | en | `PO-2026-5243` | `P0-2026-5243` | 0.99 | no |
 | `purchase_order_number` | eval-en-001 | en | `PO-2026-3110` | `P0-2026-3110` | 0.78 | no |
 | `purchase_order_number` | eval-en-002 | en | `PO-2026-9139` | `P0-2026-9139` | 0.97 | no |
-| `subtotal` | eval-en-001 | en | `145503.00` | `4` | 0.34 | yes |
-| `subtotal` | eval-en-007 | en | `69248.50` | `4` | 0.37 | yes |
+| `subtotal` | eval-en-007 | en | `69248.50` | `6924850` | 0.37 | yes |
 | `subtotal` | eval-ar-000 | ar | `166009.50` | `None` | 0.00 | yes |
-| `total_amount` | eval-en-001 | en | `167328.45` | `4` | 0.40 | yes |
+| `subtotal` | eval-ar-001 | ar | `163561.00` | `None` | 0.00 | yes |
 | `total_amount` | eval-en-006 | en | `33744.38` | `3374438` | 0.48 | yes |
 | `total_amount` | eval-en-008 | en | `24426.68` | `2442668` | 0.38 | yes |
-| `vat_amount` | eval-en-007 | en | `10387.28` | `4` | 0.38 | yes |
+| `total_amount` | eval-ar-000 | ar | `190910.93` | `None` | 0.00 | yes |
 | `vat_amount` | eval-en-011 | en | `4733.45` | `473345` | 0.37 | yes |
 | `vat_amount` | eval-ar-000 | ar | `24901.43` | `None` | 0.00 | yes |
+| `vat_amount` | eval-ar-001 | ar | `24534.15` | `None` | 0.00 | yes |
 | `vendor_address` | eval-en-002 | en | `99 Olaya Street, Dubai` | `99 Olaya Street Dubai` | 0.52 | yes |
 | `vendor_address` | eval-en-003 | en | `46 Corniche Street, Riyadh` | `46 Corniche Street , Riyadh` | 0.64 | yes |
 | `vendor_address` | eval-ar-000 | ar | `طريق الملك فهد، أبوظبي` | `شاشاشاشاش` | 0.59 | yes |
@@ -332,7 +332,7 @@ Isolates extraction-rule quality from recognition quality: the left column runs 
 | `vendor_tax_registration_number` | eval-ar-001 | ar | `331870885450073` | `None` | 0.00 | yes |
 | `vendor_tax_registration_number` | eval-ar-002 | ar | `326141838617593` | `None` | 0.00 | yes |
 
-Showing 57 of 920 recorded mismatches (up to 3 per field). The complete list, including every line-item cell mismatch, is in `failures.json`.
+Showing 57 of 899 recorded mismatches (up to 3 per field). The complete list, including every line-item cell mismatch, is in `failures.json`.
 
 ## Limitations
 

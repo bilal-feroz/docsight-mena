@@ -94,8 +94,8 @@ Reproduced with the **oracle** provider (perfect OCR) and from
 ## Checklist
 
 - [x] Phase 0 — context reconstruction, branch, this file
-- [ ] Phase 1 — parser fixes (dates, VAT) + regression tests, committed
-- [ ] Phase 2 — unchanged evaluation rerun + comparison report, committed
+- [x] Phase 1 — parser fixes (dates, VAT) + regression tests, committed
+- [x] Phase 2 — unchanged evaluation rerun + comparison report, committed
 - [ ] Phase 3 — Arabic OCR provider research, written before implementation
 - [ ] Phase 4 — provider implementation + benchmark on the same 36 docs
 - [ ] Final — ADR, README measured results, verification sweep
@@ -127,9 +127,80 @@ Unresolved / deliberately out of Phase 1 scope:
   not fire on that line. The date still parses correctly; raw exact match
   suffers. Recorded, not fixed.
 
+### Phase 1 — complete (`c169069`, `29b0cce`)
+
+Changed, all in `backend/`:
+
+- `docsight/text/dates.py` — `_NUMERIC_SEPARATOR = [-/.|\]{1,3}` between
+  numeric date components only. Not a global pipe replacement;
+  `parse_date("4|August|2026")` is still `None`. Validation unchanged.
+- `docsight/text/numbers.py` — `parse_rate_annotation` / `is_rate_annotation`
+  (a token that is *entirely* a rate), `is_amount_token` (parses as a number
+  and carries no letters), `select_amount_text` (of the numeric runs in a
+  string, most digits wins).
+- `docsight/extract/matching.py` — label absorption stops at a monetary token.
+- `docsight/extract/fields.py` — `_pick_amount` drops rate tokens and skips to
+  the first amount token; decimal fields then take `select_amount_text` of the
+  result. Rate and full value region recorded as notes; bbox merged from the
+  tokens actually chosen.
+- Tests: `TestOcrPlausibleDateSeparators`, `TestRateAnnotation`,
+  `TestAmountToken`, `TestSelectAmountText` in `tests/test_text_numbers_dates.py`;
+  `TestVatLineParsing` (9 cases, en/ar/bilingual) in `tests/test_extraction.py`.
+
+Commands run:
+
+```
+uv run pytest tests/test_text_numbers_dates.py tests/test_extraction.py -q
+uv run pytest -q          # 727 passed, 1 skipped
+uv run ruff check .       # clean
+uv run ruff format --check .   # clean
+uv run mypy               # clean, 94 files
+```
+
+Note on `29b0cce`: the first Phase 1 commit assumed `SAR` and the amount are
+separate OCR tokens. Verified against the real provider, they are not —
+EasyOCR returns `$4R 145,503. 00` as one token — so `select_amount_text` was
+added to choose the substring. Caught by the Phase 2 rerun, not by assumption.
+
+### Phase 2 — complete (`4a1f4d5`)
+
+Corpus, scoring, seeds, fonts and OCR configuration all unchanged. Same
+command as the baseline:
+
+```
+uv run python -m evaluation.run --provider easyocr --device cuda   # 36/36, 0 failed, 88 s
+uv run python -m evaluation.compare                                 # writes comparison.md
+```
+
+Baseline `ce7a414` → current `29b0cce`, EasyOCR 1.7.2 CUDA, 36 documents,
+0 failures on both sides.
+
+| Metric | overall | English | Arabic | Mixed |
+|---|---|---|---|---|
+| OCR CER | 45.0 → 45.0% | 6.4 → 6.4% | 57.9 → 57.9% | 64.0 → 64.0% |
+| OCR WER | 70.5 → 70.5% | 40.1 → 40.1% | 85.0 → 85.0% | 80.9 → 80.9% |
+| Digit error rate | 5.5 → 5.5% | 2.8 → 2.8% | 6.1 → 6.1% | 7.8 → 7.8% |
+| Field exact match (raw) | 20.0 → **23.2%** | 48.2 → **57.7%** | 4.2 → 4.2% | 7.7 → 7.7% |
+| Field exact match (normalized) | 30.4 → **34.5%** | 72.0 → **84.5%** | 4.2 → 4.2% | 14.9 → 14.9% |
+| Field F1 | 46.6 → **51.3%** | 83.7 → **91.6%** | 8.0 → 8.0% | 25.9 → 25.9% |
+| Line-item cell accuracy | 8.2 → 8.2% | 24.3 → 24.3% | 0.0 → 0.0% | 0.0 → 0.0% |
+| Arithmetic consistency | 50.0 → **66.7%** | — | — | — |
+| Oracle-OCR field match | 97.6 → **100.0%** | 100 → 100% | 100 → 100% | 92.9 → **100.0%** |
+
+Per field: `issue_date` 5.6 → 33.3%, `due_date` 8.3 → 27.8%, `total_amount`
+22.2 → 27.8%, `subtotal` and `vat_amount` 27.8 → 30.6%. Everything else
+unchanged. Latency unchanged within noise (p50 total 2,176 → 2,186 ms).
+
+**Parser improvement vs OCR improvement.** Every OCR metric is *identical* to
+the baseline, to the digit — no recognition changed, and none was expected to.
+The extraction metrics moved on their own. Arabic and mixed field accuracy did
+not move at all, because their bottleneck is not parsing: EasyOCR does not read
+the Arabic text on these pages, so there is nothing for a better parser to
+parse. The rule engine now scores **100.0% on all three languages with perfect
+OCR input**, which is the ceiling; from here every remaining point is a
+recognition problem. That is what Phases 3 and 4 address.
+
 ### Next exact action
 
-Implement Phase 1A (date separator) and 1B (VAT rate) in
-`docsight/text/dates.py`, `docsight/text/numbers.py`,
-`docsight/extract/matching.py`, `docsight/extract/fields.py`, with regression
-tests, then run the targeted tests, full suite, ruff, format check and mypy.
+Phase 3: finish provider research and write it up before writing any provider
+code.

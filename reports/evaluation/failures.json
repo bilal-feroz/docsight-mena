@@ -14,30 +14,6 @@
       "was_flagged_for_review": false
     },
     {
-      "confidence": 0.35749767546795935,
-      "doc_id": "eval-en-000",
-      "expected_normalized": "2026-05-14",
-      "expected_value": "14/05/2026",
-      "field": "issue_date",
-      "kind": "field_mismatch",
-      "language": "en",
-      "predicted_normalized": null,
-      "predicted_value": "14/05|2026",
-      "was_flagged_for_review": true
-    },
-    {
-      "confidence": 0.2264258654719577,
-      "doc_id": "eval-en-000",
-      "expected_normalized": "2026-06-28",
-      "expected_value": "28/06/2026",
-      "field": "due_date",
-      "kind": "field_mismatch",
-      "language": "en",
-      "predicted_normalized": null,
-      "predicted_value": "28/06|/2026",
-      "was_flagged_for_review": true
-    },
-    {
       "confidence": 0.0,
       "doc_id": "eval-en-000",
       "expected_normalized": "10",
@@ -182,18 +158,6 @@
       "was_flagged_for_review": false
     },
     {
-      "confidence": 0.35030001171102115,
-      "doc_id": "eval-en-001",
-      "expected_normalized": "2026-11-26",
-      "expected_value": "26/11/2026",
-      "field": "issue_date",
-      "kind": "field_mismatch",
-      "language": "en",
-      "predicted_normalized": null,
-      "predicted_value": "26|11|2026",
-      "was_flagged_for_review": true
-    },
-    {
       "confidence": 0.6253076115542543,
       "doc_id": "eval-en-001",
       "expected_normalized": "SAR",
@@ -203,30 +167,6 @@
       "language": "en",
       "predicted_normalized": "USD",
       "predicted_value": "USD",
-      "was_flagged_for_review": true
-    },
-    {
-      "confidence": 0.34391918635483987,
-      "doc_id": "eval-en-001",
-      "expected_normalized": "145503.00",
-      "expected_value": "145,503.00",
-      "field": "subtotal",
-      "kind": "field_mismatch",
-      "language": "en",
-      "predicted_normalized": "4",
-      "predicted_value": "$4R 145,503. 00",
-      "was_flagged_for_review": true
-    },
-    {
-      "confidence": 0.4010896118753287,
-      "doc_id": "eval-en-001",
-      "expected_normalized": "167328.45",
-      "expected_value": "167,328.45",
-      "field": "total_amount",
-      "kind": "field_mismatch",
-      "language": "en",
-      "predicted_normalized": "4",
-      "predicted_value": "$4R 167,328.45",
       "was_flagged_for_review": true
     },
     {
@@ -446,30 +386,6 @@
       "was_flagged_for_review": false
     },
     {
-      "confidence": 0.16584671366814624,
-      "doc_id": "eval-en-002",
-      "expected_normalized": "2026-01-08",
-      "expected_value": "08/01/2026",
-      "field": "issue_date",
-      "kind": "field_mismatch",
-      "language": "en",
-      "predicted_normalized": null,
-      "predicted_value": "08/01//|2026",
-      "was_flagged_for_review": true
-    },
-    {
-      "confidence": 0.44485985026274444,
-      "doc_id": "eval-en-002",
-      "expected_normalized": "2026-02-22",
-      "expected_value": "22/02/2026",
-      "field": "due_date",
-      "kind": "field_mismatch",
-      "language": "en",
-      "predicted_normalized": null,
-      "predicted_value": "22|02/2026",
-      "was_flagged_for_review": true
-    },
-    {
       "confidence": 0.7186955121291521,
       "doc_id": "eval-en-002",
       "expected_normalized": "SAR",
@@ -624,30 +540,6 @@
       "predicted_normalized": "P0-2026-0430",
       "predicted_value": "P0-2026-0430",
       "was_flagged_for_review": false
-    },
-    {
-      "confidence": 0.43930533461697946,
-      "doc_id": "eval-en-003",
-      "expected_normalized": "2026-06-05",
-      "expected_value": "05/06/2026",
-      "field": "issue_date",
-      "kind": "field_mismatch",
-      "language": "en",
-      "predicted_normalized": null,
-      "predicted_value": "05|06/2026",
-      "was_flagged_for_review": true
-    },
-    {
-      "confidence": 0.2990445841795769,
-      "doc_id": "eval-en-003",
-      "expected_normalized": "2026-08-04",
-      "expected_value": "04/08/2026",
-      "field": "due_date",
-      "kind": "field_mismatch",
-      "language": "en",
-      "predicted_normalized": null,
-      "predicted_value": "04|08/2026",
-      "was_flagged_for_review": true
     },
     {
       "confidence": 0.0,
@@ -854,30 +746,6 @@
       "was_flagged_for_review": false
     },
     {
-      "confidence": 0.31691768830875894,
-      "doc_id": "eval-en-004",
-      "expected_normalized": "2026-12-21",
-      "expected_value": "21/12/2026",
-      "field": "issue_date",
-      "kind": "field_mismatch",
-      "language": "en",
-      "predicted_normalized": null,
-      "predicted_value": "21|12/2026",
-      "was_flagged_for_review": true
-    },
-    {
-      "confidence": 0.13477457913898355,
-      "doc_id": "eval-en-004",
-      "expected_normalized": "2027-02-19",
-      "expected_value": "19/02/2027",
-      "field": "due_date",
-      "kind": "field_mismatch",
-      "language": "en",
-      "predicted_normalized": null,
-      "predicted_value": "19|/02/2027",
-      "was_flagged_for_review": true
-    },
-    {
       "confidence": 0.0,
       "doc_id": "eval-en-004",
       "expected_normalized": "6",
@@ -972,18 +840,6 @@
       "predicted_normalized": "P0-2026-9832",
       "predicted_value": "P0-2026-9832",
       "was_flagged_for_review": false
-    },
-    {
-      "confidence": 0.2376099729624481,
-      "doc_id": "eval-en-005",
-      "expected_normalized": "2026-01-22",
-      "expected_value": "22/01/2026",
-      "field": "issue_date",
-      "kind": "field_mismatch",
-      "language": "en",
-      "predicted_normalized": null,
-      "predicted_value": "22|01/|2026",
-      "was_flagged_for_review": true
     },
     {
       "confidence": 0.2027697887772508,
@@ -1094,18 +950,6 @@
       "was_flagged_for_review": false
     },
     {
-      "confidence": 0.3282016426662291,
-      "doc_id": "eval-en-006",
-      "expected_normalized": "2026-03-22",
-      "expected_value": "22/03/2026",
-      "field": "issue_date",
-      "kind": "field_mismatch",
-      "language": "en",
-      "predicted_normalized": null,
-      "predicted_value": "22|03/2026",
-      "was_flagged_for_review": true
-    },
-    {
       "confidence": 0.4810222156368401,
       "doc_id": "eval-en-006",
       "expected_normalized": "33744.38",
@@ -1114,7 +958,7 @@
       "kind": "field_mismatch",
       "language": "en",
       "predicted_normalized": "3374438",
-      "predicted_value": "AED 33.744.38",
+      "predicted_value": "33.744.38",
       "was_flagged_for_review": true
     },
     {
@@ -1334,18 +1178,6 @@
       "was_flagged_for_review": true
     },
     {
-      "confidence": 0.278854038231305,
-      "doc_id": "eval-en-007",
-      "expected_normalized": "2026-07-17",
-      "expected_value": "17/07/2026",
-      "field": "issue_date",
-      "kind": "field_mismatch",
-      "language": "en",
-      "predicted_normalized": null,
-      "predicted_value": "17/07|2026",
-      "was_flagged_for_review": true
-    },
-    {
       "confidence": 0.16344814452211212,
       "doc_id": "eval-en-007",
       "expected_normalized": "2026-08-31",
@@ -1377,20 +1209,8 @@
       "field": "subtotal",
       "kind": "field_mismatch",
       "language": "en",
-      "predicted_normalized": "4",
-      "predicted_value": "$4R 69.248.50",
-      "was_flagged_for_review": true
-    },
-    {
-      "confidence": 0.3768961937418037,
-      "doc_id": "eval-en-007",
-      "expected_normalized": "10387.28",
-      "expected_value": "10,387.28",
-      "field": "vat_amount",
-      "kind": "field_mismatch",
-      "language": "en",
-      "predicted_normalized": "4",
-      "predicted_value": "$4R 10,387.28",
+      "predicted_normalized": "6924850",
+      "predicted_value": "69.248.50",
       "was_flagged_for_review": true
     },
     {
@@ -1634,30 +1454,6 @@
       "was_flagged_for_review": false
     },
     {
-      "confidence": 0.2899701020292944,
-      "doc_id": "eval-en-008",
-      "expected_normalized": "2026-09-18",
-      "expected_value": "18/09/2026",
-      "field": "issue_date",
-      "kind": "field_mismatch",
-      "language": "en",
-      "predicted_normalized": null,
-      "predicted_value": "18/09|2026",
-      "was_flagged_for_review": true
-    },
-    {
-      "confidence": 0.3832521231972555,
-      "doc_id": "eval-en-008",
-      "expected_normalized": "2026-10-03",
-      "expected_value": "03/10/2026",
-      "field": "due_date",
-      "kind": "field_mismatch",
-      "language": "en",
-      "predicted_normalized": null,
-      "predicted_value": "03|10|2026",
-      "was_flagged_for_review": true
-    },
-    {
       "confidence": 0.3775361080106122,
       "doc_id": "eval-en-008",
       "expected_normalized": "24426.68",
@@ -1666,7 +1462,7 @@
       "kind": "field_mismatch",
       "language": "en",
       "predicted_normalized": "2442668",
-      "predicted_value": "AED 24.426. 68",
+      "predicted_value": "24.426. 68",
       "was_flagged_for_review": true
     },
     {
@@ -1826,18 +1622,6 @@
       "was_flagged_for_review": false
     },
     {
-      "confidence": 0.20020192544824914,
-      "doc_id": "eval-en-009",
-      "expected_normalized": "2026-09-11",
-      "expected_value": "11/09/2026",
-      "field": "due_date",
-      "kind": "field_mismatch",
-      "language": "en",
-      "predicted_normalized": null,
-      "predicted_value": "11/09||2026",
-      "was_flagged_for_review": true
-    },
-    {
       "confidence": 0.6999905902653418,
       "doc_id": "eval-en-009",
       "expected_normalized": "SAR",
@@ -1847,18 +1631,6 @@
       "language": "en",
       "predicted_normalized": "USD",
       "predicted_value": "USD",
-      "was_flagged_for_review": true
-    },
-    {
-      "confidence": 0.36725431615543935,
-      "doc_id": "eval-en-009",
-      "expected_normalized": "107926.35",
-      "expected_value": "107,926.35",
-      "field": "total_amount",
-      "kind": "field_mismatch",
-      "language": "en",
-      "predicted_normalized": "4",
-      "predicted_value": "$4R 107,926.35",
       "was_flagged_for_review": true
     },
     {
@@ -2102,18 +1874,6 @@
       "was_flagged_for_review": false
     },
     {
-      "confidence": 0.2821686549811878,
-      "doc_id": "eval-en-010",
-      "expected_normalized": "2026-04-18",
-      "expected_value": "18/04/2026",
-      "field": "issue_date",
-      "kind": "field_mismatch",
-      "language": "en",
-      "predicted_normalized": null,
-      "predicted_value": "18/04|2026",
-      "was_flagged_for_review": true
-    },
-    {
       "confidence": 0.0,
       "doc_id": "eval-en-010",
       "expected_normalized": "3",
@@ -2258,18 +2018,6 @@
       "was_flagged_for_review": false
     },
     {
-      "confidence": 0.413325359802246,
-      "doc_id": "eval-en-011",
-      "expected_normalized": "2026-12-09",
-      "expected_value": "09/12/2026",
-      "field": "due_date",
-      "kind": "field_mismatch",
-      "language": "en",
-      "predicted_normalized": null,
-      "predicted_value": "09|12/2026",
-      "was_flagged_for_review": true
-    },
-    {
       "confidence": 0.3724654035763976,
       "doc_id": "eval-en-011",
       "expected_normalized": "4733.45",
@@ -2278,7 +2026,7 @@
       "kind": "field_mismatch",
       "language": "en",
       "predicted_normalized": "473345",
-      "predicted_value": "AED 4.733.45",
+      "predicted_value": "4.733.45",
       "was_flagged_for_review": true
     },
     {
@@ -11043,6 +10791,6 @@
     }
   ],
   "n_document_failures": 0,
-  "n_field_mismatches": 920,
+  "n_field_mismatches": 899,
   "schema_version": "1.0"
 }
