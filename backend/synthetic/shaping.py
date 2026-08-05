@@ -1,10 +1,10 @@
-"""Arabic text shaping and word-level layout.
+"""Word-level layout over glyph-shaped text.
 
-Pillow's Windows wheel ships without RAQM, so there is no native complex-script
-shaping and no bidi (verified — docs/environment-report.md C1, ADR-0006). Arabic
-must be shaped in Python before it reaches the renderer.
+Shaping itself lives in :mod:`synthetic.glyphs`, which turns logical Unicode
+into positioned glyph IDs via HarfBuzz and rasterises them via FreeType. This
+module owns the layer above: where each *word* goes on a line.
 
-The approach here is **per-word shaping with manual layout**, not
+The approach is **per-word shaping with manual layout**, not
 shape-the-whole-line-and-map-back:
 
 1. Split the *logical* string into words.
@@ -18,35 +18,39 @@ a space always breaks the join, so shaping words separately produces identical
 glyphs to shaping the whole run.
 
 It is also what makes ground truth exact. Shaping is not length-preserving —
-lam-alef collapses two codepoints into one ligature — so any attempt to recover
-character offsets from a shaped line is wrong for a large fraction of real
+lam-alef collapses two codepoints into one glyph — so any attempt to recover
+character offsets from shaped output is wrong for a large fraction of real
 Arabic. Here no back-mapping is ever needed: the box is computed at the moment
 the word is placed.
 
+.. note::
+
+   Two levels of directionality, kept apart on purpose. **Within** a word,
+   HarfBuzz decides glyph order and emits visual order for RTL. **Between**
+   words, :func:`segment_runs` and :func:`layout_words` place same-direction
+   runs, which is what keeps ``TAX INVOICE`` reading left-to-right inside an
+   Arabic line. The first is shaping; the second is layout.
+
 .. warning::
 
-   **Shaping is not reversible by normalization.** NFKC folds Presentation Forms
-   back to base letters but does *not* undo the bidi reordering, so
-   ``fold_presentation_forms(shape_word(s)) == s[::-1]`` — verified, not
-   assumed. The result is valid Arabic codepoints in reversed order: it looks
-   plausible and is entirely wrong.
-
-   Therefore an OCR provider that returns visual-order text cannot be repaired
-   downstream. Returning logical order is part of the ``OcrProvider`` contract
-   and each adapter is responsible for it. EasyOCR was verified to satisfy this
-   already (docs/environment-report.md C3).
+   Ground truth is always the **logical** string. The old pipeline shaped into
+   Arabic Presentation Forms, and folding those back with NFKC yields valid
+   Arabic codepoints in *reversed* order — plausible-looking and entirely wrong.
+   That is why an OCR provider returning visual order cannot be repaired
+   downstream, and why returning logical order is part of the ``OcrProvider``
+   contract (ADR-0006). Presentation Forms no longer appear anywhere in
+   rendering, but the contract reasoning is unchanged.
 """
 
 from __future__ import annotations
 
 from dataclasses import dataclass
 
-import arabic_reshaper
-from bidi.algorithm import get_display
-from PIL import ImageDraw, ImageFont
+import numpy as np
 
 from docsight.schemas.enums import Script, TextDirection
 from docsight.text import detect_script
+from synthetic.glyphs import GlyphFont, ShapedRun
 
 
 @dataclass(frozen=True)
@@ -54,15 +58,17 @@ class PlacedWord:
     """One word, positioned on the page.
 
     ``text`` is the logical-order original and is what ground truth records.
-    ``shaped`` is the visual-order render form and exists only to produce pixels.
+    ``run`` is the shaped glyph sequence and exists only to produce pixels.
     """
 
     text: str
-    shaped: str
+    run: ShapedRun
     x0: float
     y0: float
     x1: float
     y1: float
+    draw_x: float
+    """Pen origin the run was laid out at, kept so drawing needs no re-measure."""
 
     @property
     def width(self) -> float:
@@ -73,32 +79,18 @@ class PlacedWord:
         return self.y1 - self.y0
 
 
-def shape_word(word: str) -> str:
-    """Convert one logical-order word to visual-order render form.
+def shape_word(word: str, font: GlyphFont) -> ShapedRun:
+    """Shape one logical-order word into positioned glyphs.
 
-    Applies contextual Arabic letterforms then the bidi algorithm. Latin text
-    passes through unchanged, so this is safe to call on every word regardless
-    of script.
+    Latin, Arabic and mixed text all go through the same call: HarfBuzz infers
+    script and direction from the text itself.
     """
-    # arabic_reshaper and python-bidi are untyped; bind explicitly so the Any
-    # does not propagate into callers.
-    visual: str = get_display(arabic_reshaper.reshape(word))
-    return visual
+    return font.shape(word)
 
 
-def shape_text(text: str) -> str:
-    """Shape a whole string.
-
-    For rendering single-line runs only. Word boxes must come from
-    :func:`layout_words`, never from measuring substrings of this result.
-    """
-    visual: str = get_display(arabic_reshaper.reshape(text))
-    return visual
-
-
-def measure(font: ImageFont.FreeTypeFont, shaped: str) -> float:
-    """Advance width of already-shaped text, in pixels."""
-    return font.getlength(shaped)
+def measure(font: GlyphFont, word: str) -> float:
+    """Advance width of a word, in pixels."""
+    return font.advance(word)
 
 
 def word_direction(word: str) -> TextDirection | None:
@@ -158,7 +150,7 @@ def segment_runs(
 
 def layout_words(
     words: list[str],
-    font: ImageFont.FreeTypeFont,
+    font: GlyphFont,
     *,
     anchor_x: float,
     top_y: float,
@@ -175,38 +167,40 @@ def layout_words(
     Results are returned in **logical order**, matching ``words``, so ground
     truth maps straight back onto the input regardless of visual placement.
 
-    Boxes are tight ink extents from ``font.getbbox``, not full line boxes, so
-    they resemble what an OCR detector would return. Whitespace-only words are
-    skipped since they have no ink to bound.
+    Boxes are tight ink extents measured from the rasterised glyphs, not full
+    line boxes, so they resemble what an OCR detector would return.
+    Whitespace-only words and words that produce no ink are skipped, since there
+    is nothing to bound.
     """
     if not words:
         return []
 
-    spacing = font.getlength(" ") if word_spacing is None else word_spacing
+    spacing = font.space_advance if word_spacing is None else word_spacing
     placed: list[PlacedWord] = []
     cursor = anchor_x
 
     for run_direction, run_words in segment_runs(words, direction):
-        shaped = [shape_word(word) for word in run_words]
-        widths = [measure(font, form) for form in shaped]
+        shaped = [shape_word(word, font) for word in run_words]
+        widths = [run.advance for run in shaped]
         run_width_total = sum(widths) + spacing * (len(run_words) - 1)
 
         run_left = cursor - run_width_total if direction == TextDirection.RTL else cursor
 
         # Within the run, walk words in the run's own direction.
         inner = run_left + run_width_total if run_direction == TextDirection.RTL else run_left
-        for word, form, advance in zip(run_words, shaped, widths, strict=True):
+        for word, run, advance in zip(run_words, shaped, widths, strict=True):
             draw_x = inner - advance if run_direction == TextDirection.RTL else inner
-            if word.strip():
-                ink = font.getbbox(form)
+            if word.strip() and run.has_ink:
+                ink = run.ink
                 placed.append(
                     PlacedWord(
                         text=word,
-                        shaped=form,
+                        run=run,
                         x0=draw_x + ink[0],
                         y0=top_y + ink[1],
                         x1=draw_x + ink[2],
                         y1=top_y + ink[3],
+                        draw_x=draw_x,
                     )
                 )
             inner = (
@@ -225,21 +219,20 @@ def layout_words(
 
 
 def draw_words(
-    draw: ImageDraw.ImageDraw,
+    pixels: np.ndarray,
     placed: list[PlacedWord],
-    font: ImageFont.FreeTypeFont,
+    font: GlyphFont,
     *,
     top_y: float,
-    fill: int | tuple[int, int, int] = 0,
+    fill: int = 0,
 ) -> None:
     """Render placed words.
 
-    Draws at each word's own origin, recovered from the stored ink offset, so
-    the pixels land exactly inside the recorded box.
+    Draws at each word's recorded pen origin, so the pixels land exactly inside
+    the recorded box — the boxes were computed from these same glyph bitmaps.
     """
     for word in placed:
-        ink = font.getbbox(word.shaped)
-        draw.text((word.x0 - ink[0], top_y), word.shaped, font=font, fill=fill)
+        font.draw(pixels, word.run, origin_x=word.draw_x, top_y=top_y, fill=fill)
 
 
 def line_extent(placed: list[PlacedWord]) -> tuple[float, float, float, float]:
@@ -254,14 +247,12 @@ def line_extent(placed: list[PlacedWord]) -> tuple[float, float, float, float]:
     )
 
 
-def text_width(text: str, font: ImageFont.FreeTypeFont) -> float:
-    """Rendered width of a logical string, after shaping."""
-    return measure(font, shape_text(text))
+def text_width(text: str, font: GlyphFont) -> float:
+    """Rendered width of a logical string, shaped as a single run."""
+    return font.advance(text)
 
 
-def run_width(
-    text: str, font: ImageFont.FreeTypeFont, *, word_spacing: float | None = None
-) -> float:
+def run_width(text: str, font: GlyphFont, *, word_spacing: float | None = None) -> float:
     """Width a string will actually occupy once laid out by :func:`layout_words`.
 
     Differs from :func:`text_width`, which shapes the string as a single run.
@@ -272,6 +263,6 @@ def run_width(
     words = [word for word in text.split() if word]
     if not words:
         return 0.0
-    spacing = font.getlength(" ") if word_spacing is None else word_spacing
-    total = sum(measure(font, shape_word(word)) for word in words)
+    spacing = font.space_advance if word_spacing is None else word_spacing
+    total = sum(font.advance(word) for word in words)
     return total + spacing * (len(words) - 1)
