@@ -8,15 +8,21 @@ recognition rather than to extraction logic (ADR-0003).
 
 from __future__ import annotations
 
+from decimal import Decimal
+
 import pytest
 
 from docsight.extract import extract_invoice_from_page
+from docsight.extract.fields import FieldSpec, extract_scalar_field
 from docsight.extract.matching import LabelIndex
 from docsight.ocr import OracleOcrProvider
 from docsight.pages import PageImage
 from docsight.schemas.enums import Currency, DocumentType, ExtractionMethod, Language
-from docsight.schemas.invoice import InvoiceDocument
-from docsight.text.reading_order import assemble_lines
+from docsight.schemas.geometry import BoundingBox
+from docsight.schemas.invoice import ExtractedField, InvoiceDocument
+from docsight.schemas.ocr import OcrLine, OcrPage, OcrToken
+from docsight.text import detect_script, normalize_text
+from docsight.text.reading_order import assemble_lines, line_direction
 from synthetic.fonts import DEV_FONTS, FontsMissingError, require_fonts
 from synthetic.generate import GeneratedDocument, generate_document
 
@@ -255,3 +261,136 @@ class TestLabelMatching:
             extracted.payment_terms.normalized_value
             == document.ground_truth.payment_terms.normalized_value
         )
+
+
+def _page_from_lines(lines: list[list[str]], *, width: int = 1240, height: int = 1754) -> OcrPage:
+    """Build a page from literal token text already in **logical** order.
+
+    Hand-built rather than generated because these tests pin down *specific*
+    token sequences observed on real and oracle output — the exact position of
+    `(5%)` relative to the currency word and the amount — which the generator
+    produces only incidentally and could change under it.
+
+    Lines are constructed directly rather than through `assemble_lines`, so the
+    input is stated rather than derived: bidi reordering is the subject of its
+    own tests, and routing through it here would make a reading-order regression
+    look like a VAT regression. Boxes are laid out with a uniform small gap, the
+    geometry of a label sitting beside its own value, which is what
+    `LabelIndex.value_tokens` reads; the gap test there is direction-agnostic.
+    """
+    all_tokens: list[OcrToken] = []
+    ocr_lines: list[OcrLine] = []
+
+    for row, texts in enumerate(lines):
+        y0 = 100.0 + row * 40.0
+        x = 70.0
+        line_tokens: list[OcrToken] = []
+        for text in texts:
+            x1 = x + 12.0 * len(text) + 10.0
+            line_tokens.append(
+                OcrToken(
+                    text=text,
+                    normalized_text=normalize_text(text),
+                    confidence=0.9,
+                    bbox=BoundingBox(
+                        x0=x, y0=y0, x1=x1, y1=y0 + 24.0, page_width=width, page_height=height
+                    ),
+                    page_number=1,
+                    script=detect_script(text),
+                )
+            )
+            x = x1 + 12.0
+        all_tokens.extend(line_tokens)
+        ocr_lines.append(
+            OcrLine(
+                tokens=line_tokens,
+                direction=line_direction(line_tokens),
+                page_number=1,
+            )
+        )
+
+    return OcrPage(
+        page_number=1,
+        width=width,
+        height=height,
+        tokens=all_tokens,
+        lines=ocr_lines,
+        provider="test",
+    )
+
+
+def _decimal_field(page: OcrPage, name: str) -> ExtractedField[object]:
+    """Resolve one decimal field from a hand-built page."""
+    return extract_scalar_field(page, LabelIndex.build(page), FieldSpec(name, "decimal"))
+
+
+class TestVatLineParsing:
+    """A VAT rate printed beside the amount is a rate, not the amount.
+
+    Every token sequence below was observed on the evaluation corpus with
+    *perfect* (oracle) OCR, so these are extraction-rule defects, not
+    recognition defects. Before this was handled, every mixed-language document
+    with a non-zero rate reported its VAT amount as `5`.
+    """
+
+    def test_english_rate_suffix(self) -> None:
+        page = _page_from_lines([["VAT", "(5%)", "AED", "8,217.18"]])
+        field = _decimal_field(page, "vat_amount")
+        assert field.normalized_value == Decimal("8217.18")
+
+    def test_arabic_rate_after_the_amount(self) -> None:
+        """Arabic-only layout: `ضريبة القيمة المضافة SAR 24,901.43 (15%)`."""
+        page = _page_from_lines([["ضريبة", "القيمة", "المضافة", "SAR", "24,901.43", "(15%)"]])
+        field = _decimal_field(page, "vat_amount")
+        assert field.normalized_value == Decimal("24901.43")
+
+    def test_bilingual_rate_before_the_amount(self) -> None:
+        """The measured failure: the rate leads the value region on a bilingual
+        label, so the first number in it is the rate."""
+        page = _page_from_lines(
+            [["VAT", "/", "ضريبة", "القيمة", "المضافة", "(5%)", "AED", "8,217.18"]]
+        )
+        field = _decimal_field(page, "vat_amount")
+        assert field.normalized_value == Decimal("8217.18")
+        assert field.normalized_value != Decimal("5")
+
+    def test_bilingual_zero_rate_with_the_amount_inside_the_label(self) -> None:
+        """`eval-mixed-001`: reading order interleaves the amount into the
+        Arabic half of the label, which the absorber must not swallow."""
+        page = _page_from_lines([["VAT", "/", "ضريبة", "القيمة", "0.00", "المضافة", "USD"]])
+        field = _decimal_field(page, "vat_amount")
+        assert field.normalized_value == Decimal("0.00")
+
+    def test_arabic_rate_annotation_with_arabic_digits(self) -> None:
+        page = _page_from_lines([["ضريبة", "القيمة", "المضافة", "(١٥٪)", "٢٤٬٩٠١٫٤٣"]])
+        field = _decimal_field(page, "vat_amount")
+        assert field.normalized_value == Decimal("24901.43")
+
+    def test_misread_currency_word_is_skipped(self) -> None:
+        """EasyOCR reads `SAR` as `$4R`; its `4` was the extracted amount."""
+        page = _page_from_lines([["Subtotal", "$4R", "145,503.", "00"]])
+        field = _decimal_field(page, "subtotal")
+        assert field.normalized_value == Decimal("145503.00")
+
+    def test_rate_is_recorded_as_evidence_not_discarded(self) -> None:
+        page = _page_from_lines(
+            [["VAT", "/", "ضريبة", "القيمة", "المضافة", "(5%)", "AED", "8,217.18"]]
+        )
+        field = _decimal_field(page, "vat_amount")
+        assert any("5% rate annotation" in note for note in field.notes)
+
+    def test_original_region_and_box_are_preserved(self) -> None:
+        """Narrowing to the amount must not cost the reviewer the evidence."""
+        page = _page_from_lines(
+            [["VAT", "/", "ضريبة", "القيمة", "المضافة", "(5%)", "AED", "8,217.18"]]
+        )
+        field = _decimal_field(page, "vat_amount")
+        assert field.bbox is not None
+        assert field.page_number == 1
+        assert any("(5%) AED 8,217.18" in note for note in field.notes)
+
+    def test_a_rate_alone_is_never_an_amount(self) -> None:
+        """With no money on the line the field is absent, not `5`."""
+        page = _page_from_lines([["VAT", "/", "ضريبة", "القيمة", "المضافة", "(5%)"]])
+        field = _decimal_field(page, "vat_amount")
+        assert field.normalized_value is None

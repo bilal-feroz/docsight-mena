@@ -64,8 +64,27 @@ _register_months(
     }
 )
 
-_ISO_RE = re.compile(r"\b(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})\b")
-_NUMERIC_RE = re.compile(r"\b(\d{1,2})[-/.](\d{1,2})[-/.](\d{2,4})\b")
+# Separator between **numeric** date components. Beyond the conventional
+# `-`, `/` and `.` this accepts `|` and `\`, and a short run of them.
+#
+# Measured, not guessed: EasyOCR reads the `/` in a rendered date as `|` on this
+# corpus, sometimes doubling it — `14/05|2026`, `26|11|2026`, `22|02/2026`,
+# `28/06|/2026`, `08/01//|2026` all appear in reports/evaluation/failures.json.
+# Rejecting those loses a date the page plainly carries.
+#
+# This is deliberately **not** a global pipe substitution. A pipe is accepted
+# only here, wedged between two runs of digits that must then survive
+# `_safe_date`; a pipe anywhere else in the text is left exactly as OCR read it.
+# The run is bounded rather than `+` so a long ASCII-art rule of `|` characters
+# cannot be read as a date.
+_NUMERIC_SEPARATOR = r"[-/.|\\]{1,3}"
+
+_ISO_RE = re.compile(
+    rf"\b(\d{{4}}){_NUMERIC_SEPARATOR}(\d{{1,2}}){_NUMERIC_SEPARATOR}(\d{{1,2}})\b"
+)
+_NUMERIC_RE = re.compile(
+    rf"\b(\d{{1,2}}){_NUMERIC_SEPARATOR}(\d{{1,2}}){_NUMERIC_SEPARATOR}(\d{{2,4}})\b"
+)
 _DAY_MONTH_NAME_RE = re.compile(r"\b(\d{1,2})\s+([^\d\s]+(?:\s+[^\d\s]+)?)\s+(\d{2,4})\b")
 _MONTH_NAME_DAY_RE = re.compile(r"\b([^\d\s]+)\s+(\d{1,2})\s*,?\s+(\d{2,4})\b")
 
@@ -97,6 +116,12 @@ def parse_date(text: str | None, *, day_first: bool = True) -> date | None:
     is forced regardless of ``day_first`` — ``25/03/2026`` can only be 25 March.
     Only when both components are 12 or under does ``day_first`` decide, and
     that case is genuinely undecidable from the string alone.
+
+    Numeric components may be separated by an OCR-plausible separator run
+    (``|`` and ``\\`` alongside ``-/.``) — see ``_NUMERIC_SEPARATOR``. Validation
+    is unchanged: a tolerated separator buys nothing if the components do not
+    form a real calendar date, and ``None`` is still returned rather than a
+    guess.
     """
     if text is None:
         return None

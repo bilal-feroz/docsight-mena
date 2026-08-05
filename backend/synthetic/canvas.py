@@ -10,12 +10,14 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
-from PIL import Image, ImageDraw, ImageFont
+import numpy as np
+from PIL import Image
 
 from docsight.schemas.enums import Script, TextDirection
 from docsight.schemas.geometry import BoundingBox
 from docsight.schemas.ocr import OcrToken
 from docsight.text import detect_script, normalize_text
+from synthetic.glyphs import GlyphFont
 from synthetic.shaping import PlacedWord, draw_words, layout_words
 
 
@@ -50,9 +52,17 @@ class Canvas:
     def __init__(self, width: int, height: int, *, background: int = 255) -> None:
         self.width = width
         self.height = height
-        self.image = Image.new("L", (width, height), background)
-        self._draw = ImageDraw.Draw(self.image)
+        # The page is a writable numpy buffer rather than a PIL image: glyph
+        # blitting composites into it directly, and `np.asarray` of a PIL image
+        # is read-only. Rules and shading are plain rectangle fills, so nothing
+        # needs ImageDraw and the page has exactly one representation.
+        self.pixels = np.full((height, width), background, dtype=np.uint8)
         self.runs: list[TextRun] = []
+
+    @property
+    def image(self) -> Image.Image:
+        """The page so far, as a greyscale image."""
+        return Image.fromarray(self.pixels, mode="L")
 
     # -- drawing -----------------------------------------------------------
 
@@ -62,7 +72,7 @@ class Canvas:
         *,
         x: float,
         y: float,
-        font: ImageFont.FreeTypeFont,
+        font: GlyphFont,
         direction: TextDirection = TextDirection.LTR,
         fill: int = 0,
     ) -> TextRun:
@@ -73,7 +83,7 @@ class Canvas:
         """
         words = [word for word in content.split() if word]
         placed = layout_words(words, font, anchor_x=x, top_y=y, direction=direction)
-        draw_words(self._draw, placed, font, top_y=y, fill=fill)
+        draw_words(self.pixels, placed, font, top_y=y, fill=fill)
 
         run = TextRun(text=content, words=placed)
         self.runs.append(run)
@@ -81,11 +91,23 @@ class Canvas:
 
     def rule(self, *, y: float, x0: float, x1: float, fill: int = 160, width: int = 2) -> None:
         """Draw a horizontal rule. Rules carry no ground truth."""
-        self._draw.line([(x0, y), (x1, y)], fill=fill, width=width)
+        top = round(y) - width // 2
+        self._fill_rect(round(x0), top, round(x1), top + width, fill)
 
     def box(self, *, x0: float, y0: float, x1: float, y1: float, fill: int = 235) -> None:
-        """Fill a rectangle, used for table header shading."""
-        self._draw.rectangle([(x0, y0), (x1, y1)], fill=fill)
+        """Fill a rectangle, used for table header shading.
+
+        Inclusive of both corners, matching the ``ImageDraw.rectangle`` this
+        replaced, so table shading keeps its exact previous extent.
+        """
+        self._fill_rect(round(x0), round(y0), round(x1) + 1, round(y1) + 1, fill)
+
+    def _fill_rect(self, x0: int, y0: int, x1: int, y1: int, fill: int) -> None:
+        """Fill a half-open rectangle, clipped to the page."""
+        x0, y0 = max(0, x0), max(0, y0)
+        x1, y1 = min(self.width, x1), min(self.height, y1)
+        if x1 > x0 and y1 > y0:
+            self.pixels[y0:y1, x0:x1] = fill
 
     # -- ground truth ------------------------------------------------------
 

@@ -19,7 +19,7 @@ from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
 REPO_ROOT = Path(__file__).resolve().parents[2]
 
 Environment = Literal["development", "production"]
-OcrProviderName = Literal["oracle", "easyocr", "tesseract"]
+OcrProviderName = Literal["oracle", "easyocr", "rapidocr", "tesseract"]
 OcrDevice = Literal["auto", "cpu", "cuda"]
 LogLevel = Literal["DEBUG", "INFO", "WARNING", "ERROR"]
 

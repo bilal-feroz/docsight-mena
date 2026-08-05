@@ -14,13 +14,13 @@ from pathlib import Path
 
 import numpy as np
 import pytest
-from PIL import ImageFont
 
 from docsight.schemas.enums import Currency, Language, TextDirection
 from docsight.text import normalize_text
 from synthetic.content import VAT_RATES, generate_content
 from synthetic.fonts import DEV_FONTS, FontsMissingError, fonts_dir, require_fonts
 from synthetic.generate import generate_corpus, generate_document, write_document
+from synthetic.glyphs import load_font
 from synthetic.shaping import layout_words, segment_runs
 
 ALL_LANGUAGES = [Language.EN, Language.AR, Language.MIXED]
@@ -64,7 +64,7 @@ class TestBidiSegmentation:
 
     def test_latin_phrase_inside_rtl_paragraph_reads_left_to_right(self) -> None:
         """The defining assertion for embedded runs."""
-        font = ImageFont.truetype(str(fonts_dir() / "NotoNaskhArabic-Regular.ttf"), 24)
+        font = load_font(str(fonts_dir() / "NotoNaskhArabic-Regular.ttf"), 24)
         placed = layout_words(
             ["TAX", "INVOICE", "/", "فاتورة"],
             font,
@@ -82,7 +82,7 @@ class TestBidiSegmentation:
 
     def test_results_stay_in_logical_order(self) -> None:
         """Ground truth maps back onto the input regardless of placement."""
-        font = ImageFont.truetype(str(fonts_dir() / "NotoNaskhArabic-Regular.ttf"), 24)
+        font = load_font(str(fonts_dir() / "NotoNaskhArabic-Regular.ttf"), 24)
         words = ["TAX", "INVOICE", "/", "فاتورة", "ضريبية"]
         placed = layout_words(words, font, anchor_x=900, top_y=20, direction=TextDirection.RTL)
         assert [word.text for word in placed] == words

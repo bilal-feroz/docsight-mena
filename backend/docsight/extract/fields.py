@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from decimal import Decimal
 from typing import Literal
 
 from rapidfuzz import fuzz
@@ -21,10 +22,14 @@ from docsight.schemas.invoice import ExtractedField
 from docsight.schemas.ocr import OcrPage, OcrToken
 from docsight.text import (
     detect_currency,
+    is_amount_token,
     is_date_ambiguous,
+    is_rate_annotation,
     normalize_for_matching,
     parse_date,
     parse_decimal,
+    parse_rate_annotation,
+    select_amount_text,
 )
 
 FieldKind = Literal["text", "decimal", "date", "identifier"]
@@ -75,6 +80,55 @@ def _pick_identifier(tokens: list[OcrToken]) -> list[OcrToken]:
     if not digit_bearing:
         return tokens
     return [max(digit_bearing, key=lambda token: len(token.text))]
+
+
+@dataclass(frozen=True)
+class AmountRegion:
+    """A value region narrowed down to the money in it."""
+
+    tokens: list[OcrToken]
+    rate: Decimal | None
+    """A percentage read on the same line, e.g. the ``(5%)`` on a VAT line."""
+
+
+def _pick_amount(tokens: list[OcrToken]) -> AmountRegion:
+    """Narrow a value region down to the tokens carrying the monetary amount.
+
+    Two things sit between a totals label and its amount and are not the amount.
+
+    A **rate annotation**. Gulf invoices print the VAT line as
+    ``VAT (5%)``, and on a bilingual layout the label matcher stops at the
+    Arabic half, so the region reads ``(5%) AED 8,217.18`` and the first number
+    in it is ``5``. Measured on the evaluation corpus with *perfect* OCR: every
+    non-zero-rate mixed document reported its VAT as ``5``. The rate is real
+    information, so it is returned rather than discarded — but it is never the
+    amount. Arabic-only layouts put it after (``SAR 24,901.43 (15%)``), so
+    dropping the token wherever it appears is the rule, not "drop the first".
+
+    A **misread currency word**. EasyOCR reads ``SAR`` as ``$4R``, whose ``4``
+    is then the first number in ``$4R 145,503. 00``. Skipping forward to the
+    first token that carries no letters at all fixes that without needing a
+    dictionary of every way a currency code can be misrecognised. When the
+    engine returns the whole thing as *one* token — which is what it actually
+    does on this corpus — there is no token boundary to cut on, and
+    :func:`docsight.text.select_amount_text` handles it at the substring level
+    instead.
+
+    Everything from the first amount token onward is kept rather than just that
+    token: OCR splits ``145,503.00`` into ``145,503.`` and ``00``, and taking a
+    single token would silently drop the fractional part.
+    """
+    rate = next(
+        (parsed for token in tokens if (parsed := parse_rate_annotation(token.text)) is not None),
+        None,
+    )
+    remaining = [token for token in tokens if not is_rate_annotation(token.text)]
+    start = next(
+        (index for index, token in enumerate(remaining) if is_amount_token(token.text)), None
+    )
+    if start is None:
+        return AmountRegion(tokens=remaining, rate=rate)
+    return AmountRegion(tokens=remaining[start:], rate=rate)
 
 
 def _parse(kind: FieldKind, raw: str) -> tuple[object | None, list[str]]:
@@ -137,11 +191,34 @@ def extract_scalar_field(
         tokens = _candidate_tokens(page, index, match, spec)
         if not tokens:
             continue
+
+        region_text = join_tokens(tokens)
+        extra_notes: list[str] = []
         if spec.kind == "identifier":
             tokens = _pick_identifier(tokens)
+        elif spec.kind == "decimal":
+            region = _pick_amount(tokens)
+            tokens = region.tokens
+            if not tokens:
+                continue
+            if region.rate is not None:
+                extra_notes.append(
+                    f"read a {region.rate}% rate annotation on this line; "
+                    "treated as a rate, not as the amount"
+                )
 
         raw = join_tokens(tokens)
+        if spec.kind == "decimal":
+            # The narrowing above works on whole tokens; OCR also fuses a
+            # misread currency word into the *same* token as the amount, which
+            # only a substring choice can undo.
+            raw = select_amount_text(raw) or raw
+        if raw != region_text:
+            # The reviewer must still be able to see what the page actually
+            # said, not only the part we decided was the answer.
+            extra_notes.append(f"value region read as {region_text!r}")
         normalized, notes = _parse(spec.kind, raw)
+        notes = extra_notes + notes
         bbox = BoundingBox.merge([token.bbox for token in tokens])
         # The label score bounds how far the label itself can be trusted; OCR
         # confidence bounds the value. The weaker of the two wins.

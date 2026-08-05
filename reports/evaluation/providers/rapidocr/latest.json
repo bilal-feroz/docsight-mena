@@ -1,0 +1,2740 @@
+{
+  "by_language": {
+    "ar": {
+      "arithmetic": {
+        "consistency_rate": null,
+        "consistent": 0,
+        "inconsistent": 0,
+        "n_documents": 12,
+        "unknown": 12
+      },
+      "calibration": {
+        "bins": [
+          {
+            "accuracy": null,
+            "lower": 0.0,
+            "mean_confidence": null,
+            "n": 0,
+            "upper": 0.1
+          },
+          {
+            "accuracy": null,
+            "lower": 0.1,
+            "mean_confidence": null,
+            "n": 0,
+            "upper": 0.2
+          },
+          {
+            "accuracy": null,
+            "lower": 0.2,
+            "mean_confidence": null,
+            "n": 0,
+            "upper": 0.30000000000000004
+          },
+          {
+            "accuracy": null,
+            "lower": 0.30000000000000004,
+            "mean_confidence": null,
+            "n": 0,
+            "upper": 0.4
+          },
+          {
+            "accuracy": 0.0,
+            "lower": 0.4,
+            "mean_confidence": 0.40976,
+            "n": 2,
+            "upper": 0.5
+          },
+          {
+            "accuracy": 0.5,
+            "lower": 0.5,
+            "mean_confidence": 0.51772975,
+            "n": 4,
+            "upper": 0.6000000000000001
+          },
+          {
+            "accuracy": 0.0,
+            "lower": 0.6000000000000001,
+            "mean_confidence": 0.6527535000000001,
+            "n": 4,
+            "upper": 0.7000000000000001
+          },
+          {
+            "accuracy": 0.5,
+            "lower": 0.7000000000000001,
+            "mean_confidence": 0.7580506250000001,
+            "n": 8,
+            "upper": 0.8
+          },
+          {
+            "accuracy": 0.375,
+            "lower": 0.8,
+            "mean_confidence": 0.830890125,
+            "n": 8,
+            "upper": 0.9
+          },
+          {
+            "accuracy": 0.7391304347826086,
+            "lower": 0.9,
+            "mean_confidence": 0.9750806719367587,
+            "n": 46,
+            "upper": 1.0
+          }
+        ],
+        "expected_calibration_error": 0.27870402651515147,
+        "min_samples_required": 200,
+        "n_scored": 72,
+        "sufficient_sample": false
+      },
+      "confidence": {
+        "gap": 0.1625138908653495,
+        "mean_confidence_correct": 0.9413832325581396,
+        "mean_confidence_incorrect": 0.7788693416927901,
+        "n_correct": 43,
+        "n_incorrect": 29,
+        "n_scored": 72
+      },
+      "fields": {
+        "confusion": {
+          "f1": 0.40758293838862564,
+          "false_negative": 96,
+          "false_positive": 29,
+          "precision": 0.5972222222222222,
+          "recall": 0.30935251798561153,
+          "true_negative": 0,
+          "true_positive": 43
+        },
+        "macro_exact_match_rate": 0.18452380952380953,
+        "macro_normalized_exact_match_rate": 0.255952380952381,
+        "micro_exact_match_rate": 0.18452380952380953,
+        "micro_normalized_exact_match_rate": 0.25595238095238093,
+        "per_field": {
+          "currency": {
+            "confusion": {
+              "f1": 1.0,
+              "false_negative": 0,
+              "false_positive": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "true_negative": 0,
+              "true_positive": 12
+            },
+            "exact_match_rate": 1.0,
+            "field_name": "currency",
+            "n_documents": 12,
+            "normalized_exact_match_rate": 1.0
+          },
+          "customer_name": {
+            "confusion": {
+              "f1": null,
+              "false_negative": 12,
+              "false_positive": 0,
+              "precision": null,
+              "recall": 0.0,
+              "true_negative": 0,
+              "true_positive": 0
+            },
+            "exact_match_rate": 0.0,
+            "field_name": "customer_name",
+            "n_documents": 12,
+            "normalized_exact_match_rate": 0.0
+          },
+          "document_type": {
+            "confusion": {
+              "f1": 1.0,
+              "false_negative": 0,
+              "false_positive": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "true_negative": 0,
+              "true_positive": 12
+            },
+            "exact_match_rate": 0.0,
+            "field_name": "document_type",
+            "n_documents": 12,
+            "normalized_exact_match_rate": 1.0
+          },
+          "due_date": {
+            "confusion": {
+              "f1": null,
+              "false_negative": 12,
+              "false_positive": 0,
+              "precision": null,
+              "recall": 0.0,
+              "true_negative": 0,
+              "true_positive": 0
+            },
+            "exact_match_rate": 0.0,
+            "field_name": "due_date",
+            "n_documents": 12,
+            "normalized_exact_match_rate": 0.0
+          },
+          "invoice_number": {
+            "confusion": {
+              "f1": null,
+              "false_negative": 12,
+              "false_positive": 0,
+              "precision": null,
+              "recall": 0.0,
+              "true_negative": 0,
+              "true_positive": 0
+            },
+            "exact_match_rate": 0.0,
+            "field_name": "invoice_number",
+            "n_documents": 12,
+            "normalized_exact_match_rate": 0.0
+          },
+          "issue_date": {
+            "confusion": {
+              "f1": null,
+              "false_negative": 12,
+              "false_positive": 0,
+              "precision": null,
+              "recall": 0.0,
+              "true_negative": 0,
+              "true_positive": 0
+            },
+            "exact_match_rate": 0.0,
+            "field_name": "issue_date",
+            "n_documents": 12,
+            "normalized_exact_match_rate": 0.0
+          },
+          "payment_terms": {
+            "confusion": {
+              "f1": null,
+              "false_negative": 12,
+              "false_positive": 0,
+              "precision": null,
+              "recall": 0.0,
+              "true_negative": 0,
+              "true_positive": 0
+            },
+            "exact_match_rate": 0.0,
+            "field_name": "payment_terms",
+            "n_documents": 12,
+            "normalized_exact_match_rate": 0.0
+          },
+          "purchase_order_number": {
+            "confusion": {
+              "f1": null,
+              "false_negative": 12,
+              "false_positive": 0,
+              "precision": null,
+              "recall": 0.0,
+              "true_negative": 0,
+              "true_positive": 0
+            },
+            "exact_match_rate": 0.0,
+            "field_name": "purchase_order_number",
+            "n_documents": 12,
+            "normalized_exact_match_rate": 0.0
+          },
+          "subtotal": {
+            "confusion": {
+              "f1": null,
+              "false_negative": 12,
+              "false_positive": 0,
+              "precision": null,
+              "recall": 0.0,
+              "true_negative": 0,
+              "true_positive": 0
+            },
+            "exact_match_rate": 0.0,
+            "field_name": "subtotal",
+            "n_documents": 12,
+            "normalized_exact_match_rate": 0.0
+          },
+          "total_amount": {
+            "confusion": {
+              "f1": null,
+              "false_negative": 12,
+              "false_positive": 0,
+              "precision": null,
+              "recall": 0.0,
+              "true_negative": 0,
+              "true_positive": 0
+            },
+            "exact_match_rate": 0.0,
+            "field_name": "total_amount",
+            "n_documents": 12,
+            "normalized_exact_match_rate": 0.0
+          },
+          "vat_amount": {
+            "confusion": {
+              "f1": 1.0,
+              "false_negative": 0,
+              "false_positive": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "true_negative": 0,
+              "true_positive": 12
+            },
+            "exact_match_rate": 1.0,
+            "field_name": "vat_amount",
+            "n_documents": 12,
+            "normalized_exact_match_rate": 1.0
+          },
+          "vendor_address": {
+            "confusion": {
+              "f1": 0.5,
+              "false_negative": 0,
+              "false_positive": 8,
+              "precision": 0.3333333333333333,
+              "recall": 1.0,
+              "true_negative": 0,
+              "true_positive": 4
+            },
+            "exact_match_rate": 0.3333333333333333,
+            "field_name": "vendor_address",
+            "n_documents": 12,
+            "normalized_exact_match_rate": 0.3333333333333333
+          },
+          "vendor_name": {
+            "confusion": {
+              "f1": 0.4,
+              "false_negative": 0,
+              "false_positive": 9,
+              "precision": 0.25,
+              "recall": 1.0,
+              "true_negative": 0,
+              "true_positive": 3
+            },
+            "exact_match_rate": 0.25,
+            "field_name": "vendor_name",
+            "n_documents": 12,
+            "normalized_exact_match_rate": 0.25
+          },
+          "vendor_tax_registration_number": {
+            "confusion": {
+              "f1": null,
+              "false_negative": 0,
+              "false_positive": 12,
+              "precision": 0.0,
+              "recall": null,
+              "true_negative": 0,
+              "true_positive": 0
+            },
+            "exact_match_rate": 0.0,
+            "field_name": "vendor_tax_registration_number",
+            "n_documents": 12,
+            "normalized_exact_match_rate": 0.0
+          }
+        }
+      },
+      "latency": {
+        "extract_ms": {
+          "max_ms": 27.0,
+          "mean_ms": 19.166666666666668,
+          "min_ms": 14.0,
+          "n": 12,
+          "p50_ms": 18.5,
+          "p95_ms": 25.349999999999998
+        },
+        "ocr_ms": {
+          "max_ms": 973.0,
+          "mean_ms": 887.75,
+          "min_ms": 779.0,
+          "n": 12,
+          "p50_ms": 901.0,
+          "p95_ms": 952.65
+        },
+        "total_ms": {
+          "max_ms": 1007.0,
+          "mean_ms": 923.5833333333334,
+          "min_ms": 815.0,
+          "n": 12,
+          "p50_ms": 936.0,
+          "p95_ms": 989.9499999999999
+        }
+      },
+      "line_items": {
+        "cell_accuracy": 0.0,
+        "cell_accuracy_by_column": {
+          "description": 0.0,
+          "quantity": 0.0,
+          "tax": 0.0,
+          "total": 0.0,
+          "unit_price": 0.0
+        },
+        "confusion": {
+          "f1": null,
+          "false_negative": 220,
+          "false_positive": 0,
+          "precision": null,
+          "recall": 0.0,
+          "true_negative": 0,
+          "true_positive": 0
+        },
+        "documents_with_row_count_match": 0,
+        "n_documents": 12,
+        "row_count_match_rate": 0.0,
+        "total_spurious_rows": 0
+      },
+      "n_documents": 12,
+      "ocr": {
+        "character_error_rate": {
+          "error_rate": 0.39040680024286584,
+          "n_documents": 12,
+          "n_documents_scored": 12,
+          "status": "measured",
+          "total_errors": 2572,
+          "total_reference_length": 6588
+        },
+        "digit_error_rate": {
+          "error_rate": 0.33199310740953475,
+          "n_documents": 12,
+          "n_documents_scored": 12,
+          "status": "measured",
+          "total_errors": 578,
+          "total_reference_length": 1741
+        },
+        "word_error_rate": {
+          "error_rate": 0.45673603504928806,
+          "n_documents": 12,
+          "n_documents_scored": 12,
+          "status": "measured",
+          "total_errors": 417,
+          "total_reference_length": 913
+        }
+      },
+      "oracle_arithmetic": {
+        "consistency_rate": 1.0,
+        "consistent": 12,
+        "inconsistent": 0,
+        "n_documents": 12,
+        "unknown": 0
+      },
+      "oracle_fields": {
+        "confusion": {
+          "f1": 1.0,
+          "false_negative": 0,
+          "false_positive": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "true_negative": 0,
+          "true_positive": 168
+        },
+        "macro_exact_match_rate": 0.9285714285714286,
+        "macro_normalized_exact_match_rate": 1.0,
+        "micro_exact_match_rate": 0.9285714285714286,
+        "micro_normalized_exact_match_rate": 1.0,
+        "per_field": {
+          "currency": {
+            "confusion": {
+              "f1": 1.0,
+              "false_negative": 0,
+              "false_positive": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "true_negative": 0,
+              "true_positive": 12
+            },
+            "exact_match_rate": 1.0,
+            "field_name": "currency",
+            "n_documents": 12,
+            "normalized_exact_match_rate": 1.0
+          },
+          "customer_name": {
+            "confusion": {
+              "f1": 1.0,
+              "false_negative": 0,
+              "false_positive": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "true_negative": 0,
+              "true_positive": 12
+            },
+            "exact_match_rate": 1.0,
+            "field_name": "customer_name",
+            "n_documents": 12,
+            "normalized_exact_match_rate": 1.0
+          },
+          "document_type": {
+            "confusion": {
+              "f1": 1.0,
+              "false_negative": 0,
+              "false_positive": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "true_negative": 0,
+              "true_positive": 12
+            },
+            "exact_match_rate": 0.0,
+            "field_name": "document_type",
+            "n_documents": 12,
+            "normalized_exact_match_rate": 1.0
+          },
+          "due_date": {
+            "confusion": {
+              "f1": 1.0,
+              "false_negative": 0,
+              "false_positive": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "true_negative": 0,
+              "true_positive": 12
+            },
+            "exact_match_rate": 1.0,
+            "field_name": "due_date",
+            "n_documents": 12,
+            "normalized_exact_match_rate": 1.0
+          },
+          "invoice_number": {
+            "confusion": {
+              "f1": 1.0,
+              "false_negative": 0,
+              "false_positive": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "true_negative": 0,
+              "true_positive": 12
+            },
+            "exact_match_rate": 1.0,
+            "field_name": "invoice_number",
+            "n_documents": 12,
+            "normalized_exact_match_rate": 1.0
+          },
+          "issue_date": {
+            "confusion": {
+              "f1": 1.0,
+              "false_negative": 0,
+              "false_positive": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "true_negative": 0,
+              "true_positive": 12
+            },
+            "exact_match_rate": 1.0,
+            "field_name": "issue_date",
+            "n_documents": 12,
+            "normalized_exact_match_rate": 1.0
+          },
+          "payment_terms": {
+            "confusion": {
+              "f1": 1.0,
+              "false_negative": 0,
+              "false_positive": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "true_negative": 0,
+              "true_positive": 12
+            },
+            "exact_match_rate": 1.0,
+            "field_name": "payment_terms",
+            "n_documents": 12,
+            "normalized_exact_match_rate": 1.0
+          },
+          "purchase_order_number": {
+            "confusion": {
+              "f1": 1.0,
+              "false_negative": 0,
+              "false_positive": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "true_negative": 0,
+              "true_positive": 12
+            },
+            "exact_match_rate": 1.0,
+            "field_name": "purchase_order_number",
+            "n_documents": 12,
+            "normalized_exact_match_rate": 1.0
+          },
+          "subtotal": {
+            "confusion": {
+              "f1": 1.0,
+              "false_negative": 0,
+              "false_positive": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "true_negative": 0,
+              "true_positive": 12
+            },
+            "exact_match_rate": 1.0,
+            "field_name": "subtotal",
+            "n_documents": 12,
+            "normalized_exact_match_rate": 1.0
+          },
+          "total_amount": {
+            "confusion": {
+              "f1": 1.0,
+              "false_negative": 0,
+              "false_positive": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "true_negative": 0,
+              "true_positive": 12
+            },
+            "exact_match_rate": 1.0,
+            "field_name": "total_amount",
+            "n_documents": 12,
+            "normalized_exact_match_rate": 1.0
+          },
+          "vat_amount": {
+            "confusion": {
+              "f1": 1.0,
+              "false_negative": 0,
+              "false_positive": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "true_negative": 0,
+              "true_positive": 12
+            },
+            "exact_match_rate": 1.0,
+            "field_name": "vat_amount",
+            "n_documents": 12,
+            "normalized_exact_match_rate": 1.0
+          },
+          "vendor_address": {
+            "confusion": {
+              "f1": 1.0,
+              "false_negative": 0,
+              "false_positive": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "true_negative": 0,
+              "true_positive": 12
+            },
+            "exact_match_rate": 1.0,
+            "field_name": "vendor_address",
+            "n_documents": 12,
+            "normalized_exact_match_rate": 1.0
+          },
+          "vendor_name": {
+            "confusion": {
+              "f1": 1.0,
+              "false_negative": 0,
+              "false_positive": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "true_negative": 0,
+              "true_positive": 12
+            },
+            "exact_match_rate": 1.0,
+            "field_name": "vendor_name",
+            "n_documents": 12,
+            "normalized_exact_match_rate": 1.0
+          },
+          "vendor_tax_registration_number": {
+            "confusion": {
+              "f1": 1.0,
+              "false_negative": 0,
+              "false_positive": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "true_negative": 0,
+              "true_positive": 12
+            },
+            "exact_match_rate": 1.0,
+            "field_name": "vendor_tax_registration_number",
+            "n_documents": 12,
+            "normalized_exact_match_rate": 1.0
+          }
+        }
+      },
+      "oracle_line_items": {
+        "cell_accuracy": 1.0,
+        "cell_accuracy_by_column": {
+          "description": 1.0,
+          "quantity": 1.0,
+          "tax": 1.0,
+          "total": 1.0,
+          "unit_price": 1.0
+        },
+        "confusion": {
+          "f1": 1.0,
+          "false_negative": 0,
+          "false_positive": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "true_negative": 0,
+          "true_positive": 220
+        },
+        "documents_with_row_count_match": 12,
+        "n_documents": 12,
+        "row_count_match_rate": 1.0,
+        "total_spurious_rows": 0
+      },
+      "review": {
+        "n_flagged": 108,
+        "n_flagged_and_wrong": 105,
+        "n_wrong": 125,
+        "precision": 0.9722222222222222,
+        "recall": 0.84
+      },
+      "scope": "ar"
+    },
+    "en": {
+      "arithmetic": {
+        "consistency_rate": 1.0,
+        "consistent": 10,
+        "inconsistent": 0,
+        "n_documents": 12,
+        "unknown": 2
+      },
+      "calibration": {
+        "bins": [
+          {
+            "accuracy": null,
+            "lower": 0.0,
+            "mean_confidence": null,
+            "n": 0,
+            "upper": 0.1
+          },
+          {
+            "accuracy": null,
+            "lower": 0.1,
+            "mean_confidence": null,
+            "n": 0,
+            "upper": 0.2
+          },
+          {
+            "accuracy": null,
+            "lower": 0.2,
+            "mean_confidence": null,
+            "n": 0,
+            "upper": 0.30000000000000004
+          },
+          {
+            "accuracy": null,
+            "lower": 0.30000000000000004,
+            "mean_confidence": null,
+            "n": 0,
+            "upper": 0.4
+          },
+          {
+            "accuracy": 0.0,
+            "lower": 0.4,
+            "mean_confidence": 0.475184,
+            "n": 1,
+            "upper": 0.5
+          },
+          {
+            "accuracy": 1.0,
+            "lower": 0.5,
+            "mean_confidence": 0.532772,
+            "n": 2,
+            "upper": 0.6000000000000001
+          },
+          {
+            "accuracy": 1.0,
+            "lower": 0.6000000000000001,
+            "mean_confidence": 0.6733159999999999,
+            "n": 3,
+            "upper": 0.7000000000000001
+          },
+          {
+            "accuracy": 1.0,
+            "lower": 0.7000000000000001,
+            "mean_confidence": 0.7786685714285716,
+            "n": 7,
+            "upper": 0.8
+          },
+          {
+            "accuracy": 0.5,
+            "lower": 0.8,
+            "mean_confidence": 0.8569793308823529,
+            "n": 24,
+            "upper": 0.9
+          },
+          {
+            "accuracy": 1.0,
+            "lower": 0.9,
+            "mean_confidence": 0.9975255813953489,
+            "n": 129,
+            "upper": 1.0
+          }
+        ],
+        "expected_calibration_error": 0.07726334904323172,
+        "min_samples_required": 200,
+        "n_scored": 166,
+        "sufficient_sample": false
+      },
+      "confidence": {
+        "gap": 0.1699469316239316,
+        "mean_confidence_correct": 0.9666805424836602,
+        "mean_confidence_incorrect": 0.7967336108597286,
+        "n_correct": 153,
+        "n_incorrect": 13,
+        "n_scored": 166
+      },
+      "fields": {
+        "confusion": {
+          "f1": 0.9532710280373832,
+          "false_negative": 2,
+          "false_positive": 13,
+          "precision": 0.9216867469879518,
+          "recall": 0.9870967741935484,
+          "true_negative": 0,
+          "true_positive": 153
+        },
+        "macro_exact_match_rate": 0.8392857142857143,
+        "macro_normalized_exact_match_rate": 0.9107142857142857,
+        "micro_exact_match_rate": 0.8392857142857143,
+        "micro_normalized_exact_match_rate": 0.9107142857142857,
+        "per_field": {
+          "currency": {
+            "confusion": {
+              "f1": 1.0,
+              "false_negative": 0,
+              "false_positive": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "true_negative": 0,
+              "true_positive": 12
+            },
+            "exact_match_rate": 1.0,
+            "field_name": "currency",
+            "n_documents": 12,
+            "normalized_exact_match_rate": 1.0
+          },
+          "customer_name": {
+            "confusion": {
+              "f1": 1.0,
+              "false_negative": 0,
+              "false_positive": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "true_negative": 0,
+              "true_positive": 12
+            },
+            "exact_match_rate": 1.0,
+            "field_name": "customer_name",
+            "n_documents": 12,
+            "normalized_exact_match_rate": 1.0
+          },
+          "document_type": {
+            "confusion": {
+              "f1": 1.0,
+              "false_negative": 0,
+              "false_positive": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "true_negative": 0,
+              "true_positive": 12
+            },
+            "exact_match_rate": 0.0,
+            "field_name": "document_type",
+            "n_documents": 12,
+            "normalized_exact_match_rate": 1.0
+          },
+          "due_date": {
+            "confusion": {
+              "f1": 1.0,
+              "false_negative": 0,
+              "false_positive": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "true_negative": 0,
+              "true_positive": 12
+            },
+            "exact_match_rate": 1.0,
+            "field_name": "due_date",
+            "n_documents": 12,
+            "normalized_exact_match_rate": 1.0
+          },
+          "invoice_number": {
+            "confusion": {
+              "f1": null,
+              "false_negative": 0,
+              "false_positive": 12,
+              "precision": 0.0,
+              "recall": null,
+              "true_negative": 0,
+              "true_positive": 0
+            },
+            "exact_match_rate": 0.0,
+            "field_name": "invoice_number",
+            "n_documents": 12,
+            "normalized_exact_match_rate": 0.0
+          },
+          "issue_date": {
+            "confusion": {
+              "f1": 1.0,
+              "false_negative": 0,
+              "false_positive": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "true_negative": 0,
+              "true_positive": 12
+            },
+            "exact_match_rate": 1.0,
+            "field_name": "issue_date",
+            "n_documents": 12,
+            "normalized_exact_match_rate": 1.0
+          },
+          "payment_terms": {
+            "confusion": {
+              "f1": 1.0,
+              "false_negative": 0,
+              "false_positive": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "true_negative": 0,
+              "true_positive": 12
+            },
+            "exact_match_rate": 1.0,
+            "field_name": "payment_terms",
+            "n_documents": 12,
+            "normalized_exact_match_rate": 1.0
+          },
+          "purchase_order_number": {
+            "confusion": {
+              "f1": 1.0,
+              "false_negative": 0,
+              "false_positive": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "true_negative": 0,
+              "true_positive": 12
+            },
+            "exact_match_rate": 1.0,
+            "field_name": "purchase_order_number",
+            "n_documents": 12,
+            "normalized_exact_match_rate": 1.0
+          },
+          "subtotal": {
+            "confusion": {
+              "f1": 1.0,
+              "false_negative": 0,
+              "false_positive": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "true_negative": 0,
+              "true_positive": 12
+            },
+            "exact_match_rate": 1.0,
+            "field_name": "subtotal",
+            "n_documents": 12,
+            "normalized_exact_match_rate": 1.0
+          },
+          "total_amount": {
+            "confusion": {
+              "f1": 0.9090909090909091,
+              "false_negative": 2,
+              "false_positive": 0,
+              "precision": 1.0,
+              "recall": 0.8333333333333334,
+              "true_negative": 0,
+              "true_positive": 10
+            },
+            "exact_match_rate": 0.8333333333333334,
+            "field_name": "total_amount",
+            "n_documents": 12,
+            "normalized_exact_match_rate": 0.8333333333333334
+          },
+          "vat_amount": {
+            "confusion": {
+              "f1": 1.0,
+              "false_negative": 0,
+              "false_positive": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "true_negative": 0,
+              "true_positive": 12
+            },
+            "exact_match_rate": 1.0,
+            "field_name": "vat_amount",
+            "n_documents": 12,
+            "normalized_exact_match_rate": 1.0
+          },
+          "vendor_address": {
+            "confusion": {
+              "f1": 0.9565217391304348,
+              "false_negative": 0,
+              "false_positive": 1,
+              "precision": 0.9166666666666666,
+              "recall": 1.0,
+              "true_negative": 0,
+              "true_positive": 11
+            },
+            "exact_match_rate": 0.9166666666666666,
+            "field_name": "vendor_address",
+            "n_documents": 12,
+            "normalized_exact_match_rate": 0.9166666666666666
+          },
+          "vendor_name": {
+            "confusion": {
+              "f1": 1.0,
+              "false_negative": 0,
+              "false_positive": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "true_negative": 0,
+              "true_positive": 12
+            },
+            "exact_match_rate": 1.0,
+            "field_name": "vendor_name",
+            "n_documents": 12,
+            "normalized_exact_match_rate": 1.0
+          },
+          "vendor_tax_registration_number": {
+            "confusion": {
+              "f1": 1.0,
+              "false_negative": 0,
+              "false_positive": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "true_negative": 0,
+              "true_positive": 12
+            },
+            "exact_match_rate": 1.0,
+            "field_name": "vendor_tax_registration_number",
+            "n_documents": 12,
+            "normalized_exact_match_rate": 1.0
+          }
+        }
+      },
+      "latency": {
+        "extract_ms": {
+          "max_ms": 40.0,
+          "mean_ms": 34.0,
+          "min_ms": 27.0,
+          "n": 12,
+          "p50_ms": 34.5,
+          "p95_ms": 40.0
+        },
+        "ocr_ms": {
+          "max_ms": 1103.0,
+          "mean_ms": 955.5,
+          "min_ms": 845.0,
+          "n": 12,
+          "p50_ms": 946.0,
+          "p95_ms": 1074.3999999999999
+        },
+        "total_ms": {
+          "max_ms": 1149.0,
+          "mean_ms": 1006.0,
+          "min_ms": 892.0,
+          "n": 12,
+          "p50_ms": 1000.0,
+          "p95_ms": 1124.8
+        }
+      },
+      "line_items": {
+        "cell_accuracy": 0.8523809523809524,
+        "cell_accuracy_by_column": {
+          "description": 0.8333333333333334,
+          "quantity": 0.8571428571428571,
+          "tax": 0.8571428571428571,
+          "total": 0.8571428571428571,
+          "unit_price": 0.8571428571428571
+        },
+        "confusion": {
+          "f1": 0.9203084832904885,
+          "false_negative": 30,
+          "false_positive": 1,
+          "precision": 0.9944444444444445,
+          "recall": 0.8564593301435407,
+          "true_negative": 0,
+          "true_positive": 179
+        },
+        "documents_with_row_count_match": 10,
+        "n_documents": 12,
+        "row_count_match_rate": 0.8333333333333334,
+        "total_spurious_rows": 0
+      },
+      "n_documents": 12,
+      "ocr": {
+        "character_error_rate": {
+          "error_rate": 0.0045030020013342225,
+          "n_documents": 12,
+          "n_documents_scored": 12,
+          "status": "measured",
+          "total_errors": 27,
+          "total_reference_length": 5996
+        },
+        "digit_error_rate": {
+          "error_rate": 0.0005991611743559018,
+          "n_documents": 12,
+          "n_documents_scored": 12,
+          "status": "measured",
+          "total_errors": 1,
+          "total_reference_length": 1669
+        },
+        "word_error_rate": {
+          "error_rate": 0.032825322391559206,
+          "n_documents": 12,
+          "n_documents_scored": 12,
+          "status": "measured",
+          "total_errors": 28,
+          "total_reference_length": 853
+        }
+      },
+      "oracle_arithmetic": {
+        "consistency_rate": 1.0,
+        "consistent": 12,
+        "inconsistent": 0,
+        "n_documents": 12,
+        "unknown": 0
+      },
+      "oracle_fields": {
+        "confusion": {
+          "f1": 1.0,
+          "false_negative": 0,
+          "false_positive": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "true_negative": 0,
+          "true_positive": 168
+        },
+        "macro_exact_match_rate": 0.9285714285714286,
+        "macro_normalized_exact_match_rate": 1.0,
+        "micro_exact_match_rate": 0.9285714285714286,
+        "micro_normalized_exact_match_rate": 1.0,
+        "per_field": {
+          "currency": {
+            "confusion": {
+              "f1": 1.0,
+              "false_negative": 0,
+              "false_positive": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "true_negative": 0,
+              "true_positive": 12
+            },
+            "exact_match_rate": 1.0,
+            "field_name": "currency",
+            "n_documents": 12,
+            "normalized_exact_match_rate": 1.0
+          },
+          "customer_name": {
+            "confusion": {
+              "f1": 1.0,
+              "false_negative": 0,
+              "false_positive": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "true_negative": 0,
+              "true_positive": 12
+            },
+            "exact_match_rate": 1.0,
+            "field_name": "customer_name",
+            "n_documents": 12,
+            "normalized_exact_match_rate": 1.0
+          },
+          "document_type": {
+            "confusion": {
+              "f1": 1.0,
+              "false_negative": 0,
+              "false_positive": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "true_negative": 0,
+              "true_positive": 12
+            },
+            "exact_match_rate": 0.0,
+            "field_name": "document_type",
+            "n_documents": 12,
+            "normalized_exact_match_rate": 1.0
+          },
+          "due_date": {
+            "confusion": {
+              "f1": 1.0,
+              "false_negative": 0,
+              "false_positive": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "true_negative": 0,
+              "true_positive": 12
+            },
+            "exact_match_rate": 1.0,
+            "field_name": "due_date",
+            "n_documents": 12,
+            "normalized_exact_match_rate": 1.0
+          },
+          "invoice_number": {
+            "confusion": {
+              "f1": 1.0,
+              "false_negative": 0,
+              "false_positive": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "true_negative": 0,
+              "true_positive": 12
+            },
+            "exact_match_rate": 1.0,
+            "field_name": "invoice_number",
+            "n_documents": 12,
+            "normalized_exact_match_rate": 1.0
+          },
+          "issue_date": {
+            "confusion": {
+              "f1": 1.0,
+              "false_negative": 0,
+              "false_positive": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "true_negative": 0,
+              "true_positive": 12
+            },
+            "exact_match_rate": 1.0,
+            "field_name": "issue_date",
+            "n_documents": 12,
+            "normalized_exact_match_rate": 1.0
+          },
+          "payment_terms": {
+            "confusion": {
+              "f1": 1.0,
+              "false_negative": 0,
+              "false_positive": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "true_negative": 0,
+              "true_positive": 12
+            },
+            "exact_match_rate": 1.0,
+            "field_name": "payment_terms",
+            "n_documents": 12,
+            "normalized_exact_match_rate": 1.0
+          },
+          "purchase_order_number": {
+            "confusion": {
+              "f1": 1.0,
+              "false_negative": 0,
+              "false_positive": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "true_negative": 0,
+              "true_positive": 12
+            },
+            "exact_match_rate": 1.0,
+            "field_name": "purchase_order_number",
+            "n_documents": 12,
+            "normalized_exact_match_rate": 1.0
+          },
+          "subtotal": {
+            "confusion": {
+              "f1": 1.0,
+              "false_negative": 0,
+              "false_positive": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "true_negative": 0,
+              "true_positive": 12
+            },
+            "exact_match_rate": 1.0,
+            "field_name": "subtotal",
+            "n_documents": 12,
+            "normalized_exact_match_rate": 1.0
+          },
+          "total_amount": {
+            "confusion": {
+              "f1": 1.0,
+              "false_negative": 0,
+              "false_positive": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "true_negative": 0,
+              "true_positive": 12
+            },
+            "exact_match_rate": 1.0,
+            "field_name": "total_amount",
+            "n_documents": 12,
+            "normalized_exact_match_rate": 1.0
+          },
+          "vat_amount": {
+            "confusion": {
+              "f1": 1.0,
+              "false_negative": 0,
+              "false_positive": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "true_negative": 0,
+              "true_positive": 12
+            },
+            "exact_match_rate": 1.0,
+            "field_name": "vat_amount",
+            "n_documents": 12,
+            "normalized_exact_match_rate": 1.0
+          },
+          "vendor_address": {
+            "confusion": {
+              "f1": 1.0,
+              "false_negative": 0,
+              "false_positive": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "true_negative": 0,
+              "true_positive": 12
+            },
+            "exact_match_rate": 1.0,
+            "field_name": "vendor_address",
+            "n_documents": 12,
+            "normalized_exact_match_rate": 1.0
+          },
+          "vendor_name": {
+            "confusion": {
+              "f1": 1.0,
+              "false_negative": 0,
+              "false_positive": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "true_negative": 0,
+              "true_positive": 12
+            },
+            "exact_match_rate": 1.0,
+            "field_name": "vendor_name",
+            "n_documents": 12,
+            "normalized_exact_match_rate": 1.0
+          },
+          "vendor_tax_registration_number": {
+            "confusion": {
+              "f1": 1.0,
+              "false_negative": 0,
+              "false_positive": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "true_negative": 0,
+              "true_positive": 12
+            },
+            "exact_match_rate": 1.0,
+            "field_name": "vendor_tax_registration_number",
+            "n_documents": 12,
+            "normalized_exact_match_rate": 1.0
+          }
+        }
+      },
+      "oracle_line_items": {
+        "cell_accuracy": 1.0,
+        "cell_accuracy_by_column": {
+          "description": 1.0,
+          "quantity": 1.0,
+          "tax": 1.0,
+          "total": 1.0,
+          "unit_price": 1.0
+        },
+        "confusion": {
+          "f1": 1.0,
+          "false_negative": 0,
+          "false_positive": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "true_negative": 0,
+          "true_positive": 210
+        },
+        "documents_with_row_count_match": 12,
+        "n_documents": 12,
+        "row_count_match_rate": 1.0,
+        "total_spurious_rows": 0
+      },
+      "review": {
+        "n_flagged": 8,
+        "n_flagged_and_wrong": 3,
+        "n_wrong": 15,
+        "precision": 0.375,
+        "recall": 0.2
+      },
+      "scope": "en"
+    },
+    "mixed": {
+      "arithmetic": {
+        "consistency_rate": 1.0,
+        "consistent": 1,
+        "inconsistent": 0,
+        "n_documents": 12,
+        "unknown": 11
+      },
+      "calibration": {
+        "bins": [
+          {
+            "accuracy": null,
+            "lower": 0.0,
+            "mean_confidence": null,
+            "n": 0,
+            "upper": 0.1
+          },
+          {
+            "accuracy": null,
+            "lower": 0.1,
+            "mean_confidence": null,
+            "n": 0,
+            "upper": 0.2
+          },
+          {
+            "accuracy": null,
+            "lower": 0.2,
+            "mean_confidence": null,
+            "n": 0,
+            "upper": 0.30000000000000004
+          },
+          {
+            "accuracy": null,
+            "lower": 0.30000000000000004,
+            "mean_confidence": null,
+            "n": 0,
+            "upper": 0.4
+          },
+          {
+            "accuracy": 0.0,
+            "lower": 0.4,
+            "mean_confidence": 0.458355,
+            "n": 1,
+            "upper": 0.5
+          },
+          {
+            "accuracy": 0.0,
+            "lower": 0.5,
+            "mean_confidence": 0.5201458000000001,
+            "n": 10,
+            "upper": 0.6000000000000001
+          },
+          {
+            "accuracy": null,
+            "lower": 0.6000000000000001,
+            "mean_confidence": null,
+            "n": 0,
+            "upper": 0.7000000000000001
+          },
+          {
+            "accuracy": 0.5,
+            "lower": 0.7000000000000001,
+            "mean_confidence": 0.76099,
+            "n": 4,
+            "upper": 0.8
+          },
+          {
+            "accuracy": 0.43478260869565216,
+            "lower": 0.8,
+            "mean_confidence": 0.8661010468384555,
+            "n": 23,
+            "upper": 0.9
+          },
+          {
+            "accuracy": 1.0,
+            "lower": 0.9,
+            "mean_confidence": 0.9875745988222304,
+            "n": 38,
+            "upper": 1.0
+          }
+        ],
+        "expected_calibration_error": 0.22495082002683844,
+        "min_samples_required": 200,
+        "n_scored": 76,
+        "sufficient_sample": false
+      },
+      "confidence": {
+        "gap": 0.24195969560819885,
+        "mean_confidence_correct": 0.9531958410308211,
+        "mean_confidence_incorrect": 0.7112361454226223,
+        "n_correct": 50,
+        "n_incorrect": 26,
+        "n_scored": 76
+      },
+      "fields": {
+        "confusion": {
+          "f1": 0.4587155963302752,
+          "false_negative": 92,
+          "false_positive": 26,
+          "precision": 0.6578947368421053,
+          "recall": 0.352112676056338,
+          "true_negative": 0,
+          "true_positive": 50
+        },
+        "macro_exact_match_rate": 0.2261904761904762,
+        "macro_normalized_exact_match_rate": 0.2976190476190476,
+        "micro_exact_match_rate": 0.2261904761904762,
+        "micro_normalized_exact_match_rate": 0.2976190476190476,
+        "per_field": {
+          "currency": {
+            "confusion": {
+              "f1": 1.0,
+              "false_negative": 0,
+              "false_positive": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "true_negative": 0,
+              "true_positive": 12
+            },
+            "exact_match_rate": 1.0,
+            "field_name": "currency",
+            "n_documents": 12,
+            "normalized_exact_match_rate": 1.0
+          },
+          "customer_name": {
+            "confusion": {
+              "f1": 0.15384615384615385,
+              "false_negative": 4,
+              "false_positive": 7,
+              "precision": 0.125,
+              "recall": 0.2,
+              "true_negative": 0,
+              "true_positive": 1
+            },
+            "exact_match_rate": 0.08333333333333333,
+            "field_name": "customer_name",
+            "n_documents": 12,
+            "normalized_exact_match_rate": 0.08333333333333333
+          },
+          "document_type": {
+            "confusion": {
+              "f1": 1.0,
+              "false_negative": 0,
+              "false_positive": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "true_negative": 0,
+              "true_positive": 12
+            },
+            "exact_match_rate": 0.0,
+            "field_name": "document_type",
+            "n_documents": 12,
+            "normalized_exact_match_rate": 1.0
+          },
+          "due_date": {
+            "confusion": {
+              "f1": null,
+              "false_negative": 12,
+              "false_positive": 0,
+              "precision": null,
+              "recall": 0.0,
+              "true_negative": 0,
+              "true_positive": 0
+            },
+            "exact_match_rate": 0.0,
+            "field_name": "due_date",
+            "n_documents": 12,
+            "normalized_exact_match_rate": 0.0
+          },
+          "invoice_number": {
+            "confusion": {
+              "f1": null,
+              "false_negative": 12,
+              "false_positive": 0,
+              "precision": null,
+              "recall": 0.0,
+              "true_negative": 0,
+              "true_positive": 0
+            },
+            "exact_match_rate": 0.0,
+            "field_name": "invoice_number",
+            "n_documents": 12,
+            "normalized_exact_match_rate": 0.0
+          },
+          "issue_date": {
+            "confusion": {
+              "f1": null,
+              "false_negative": 12,
+              "false_positive": 0,
+              "precision": null,
+              "recall": 0.0,
+              "true_negative": 0,
+              "true_positive": 0
+            },
+            "exact_match_rate": 0.0,
+            "field_name": "issue_date",
+            "n_documents": 12,
+            "normalized_exact_match_rate": 0.0
+          },
+          "payment_terms": {
+            "confusion": {
+              "f1": null,
+              "false_negative": 12,
+              "false_positive": 0,
+              "precision": null,
+              "recall": 0.0,
+              "true_negative": 0,
+              "true_positive": 0
+            },
+            "exact_match_rate": 0.0,
+            "field_name": "payment_terms",
+            "n_documents": 12,
+            "normalized_exact_match_rate": 0.0
+          },
+          "purchase_order_number": {
+            "confusion": {
+              "f1": null,
+              "false_negative": 12,
+              "false_positive": 0,
+              "precision": null,
+              "recall": 0.0,
+              "true_negative": 0,
+              "true_positive": 0
+            },
+            "exact_match_rate": 0.0,
+            "field_name": "purchase_order_number",
+            "n_documents": 12,
+            "normalized_exact_match_rate": 0.0
+          },
+          "subtotal": {
+            "confusion": {
+              "f1": 0.15384615384615385,
+              "false_negative": 10,
+              "false_positive": 1,
+              "precision": 0.5,
+              "recall": 0.09090909090909091,
+              "true_negative": 0,
+              "true_positive": 1
+            },
+            "exact_match_rate": 0.08333333333333333,
+            "field_name": "subtotal",
+            "n_documents": 12,
+            "normalized_exact_match_rate": 0.08333333333333333
+          },
+          "total_amount": {
+            "confusion": {
+              "f1": 0.2857142857142857,
+              "false_negative": 10,
+              "false_positive": 0,
+              "precision": 1.0,
+              "recall": 0.16666666666666666,
+              "true_negative": 0,
+              "true_positive": 2
+            },
+            "exact_match_rate": 0.16666666666666666,
+            "field_name": "total_amount",
+            "n_documents": 12,
+            "normalized_exact_match_rate": 0.16666666666666666
+          },
+          "vat_amount": {
+            "confusion": {
+              "f1": 0.9565217391304348,
+              "false_negative": 0,
+              "false_positive": 1,
+              "precision": 0.9166666666666666,
+              "recall": 1.0,
+              "true_negative": 0,
+              "true_positive": 11
+            },
+            "exact_match_rate": 0.9166666666666666,
+            "field_name": "vat_amount",
+            "n_documents": 12,
+            "normalized_exact_match_rate": 0.9166666666666666
+          },
+          "vendor_address": {
+            "confusion": {
+              "f1": 0.28571428571428575,
+              "false_negative": 6,
+              "false_positive": 4,
+              "precision": 0.3333333333333333,
+              "recall": 0.25,
+              "true_negative": 0,
+              "true_positive": 2
+            },
+            "exact_match_rate": 0.16666666666666666,
+            "field_name": "vendor_address",
+            "n_documents": 12,
+            "normalized_exact_match_rate": 0.16666666666666666
+          },
+          "vendor_name": {
+            "confusion": {
+              "f1": 0.8571428571428572,
+              "false_negative": 2,
+              "false_positive": 1,
+              "precision": 0.9,
+              "recall": 0.8181818181818182,
+              "true_negative": 0,
+              "true_positive": 9
+            },
+            "exact_match_rate": 0.75,
+            "field_name": "vendor_name",
+            "n_documents": 12,
+            "normalized_exact_match_rate": 0.75
+          },
+          "vendor_tax_registration_number": {
+            "confusion": {
+              "f1": null,
+              "false_negative": 0,
+              "false_positive": 12,
+              "precision": 0.0,
+              "recall": null,
+              "true_negative": 0,
+              "true_positive": 0
+            },
+            "exact_match_rate": 0.0,
+            "field_name": "vendor_tax_registration_number",
+            "n_documents": 12,
+            "normalized_exact_match_rate": 0.0
+          }
+        }
+      },
+      "latency": {
+        "extract_ms": {
+          "max_ms": 24.0,
+          "mean_ms": 18.75,
+          "min_ms": 14.0,
+          "n": 12,
+          "p50_ms": 18.5,
+          "p95_ms": 22.9
+        },
+        "ocr_ms": {
+          "max_ms": 1065.0,
+          "mean_ms": 951.4166666666666,
+          "min_ms": 813.0,
+          "n": 12,
+          "p50_ms": 965.0,
+          "p95_ms": 1063.35
+        },
+        "total_ms": {
+          "max_ms": 1102.0,
+          "mean_ms": 986.6666666666666,
+          "min_ms": 843.0,
+          "n": 12,
+          "p50_ms": 998.0,
+          "p95_ms": 1100.35
+        }
+      },
+      "line_items": {
+        "cell_accuracy": 0.0,
+        "cell_accuracy_by_column": {
+          "description": 0.0,
+          "quantity": 0.0,
+          "tax": 0.0,
+          "total": 0.0,
+          "unit_price": 0.0
+        },
+        "confusion": {
+          "f1": null,
+          "false_negative": 190,
+          "false_positive": 0,
+          "precision": null,
+          "recall": 0.0,
+          "true_negative": 0,
+          "true_positive": 0
+        },
+        "documents_with_row_count_match": 0,
+        "n_documents": 12,
+        "row_count_match_rate": 0.0,
+        "total_spurious_rows": 0
+      },
+      "n_documents": 12,
+      "ocr": {
+        "character_error_rate": {
+          "error_rate": 0.48886600592096796,
+          "n_documents": 12,
+          "n_documents_scored": 12,
+          "status": "measured",
+          "total_errors": 3798,
+          "total_reference_length": 7769
+        },
+        "digit_error_rate": {
+          "error_rate": 0.37476099426386233,
+          "n_documents": 12,
+          "n_documents_scored": 12,
+          "status": "measured",
+          "total_errors": 588,
+          "total_reference_length": 1569
+        },
+        "word_error_rate": {
+          "error_rate": 0.6148208469055375,
+          "n_documents": 12,
+          "n_documents_scored": 12,
+          "status": "measured",
+          "total_errors": 755,
+          "total_reference_length": 1228
+        }
+      },
+      "oracle_arithmetic": {
+        "consistency_rate": 1.0,
+        "consistent": 12,
+        "inconsistent": 0,
+        "n_documents": 12,
+        "unknown": 0
+      },
+      "oracle_fields": {
+        "confusion": {
+          "f1": 1.0,
+          "false_negative": 0,
+          "false_positive": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "true_negative": 0,
+          "true_positive": 168
+        },
+        "macro_exact_match_rate": 0.8571428571428571,
+        "macro_normalized_exact_match_rate": 1.0,
+        "micro_exact_match_rate": 0.8571428571428571,
+        "micro_normalized_exact_match_rate": 1.0,
+        "per_field": {
+          "currency": {
+            "confusion": {
+              "f1": 1.0,
+              "false_negative": 0,
+              "false_positive": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "true_negative": 0,
+              "true_positive": 12
+            },
+            "exact_match_rate": 1.0,
+            "field_name": "currency",
+            "n_documents": 12,
+            "normalized_exact_match_rate": 1.0
+          },
+          "customer_name": {
+            "confusion": {
+              "f1": 1.0,
+              "false_negative": 0,
+              "false_positive": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "true_negative": 0,
+              "true_positive": 12
+            },
+            "exact_match_rate": 1.0,
+            "field_name": "customer_name",
+            "n_documents": 12,
+            "normalized_exact_match_rate": 1.0
+          },
+          "document_type": {
+            "confusion": {
+              "f1": 1.0,
+              "false_negative": 0,
+              "false_positive": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "true_negative": 0,
+              "true_positive": 12
+            },
+            "exact_match_rate": 0.0,
+            "field_name": "document_type",
+            "n_documents": 12,
+            "normalized_exact_match_rate": 1.0
+          },
+          "due_date": {
+            "confusion": {
+              "f1": 1.0,
+              "false_negative": 0,
+              "false_positive": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "true_negative": 0,
+              "true_positive": 12
+            },
+            "exact_match_rate": 0.0,
+            "field_name": "due_date",
+            "n_documents": 12,
+            "normalized_exact_match_rate": 1.0
+          },
+          "invoice_number": {
+            "confusion": {
+              "f1": 1.0,
+              "false_negative": 0,
+              "false_positive": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "true_negative": 0,
+              "true_positive": 12
+            },
+            "exact_match_rate": 1.0,
+            "field_name": "invoice_number",
+            "n_documents": 12,
+            "normalized_exact_match_rate": 1.0
+          },
+          "issue_date": {
+            "confusion": {
+              "f1": 1.0,
+              "false_negative": 0,
+              "false_positive": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "true_negative": 0,
+              "true_positive": 12
+            },
+            "exact_match_rate": 1.0,
+            "field_name": "issue_date",
+            "n_documents": 12,
+            "normalized_exact_match_rate": 1.0
+          },
+          "payment_terms": {
+            "confusion": {
+              "f1": 1.0,
+              "false_negative": 0,
+              "false_positive": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "true_negative": 0,
+              "true_positive": 12
+            },
+            "exact_match_rate": 1.0,
+            "field_name": "payment_terms",
+            "n_documents": 12,
+            "normalized_exact_match_rate": 1.0
+          },
+          "purchase_order_number": {
+            "confusion": {
+              "f1": 1.0,
+              "false_negative": 0,
+              "false_positive": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "true_negative": 0,
+              "true_positive": 12
+            },
+            "exact_match_rate": 1.0,
+            "field_name": "purchase_order_number",
+            "n_documents": 12,
+            "normalized_exact_match_rate": 1.0
+          },
+          "subtotal": {
+            "confusion": {
+              "f1": 1.0,
+              "false_negative": 0,
+              "false_positive": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "true_negative": 0,
+              "true_positive": 12
+            },
+            "exact_match_rate": 1.0,
+            "field_name": "subtotal",
+            "n_documents": 12,
+            "normalized_exact_match_rate": 1.0
+          },
+          "total_amount": {
+            "confusion": {
+              "f1": 1.0,
+              "false_negative": 0,
+              "false_positive": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "true_negative": 0,
+              "true_positive": 12
+            },
+            "exact_match_rate": 1.0,
+            "field_name": "total_amount",
+            "n_documents": 12,
+            "normalized_exact_match_rate": 1.0
+          },
+          "vat_amount": {
+            "confusion": {
+              "f1": 1.0,
+              "false_negative": 0,
+              "false_positive": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "true_negative": 0,
+              "true_positive": 12
+            },
+            "exact_match_rate": 1.0,
+            "field_name": "vat_amount",
+            "n_documents": 12,
+            "normalized_exact_match_rate": 1.0
+          },
+          "vendor_address": {
+            "confusion": {
+              "f1": 1.0,
+              "false_negative": 0,
+              "false_positive": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "true_negative": 0,
+              "true_positive": 12
+            },
+            "exact_match_rate": 1.0,
+            "field_name": "vendor_address",
+            "n_documents": 12,
+            "normalized_exact_match_rate": 1.0
+          },
+          "vendor_name": {
+            "confusion": {
+              "f1": 1.0,
+              "false_negative": 0,
+              "false_positive": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "true_negative": 0,
+              "true_positive": 12
+            },
+            "exact_match_rate": 1.0,
+            "field_name": "vendor_name",
+            "n_documents": 12,
+            "normalized_exact_match_rate": 1.0
+          },
+          "vendor_tax_registration_number": {
+            "confusion": {
+              "f1": 1.0,
+              "false_negative": 0,
+              "false_positive": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "true_negative": 0,
+              "true_positive": 12
+            },
+            "exact_match_rate": 1.0,
+            "field_name": "vendor_tax_registration_number",
+            "n_documents": 12,
+            "normalized_exact_match_rate": 1.0
+          }
+        }
+      },
+      "oracle_line_items": {
+        "cell_accuracy": 1.0,
+        "cell_accuracy_by_column": {
+          "description": 1.0,
+          "quantity": 1.0,
+          "tax": 1.0,
+          "total": 1.0,
+          "unit_price": 1.0
+        },
+        "confusion": {
+          "f1": 1.0,
+          "false_negative": 0,
+          "false_positive": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "true_negative": 0,
+          "true_positive": 190
+        },
+        "documents_with_row_count_match": 12,
+        "n_documents": 12,
+        "row_count_match_rate": 1.0,
+        "total_spurious_rows": 0
+      },
+      "review": {
+        "n_flagged": 104,
+        "n_flagged_and_wrong": 103,
+        "n_wrong": 118,
+        "precision": 0.9903846153846154,
+        "recall": 0.8728813559322034
+      },
+      "scope": "mixed"
+    }
+  },
+  "caveats": [
+    "Metrics published from corpus version eval-corpus-v1 are INVALID for Arabic and mixed-language documents and must not be compared against these. v1 rendered Arabic as Presentation Forms, which the evaluation font does not encode, so its Arabic pages contained only .notdef boxes and both providers read those boxes correctly (reports/evaluation/rendering-corpus-migration.md). v1 English numbers are also not directly comparable: 0 of 36 v1 pages are byte-identical to v2, verified by hashing both corpora.",
+    "Correct rendering makes the Arabic numbers meaningful, not general. No real-world Arabic invoice performance has been measured and none can be inferred from these results.",
+    "Synthetic corpus only. These numbers measure the system against its own renderer and do not predict accuracy on real-world scanned invoices - no public Arabic invoice dataset with field-level ground truth exists (docs/data-strategy.md).",
+    "The evaluation typeface (Scheherazade New) is held out from the three development fonts, but it is a single font, not a representative sample of typefaces - 'held out' here means 'not used during development,' not broad font coverage.",
+    "Documents are undegraded: no rotation, blur, compression artefacts, or perspective distortion. Real scans are noisier than this corpus.",
+    "A document where either the oracle or the real pipeline run raised an exception is excluded entirely from every metric, not partially scored. See document_failures for the full list; their exclusion changes denominators and is not hidden by padding them back in."
+  ],
+  "corpus": {
+    "docs_per_language": 12,
+    "font_names": [
+      "Scheherazade New"
+    ],
+    "font_sha256": {
+      "ScheherazadeNew-Regular.ttf": "794bac8dc9e83d1d620bc471ea694f5f31d0965ce8006490a79dfc51a2d283b3"
+    },
+    "held_out_fonts": true,
+    "renderer": "harfbuzz-glyphs-v1",
+    "seeds_by_language": {
+      "ar": [
+        20000,
+        20001,
+        20002,
+        20003,
+        20004,
+        20005,
+        20006,
+        20007,
+        20008,
+        20009,
+        20010,
+        20011
+      ],
+      "en": [
+        10000,
+        10001,
+        10002,
+        10003,
+        10004,
+        10005,
+        10006,
+        10007,
+        10008,
+        10009,
+        10010,
+        10011
+      ],
+      "mixed": [
+        30000,
+        30001,
+        30002,
+        30003,
+        30004,
+        30005,
+        30006,
+        30007,
+        30008,
+        30009,
+        30010,
+        30011
+      ]
+    },
+    "total_documents": 36,
+    "version": "eval-corpus-v2"
+  },
+  "document_failures": [],
+  "environment": {
+    "cuda_available": true,
+    "device": "cpu",
+    "docsight_version": "0.1.0",
+    "pipeline_version": "0.1.0",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "provider": "rapidocr",
+    "python_version": "3.12.13"
+  },
+  "generated_at_utc": "2026-08-05T08:21:59.401078+00:00",
+  "git_commit": "2f6c47573d239b0d364904b99e2f3cccdae14a3e",
+  "n_attempted": 36,
+  "n_failed": 0,
+  "n_succeeded": 36,
+  "overall": {
+    "arithmetic": {
+      "consistency_rate": 1.0,
+      "consistent": 11,
+      "inconsistent": 0,
+      "n_documents": 36,
+      "unknown": 25
+    },
+    "calibration": {
+      "bins": [
+        {
+          "accuracy": null,
+          "lower": 0.0,
+          "mean_confidence": null,
+          "n": 0,
+          "upper": 0.1
+        },
+        {
+          "accuracy": null,
+          "lower": 0.1,
+          "mean_confidence": null,
+          "n": 0,
+          "upper": 0.2
+        },
+        {
+          "accuracy": null,
+          "lower": 0.2,
+          "mean_confidence": null,
+          "n": 0,
+          "upper": 0.30000000000000004
+        },
+        {
+          "accuracy": null,
+          "lower": 0.30000000000000004,
+          "mean_confidence": null,
+          "n": 0,
+          "upper": 0.4
+        },
+        {
+          "accuracy": 0.0,
+          "lower": 0.4,
+          "mean_confidence": 0.43826475,
+          "n": 4,
+          "upper": 0.5
+        },
+        {
+          "accuracy": 0.25,
+          "lower": 0.5,
+          "mean_confidence": 0.5211200625000001,
+          "n": 16,
+          "upper": 0.6000000000000001
+        },
+        {
+          "accuracy": 0.42857142857142855,
+          "lower": 0.6000000000000001,
+          "mean_confidence": 0.661566,
+          "n": 7,
+          "upper": 0.7000000000000001
+        },
+        {
+          "accuracy": 0.6842105263157895,
+          "lower": 0.7000000000000001,
+          "mean_confidence": 0.7662655263157895,
+          "n": 19,
+          "upper": 0.8
+        },
+        {
+          "accuracy": 0.45454545454545453,
+          "lower": 0.8,
+          "mean_confidence": 0.8569990730629262,
+          "n": 55,
+          "upper": 0.9
+        },
+        {
+          "accuracy": 0.9436619718309859,
+          "lower": 0.9,
+          "mean_confidence": 0.990903031287961,
+          "n": 213,
+          "upper": 1.0
+        }
+      ],
+      "expected_calibration_error": 0.13209643848024408,
+      "min_samples_required": 200,
+      "n_scored": 314,
+      "sufficient_sample": true
+    },
+    "confidence": {
+      "gap": 0.20309304389143512,
+      "mean_confidence_correct": 0.9595178619981344,
+      "mean_confidence_incorrect": 0.7564248181066993,
+      "n_correct": 246,
+      "n_incorrect": 68,
+      "n_scored": 314
+    },
+    "fields": {
+      "confusion": {
+        "f1": 0.656,
+        "false_negative": 190,
+        "false_positive": 68,
+        "precision": 0.7834394904458599,
+        "recall": 0.5642201834862385,
+        "true_negative": 0,
+        "true_positive": 246
+      },
+      "macro_exact_match_rate": 0.41666666666666663,
+      "macro_normalized_exact_match_rate": 0.4880952380952381,
+      "micro_exact_match_rate": 0.4166666666666667,
+      "micro_normalized_exact_match_rate": 0.4880952380952381,
+      "per_field": {
+        "currency": {
+          "confusion": {
+            "f1": 1.0,
+            "false_negative": 0,
+            "false_positive": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "true_negative": 0,
+            "true_positive": 36
+          },
+          "exact_match_rate": 1.0,
+          "field_name": "currency",
+          "n_documents": 36,
+          "normalized_exact_match_rate": 1.0
+        },
+        "customer_name": {
+          "confusion": {
+            "f1": 0.5306122448979592,
+            "false_negative": 16,
+            "false_positive": 7,
+            "precision": 0.65,
+            "recall": 0.4482758620689655,
+            "true_negative": 0,
+            "true_positive": 13
+          },
+          "exact_match_rate": 0.3611111111111111,
+          "field_name": "customer_name",
+          "n_documents": 36,
+          "normalized_exact_match_rate": 0.3611111111111111
+        },
+        "document_type": {
+          "confusion": {
+            "f1": 1.0,
+            "false_negative": 0,
+            "false_positive": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "true_negative": 0,
+            "true_positive": 36
+          },
+          "exact_match_rate": 0.0,
+          "field_name": "document_type",
+          "n_documents": 36,
+          "normalized_exact_match_rate": 1.0
+        },
+        "due_date": {
+          "confusion": {
+            "f1": 0.5,
+            "false_negative": 24,
+            "false_positive": 0,
+            "precision": 1.0,
+            "recall": 0.3333333333333333,
+            "true_negative": 0,
+            "true_positive": 12
+          },
+          "exact_match_rate": 0.3333333333333333,
+          "field_name": "due_date",
+          "n_documents": 36,
+          "normalized_exact_match_rate": 0.3333333333333333
+        },
+        "invoice_number": {
+          "confusion": {
+            "f1": null,
+            "false_negative": 24,
+            "false_positive": 12,
+            "precision": 0.0,
+            "recall": 0.0,
+            "true_negative": 0,
+            "true_positive": 0
+          },
+          "exact_match_rate": 0.0,
+          "field_name": "invoice_number",
+          "n_documents": 36,
+          "normalized_exact_match_rate": 0.0
+        },
+        "issue_date": {
+          "confusion": {
+            "f1": 0.5,
+            "false_negative": 24,
+            "false_positive": 0,
+            "precision": 1.0,
+            "recall": 0.3333333333333333,
+            "true_negative": 0,
+            "true_positive": 12
+          },
+          "exact_match_rate": 0.3333333333333333,
+          "field_name": "issue_date",
+          "n_documents": 36,
+          "normalized_exact_match_rate": 0.3333333333333333
+        },
+        "payment_terms": {
+          "confusion": {
+            "f1": 0.5,
+            "false_negative": 24,
+            "false_positive": 0,
+            "precision": 1.0,
+            "recall": 0.3333333333333333,
+            "true_negative": 0,
+            "true_positive": 12
+          },
+          "exact_match_rate": 0.3333333333333333,
+          "field_name": "payment_terms",
+          "n_documents": 36,
+          "normalized_exact_match_rate": 0.3333333333333333
+        },
+        "purchase_order_number": {
+          "confusion": {
+            "f1": 0.5,
+            "false_negative": 24,
+            "false_positive": 0,
+            "precision": 1.0,
+            "recall": 0.3333333333333333,
+            "true_negative": 0,
+            "true_positive": 12
+          },
+          "exact_match_rate": 0.3333333333333333,
+          "field_name": "purchase_order_number",
+          "n_documents": 36,
+          "normalized_exact_match_rate": 0.3333333333333333
+        },
+        "subtotal": {
+          "confusion": {
+            "f1": 0.5306122448979592,
+            "false_negative": 22,
+            "false_positive": 1,
+            "precision": 0.9285714285714286,
+            "recall": 0.37142857142857144,
+            "true_negative": 0,
+            "true_positive": 13
+          },
+          "exact_match_rate": 0.3611111111111111,
+          "field_name": "subtotal",
+          "n_documents": 36,
+          "normalized_exact_match_rate": 0.3611111111111111
+        },
+        "total_amount": {
+          "confusion": {
+            "f1": 0.5,
+            "false_negative": 24,
+            "false_positive": 0,
+            "precision": 1.0,
+            "recall": 0.3333333333333333,
+            "true_negative": 0,
+            "true_positive": 12
+          },
+          "exact_match_rate": 0.3333333333333333,
+          "field_name": "total_amount",
+          "n_documents": 36,
+          "normalized_exact_match_rate": 0.3333333333333333
+        },
+        "vat_amount": {
+          "confusion": {
+            "f1": 0.9859154929577464,
+            "false_negative": 0,
+            "false_positive": 1,
+            "precision": 0.9722222222222222,
+            "recall": 1.0,
+            "true_negative": 0,
+            "true_positive": 35
+          },
+          "exact_match_rate": 0.9722222222222222,
+          "field_name": "vat_amount",
+          "n_documents": 36,
+          "normalized_exact_match_rate": 0.9722222222222222
+        },
+        "vendor_address": {
+          "confusion": {
+            "f1": 0.6415094339622641,
+            "false_negative": 6,
+            "false_positive": 13,
+            "precision": 0.5666666666666667,
+            "recall": 0.7391304347826086,
+            "true_negative": 0,
+            "true_positive": 17
+          },
+          "exact_match_rate": 0.4722222222222222,
+          "field_name": "vendor_address",
+          "n_documents": 36,
+          "normalized_exact_match_rate": 0.4722222222222222
+        },
+        "vendor_name": {
+          "confusion": {
+            "f1": 0.8000000000000002,
+            "false_negative": 2,
+            "false_positive": 10,
+            "precision": 0.7058823529411765,
+            "recall": 0.9230769230769231,
+            "true_negative": 0,
+            "true_positive": 24
+          },
+          "exact_match_rate": 0.6666666666666666,
+          "field_name": "vendor_name",
+          "n_documents": 36,
+          "normalized_exact_match_rate": 0.6666666666666666
+        },
+        "vendor_tax_registration_number": {
+          "confusion": {
+            "f1": 0.5,
+            "false_negative": 0,
+            "false_positive": 24,
+            "precision": 0.3333333333333333,
+            "recall": 1.0,
+            "true_negative": 0,
+            "true_positive": 12
+          },
+          "exact_match_rate": 0.3333333333333333,
+          "field_name": "vendor_tax_registration_number",
+          "n_documents": 36,
+          "normalized_exact_match_rate": 0.3333333333333333
+        }
+      }
+    },
+    "latency": {
+      "extract_ms": {
+        "max_ms": 40.0,
+        "mean_ms": 23.97222222222222,
+        "min_ms": 14.0,
+        "n": 36,
+        "p50_ms": 21.0,
+        "p95_ms": 38.5
+      },
+      "ocr_ms": {
+        "max_ms": 1103.0,
+        "mean_ms": 931.5555555555555,
+        "min_ms": 779.0,
+        "n": 36,
+        "p50_ms": 924.5,
+        "p95_ms": 1062.75
+      },
+      "total_ms": {
+        "max_ms": 1149.0,
+        "mean_ms": 972.0833333333334,
+        "min_ms": 815.0,
+        "n": 36,
+        "p50_ms": 963.0,
+        "p95_ms": 1102.75
+      }
+    },
+    "line_items": {
+      "cell_accuracy": 0.2887096774193548,
+      "cell_accuracy_by_column": {
+        "description": 0.28225806451612906,
+        "quantity": 0.2903225806451613,
+        "tax": 0.2903225806451613,
+        "total": 0.2903225806451613,
+        "unit_price": 0.2903225806451613
+      },
+      "confusion": {
+        "f1": 0.4480600750938673,
+        "false_negative": 440,
+        "false_positive": 1,
+        "precision": 0.9944444444444445,
+        "recall": 0.28917609046849757,
+        "true_negative": 0,
+        "true_positive": 179
+      },
+      "documents_with_row_count_match": 10,
+      "n_documents": 36,
+      "row_count_match_rate": 0.2777777777777778,
+      "total_spurious_rows": 0
+    },
+    "n_documents": 36,
+    "ocr": {
+      "character_error_rate": {
+        "error_rate": 0.31430255981919125,
+        "n_documents": 36,
+        "n_documents_scored": 36,
+        "status": "measured",
+        "total_errors": 6397,
+        "total_reference_length": 20353
+      },
+      "digit_error_rate": {
+        "error_rate": 0.2343844145410725,
+        "n_documents": 36,
+        "n_documents_scored": 36,
+        "status": "measured",
+        "total_errors": 1167,
+        "total_reference_length": 4979
+      },
+      "word_error_rate": {
+        "error_rate": 0.40080160320641284,
+        "n_documents": 36,
+        "n_documents_scored": 36,
+        "status": "measured",
+        "total_errors": 1200,
+        "total_reference_length": 2994
+      }
+    },
+    "oracle_arithmetic": {
+      "consistency_rate": 1.0,
+      "consistent": 36,
+      "inconsistent": 0,
+      "n_documents": 36,
+      "unknown": 0
+    },
+    "oracle_fields": {
+      "confusion": {
+        "f1": 1.0,
+        "false_negative": 0,
+        "false_positive": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "true_negative": 0,
+        "true_positive": 504
+      },
+      "macro_exact_match_rate": 0.9047619047619048,
+      "macro_normalized_exact_match_rate": 1.0,
+      "micro_exact_match_rate": 0.9047619047619048,
+      "micro_normalized_exact_match_rate": 1.0,
+      "per_field": {
+        "currency": {
+          "confusion": {
+            "f1": 1.0,
+            "false_negative": 0,
+            "false_positive": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "true_negative": 0,
+            "true_positive": 36
+          },
+          "exact_match_rate": 1.0,
+          "field_name": "currency",
+          "n_documents": 36,
+          "normalized_exact_match_rate": 1.0
+        },
+        "customer_name": {
+          "confusion": {
+            "f1": 1.0,
+            "false_negative": 0,
+            "false_positive": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "true_negative": 0,
+            "true_positive": 36
+          },
+          "exact_match_rate": 1.0,
+          "field_name": "customer_name",
+          "n_documents": 36,
+          "normalized_exact_match_rate": 1.0
+        },
+        "document_type": {
+          "confusion": {
+            "f1": 1.0,
+            "false_negative": 0,
+            "false_positive": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "true_negative": 0,
+            "true_positive": 36
+          },
+          "exact_match_rate": 0.0,
+          "field_name": "document_type",
+          "n_documents": 36,
+          "normalized_exact_match_rate": 1.0
+        },
+        "due_date": {
+          "confusion": {
+            "f1": 1.0,
+            "false_negative": 0,
+            "false_positive": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "true_negative": 0,
+            "true_positive": 36
+          },
+          "exact_match_rate": 0.6666666666666666,
+          "field_name": "due_date",
+          "n_documents": 36,
+          "normalized_exact_match_rate": 1.0
+        },
+        "invoice_number": {
+          "confusion": {
+            "f1": 1.0,
+            "false_negative": 0,
+            "false_positive": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "true_negative": 0,
+            "true_positive": 36
+          },
+          "exact_match_rate": 1.0,
+          "field_name": "invoice_number",
+          "n_documents": 36,
+          "normalized_exact_match_rate": 1.0
+        },
+        "issue_date": {
+          "confusion": {
+            "f1": 1.0,
+            "false_negative": 0,
+            "false_positive": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "true_negative": 0,
+            "true_positive": 36
+          },
+          "exact_match_rate": 1.0,
+          "field_name": "issue_date",
+          "n_documents": 36,
+          "normalized_exact_match_rate": 1.0
+        },
+        "payment_terms": {
+          "confusion": {
+            "f1": 1.0,
+            "false_negative": 0,
+            "false_positive": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "true_negative": 0,
+            "true_positive": 36
+          },
+          "exact_match_rate": 1.0,
+          "field_name": "payment_terms",
+          "n_documents": 36,
+          "normalized_exact_match_rate": 1.0
+        },
+        "purchase_order_number": {
+          "confusion": {
+            "f1": 1.0,
+            "false_negative": 0,
+            "false_positive": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "true_negative": 0,
+            "true_positive": 36
+          },
+          "exact_match_rate": 1.0,
+          "field_name": "purchase_order_number",
+          "n_documents": 36,
+          "normalized_exact_match_rate": 1.0
+        },
+        "subtotal": {
+          "confusion": {
+            "f1": 1.0,
+            "false_negative": 0,
+            "false_positive": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "true_negative": 0,
+            "true_positive": 36
+          },
+          "exact_match_rate": 1.0,
+          "field_name": "subtotal",
+          "n_documents": 36,
+          "normalized_exact_match_rate": 1.0
+        },
+        "total_amount": {
+          "confusion": {
+            "f1": 1.0,
+            "false_negative": 0,
+            "false_positive": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "true_negative": 0,
+            "true_positive": 36
+          },
+          "exact_match_rate": 1.0,
+          "field_name": "total_amount",
+          "n_documents": 36,
+          "normalized_exact_match_rate": 1.0
+        },
+        "vat_amount": {
+          "confusion": {
+            "f1": 1.0,
+            "false_negative": 0,
+            "false_positive": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "true_negative": 0,
+            "true_positive": 36
+          },
+          "exact_match_rate": 1.0,
+          "field_name": "vat_amount",
+          "n_documents": 36,
+          "normalized_exact_match_rate": 1.0
+        },
+        "vendor_address": {
+          "confusion": {
+            "f1": 1.0,
+            "false_negative": 0,
+            "false_positive": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "true_negative": 0,
+            "true_positive": 36
+          },
+          "exact_match_rate": 1.0,
+          "field_name": "vendor_address",
+          "n_documents": 36,
+          "normalized_exact_match_rate": 1.0
+        },
+        "vendor_name": {
+          "confusion": {
+            "f1": 1.0,
+            "false_negative": 0,
+            "false_positive": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "true_negative": 0,
+            "true_positive": 36
+          },
+          "exact_match_rate": 1.0,
+          "field_name": "vendor_name",
+          "n_documents": 36,
+          "normalized_exact_match_rate": 1.0
+        },
+        "vendor_tax_registration_number": {
+          "confusion": {
+            "f1": 1.0,
+            "false_negative": 0,
+            "false_positive": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "true_negative": 0,
+            "true_positive": 36
+          },
+          "exact_match_rate": 1.0,
+          "field_name": "vendor_tax_registration_number",
+          "n_documents": 36,
+          "normalized_exact_match_rate": 1.0
+        }
+      }
+    },
+    "oracle_line_items": {
+      "cell_accuracy": 1.0,
+      "cell_accuracy_by_column": {
+        "description": 1.0,
+        "quantity": 1.0,
+        "tax": 1.0,
+        "total": 1.0,
+        "unit_price": 1.0
+      },
+      "confusion": {
+        "f1": 1.0,
+        "false_negative": 0,
+        "false_positive": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "true_negative": 0,
+        "true_positive": 620
+      },
+      "documents_with_row_count_match": 36,
+      "n_documents": 36,
+      "row_count_match_rate": 1.0,
+      "total_spurious_rows": 0
+    },
+    "review": {
+      "n_flagged": 220,
+      "n_flagged_and_wrong": 211,
+      "n_wrong": 258,
+      "precision": 0.9590909090909091,
+      "recall": 0.8178294573643411
+    },
+    "scope": "overall"
+  },
+  "reproduce_command": "python -m evaluation.run --provider rapidocr --device cpu",
+  "run_id": "01KZ8G7QF99CEWXAYA3NGYQZQ9",
+  "schema_version": "1.0",
+  "wall_time_seconds": 42.46154139999999
+}

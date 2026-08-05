@@ -17,7 +17,7 @@ from dataclasses import dataclass
 from decimal import Decimal
 from pathlib import Path
 
-from PIL import Image, ImageFont
+from PIL import Image
 
 from docsight.config import ensure_utf8_stdio, get_settings
 from docsight.schemas.enums import (
@@ -33,6 +33,7 @@ from synthetic import layout as L  # noqa: N812
 from synthetic.canvas import Canvas, TextRun
 from synthetic.content import CURRENCY_WORDS, GeneratedContent, generate_content
 from synthetic.fonts import DEV_FONTS, EVAL_FONTS, FontSpec, fonts_dir, require_fonts
+from synthetic.glyphs import GlyphFont, assert_renders_arabic, load_font
 from synthetic.labels import DOCUMENT_TITLES, TABLE_HEADERS, label_for
 from synthetic.shaping import run_width
 
@@ -86,10 +87,15 @@ class _Renderer:
         self.mirror = self.rtl or self.bilingual
 
         self.canvas = Canvas(L.PAGE_WIDTH, L.PAGE_HEIGHT)
-        self.title_font = ImageFont.truetype(str(font_path), L.TITLE_SIZE)
-        self.heading_font = ImageFont.truetype(str(font_path), L.HEADING_SIZE)
-        self.body_font = ImageFont.truetype(str(font_path), L.BODY_SIZE)
-        self.small_font = ImageFont.truetype(str(font_path), L.SMALL_SIZE)
+        # Checked on every document, not once at setup. A font that cannot
+        # render Arabic must stop generation here rather than emit tofu that
+        # only an OCR benchmark reveals - which is exactly what happened with
+        # Scheherazade New (docs/arabic-rendering-fix.md).
+        assert_renders_arabic(load_font(str(font_path), L.BODY_SIZE))
+        self.title_font = load_font(str(font_path), L.TITLE_SIZE)
+        self.heading_font = load_font(str(font_path), L.HEADING_SIZE)
+        self.body_font = load_font(str(font_path), L.BODY_SIZE)
+        self.small_font = load_font(str(font_path), L.SMALL_SIZE)
 
         self.runs: dict[str, TextRun] = {}
         self.row_runs: list[dict[str, TextRun]] = []
@@ -99,15 +105,13 @@ class _Renderer:
     def _label(self, field: str) -> str:
         return label_for(field, arabic=self.arabic_prose, bilingual=self.bilingual)
 
-    def _draw_leading(self, text: str, y: float, font: ImageFont.FreeTypeFont) -> TextRun:
+    def _draw_leading(self, text: str, y: float, font: GlyphFont) -> TextRun:
         """Draw at the natural starting edge for the page direction."""
         return self.canvas.text(
             text, x=L.leading_x(rtl=self.mirror), y=y, font=font, direction=self.direction
         )
 
-    def _draw_at_end(
-        self, text: str, y: float, font: ImageFont.FreeTypeFont, edge: float
-    ) -> TextRun:
+    def _draw_at_end(self, text: str, y: float, font: GlyphFont, edge: float) -> TextRun:
         """Draw so the text finishes at ``edge``, whatever the direction."""
         if self.direction == TextDirection.RTL:
             return self.canvas.text(text, x=edge, y=y, font=font, direction=TextDirection.RTL)

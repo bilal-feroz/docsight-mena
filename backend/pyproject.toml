@@ -26,9 +26,22 @@ dependencies = [
     "pillow==12.2.0",
     "opencv-python-headless==5.0.0.93",
     "numpy==2.4.4",
+    # OCR-output normalization only. The generator no longer uses these:
+    # rendering shapes through HarfBuzz (docs/arabic-rendering-fix.md).
     "arabic-reshaper==3.0.1",
     "python-bidi==0.6.11",
+    # Glyph shaping and rasterisation for the synthetic generator. Core, not
+    # an extra: `synthetic` is a packaged module the evaluation harness
+    # imports, and without these it cannot render Arabic at all. Both ship
+    # self-contained Windows wheels, so `uv sync` stays one command.
+    "uharfbuzz==0.56.0",
+    "freetype-py==2.5.1",
     "rapidfuzz==3.14.5",
+    # OCR/WER alignment for the evaluation harness. Only depends on click and
+    # rapidfuzz (already a core dependency), so it is cheap enough to be a core
+    # dependency itself rather than gated behind an extra - evaluation metric
+    # unit tests must run under a plain `uv sync`, no OCR stack required.
+    "jiwer==4.0.0",
 ]
 
 [project.optional-dependencies]
@@ -39,9 +52,13 @@ ocr = [
     "torchvision==0.28.0",
     "easyocr==1.7.2",
 ]
-# Evaluation metrics.
-eval = [
-    "jiwer==4.0.0",
+# The second real provider. Deliberately a SEPARATE extra from `ocr`: its whole
+# advantage over EasyOCR is that it needs no deep-learning framework at all
+# (ONNX Runtime is ~13 MB against torch's ~1.2 GB), and folding it into `ocr`
+# would throw that away by making torch a transitive requirement of using it.
+rapidocr = [
+    "rapidocr==3.9.2",
+    "onnxruntime==1.28.0",
 ]
 
 [dependency-groups]
@@ -133,6 +150,10 @@ module = [
     "bidi.*",             # rust extension, no stubs
     "pypdfium2.*",        # ctypes bindings, no py.typed
     "jiwer.*",
+    "freetype.*",         # ctypes binding, no py.typed
+    "uharfbuzz.*",        # native extension, no py.typed
+    "rapidocr.*",         # no py.typed
+    "onnxruntime.*",      # partial stubs only
 ]
 ignore_missing_imports = true
 

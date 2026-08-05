@@ -31,7 +31,7 @@ from rapidfuzz import fuzz
 from docsight.extract.labels import FIELD_LABELS, MAX_LABEL_TOKENS
 from docsight.schemas.geometry import BoundingBox
 from docsight.schemas.ocr import OcrLine, OcrPage, OcrToken
-from docsight.text import normalize_for_matching
+from docsight.text import is_amount_token, normalize_for_matching
 
 # Below this, a "match" is noise. Tuned against the observed OCR error rate:
 # high enough to reject unrelated text, low enough to survive VAT -> VA7.
@@ -121,6 +121,14 @@ def _absorb_translated_label(
     Both halves are the *same field's* label, so after an initial match the
     following tokens are re-tested against the same spellings (skipping a
     separator such as ``/``) and absorbed when they also match.
+
+    Absorption stops at a **monetary token**, never crossing it. Reading order
+    can interleave an amount into the middle of a bilingual label — measured on
+    the zero-rate mixed layout, the line assembles as
+    ``VAT / ضريبة القيمة 0.00 المضافة USD`` — and without this guard the label
+    grows over ``0.00``, leaving ``USD`` as the value region and the VAT amount
+    unfindable. A label half is words; an amount is the answer, and swallowing
+    the answer into the question cannot be recovered downstream.
     """
     end = match.end
     while end < len(line.tokens):
@@ -132,6 +140,8 @@ def _absorb_translated_label(
         # both.
         best: tuple[float, int] = (0.0, 0)
         for size in range(1, min(MAX_LABEL_TOKENS, len(line.tokens) - end - offset) + 1):
+            if is_amount_token(line.tokens[end + offset + size - 1].text):
+                break
             candidate = _window_text(line, end + offset, size)
             if not candidate:
                 continue
