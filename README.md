@@ -10,22 +10,55 @@ inference API and needs no API key.
 See [`docs/PRD.md`](docs/PRD.md) for the full product requirements and
 [`docs/architecture.md`](docs/architecture.md) for the system design.
 
-## Status: v0.1 vertical slice
+## Status: v0.1 — demo-ready, not production-ready
 
 Upload → validate → render → orient → OCR → normalize → extract → confidence
-scoring → schema-valid JSON with per-field bounding-box evidence, served over
-a FastAPI backend with an asynchronous job worker. Verified end to end
-against a real EasyOCR pipeline on English, Arabic and mixed-language
-synthetic invoices — see [Evaluation results](#evaluation-results) below for
-the actual measured numbers, not a claim.
+scoring → schema-valid JSON with per-field bounding-box evidence → human
+review and correction in a web UI → corrected structured export. Backend is a
+FastAPI app with an asynchronous job worker; frontend is a Next.js review
+application. Verified end to end — including through the UI — against a real
+OCR pipeline on English, Arabic and mixed-language synthetic invoices; see
+[Evaluation results](#evaluation-results) below for the actual measured
+numbers, not a claim.
 
-Not yet built: the review-UI frontend, image degradation augmentation (S5),
-Docker/CI.
+This is a **demo-ready v0.1**. It is not claimed as production-ready,
+enterprise-ready, or state-of-the-art — see
+[Known limitations](#known-limitations).
+
+Not yet built: image degradation augmentation (S5), multi-page invoice
+stitching, authentication, any deployment beyond local Docker Compose.
 
 Arabic rendering in the synthetic generator was rebuilt on HarfBuzz glyph
 positioning in `eval-corpus-v2`; the previous corpus drew deprecated
 Presentation Forms and produced unreadable Arabic. See
 [`docs/arabic-rendering-fix.md`](docs/arabic-rendering-fix.md).
+
+## Architecture overview
+
+```
+┌──────────┐  upload    ┌─────────────┐  claims pending   ┌────────────┐
+│ Next.js  │ ─────────▶ │  FastAPI    │ ◀───────────────▶ │  worker    │
+│ frontend │ ◀───────── │  (SQLite)   │   documents table  │ (own proc) │
+└──────────┘  poll/     └─────────────┘                    └─────┬──────┘
+              corrections/export                                  │
+                                                     render → orient → OCR →
+                                                     normalize → extract →
+                                                     confidence scoring
+```
+
+Upload returns `202` immediately (ADR-0004): OCR costs seconds to tens of
+seconds per page, far past any reasonable HTTP timeout, so the worker is a
+**separate process** polling the `documents` table rather than a FastAPI
+background task — in-process OCR would stall `/health` for the duration of
+every job. The frontend polls `GET /documents/{id}` until the job reaches a
+terminal status, then renders the result: page image on the left, an SVG
+overlay scaled to the image's natural pixel size (`viewBox`, not
+JS-computed scale factors — stays aligned across any container resize) drawn
+from each field's `bbox`, and a review panel on the right. A correction is
+written to `human_corrected_value` without touching the model's prediction,
+so `effective_value` (correction if present, else the prediction) is what
+export and the review panel both show — one precedence rule, computed once,
+server-side. Full design: [`docs/architecture.md`](docs/architecture.md).
 
 ## Setup
 
@@ -65,9 +98,66 @@ committed) on first use:
 python -m synthetic.fonts
 ```
 
+### Frontend
+
+```bash
+cd frontend
+npm install
+```
+
+Node 22+. Copy `frontend/.env.local.example` to `.env.local` to point the UI
+at a non-default API URL; the built-in default (`http://localhost:8000/api/v1`)
+is already correct for every setup described below.
+
+## Running the app locally
+
+Three ways to run the whole stack, in order of convenience:
+
+**One command** (installs above must already be done):
+
+```bash
+bash scripts/dev.sh
+```
+
+Starts the API (`:8000`), the worker, and the frontend (`:3000`) together,
+using the `oracle` OCR provider by default; stops all three on Ctrl+C.
+
+**Manually, one process per terminal** — useful on native Windows shells
+where the bash script doesn't apply:
+
+```bash
+# terminal 1 — API
+cd backend && uv run uvicorn docsight.api.app:create_app --factory --host 127.0.0.1 --port 8000
+
+# terminal 2 — worker
+cd backend && uv run python -m docsight.worker
+
+# terminal 3 — frontend
+cd frontend && npm run dev
+```
+
+**Docker Compose** — no local Python/Node toolchain required:
+
+```bash
+docker compose up --build
+```
+
+Builds and starts `api`, `worker` and `frontend`; API on `:8000`, frontend on
+`:3000`. The database and rendered pages live in a named Docker volume shared
+between `api` and `worker`, so nothing is lost across `docker compose down`
+(without `-v`). The image installs core dependencies only — real OCR
+(`--extra ocr` / `--extra rapidocr`) is not baked into the default image, to
+keep the build small and offline-friendly; add the extra to
+[`backend/Dockerfile`](backend/Dockerfile) if you need it in a container.
+
+Override the OCR provider for any of the three methods above with
+`DOCSIGHT_OCR_PROVIDER=easyocr` or `DOCSIGHT_OCR_PROVIDER=rapidocr`
+(installed via the matching `uv sync --extra` first). See
+[Demo](#demo) for why this matters for interactive use.
+
 ## Commands
 
-Run all from `backend/`:
+Backend, run from `backend/`:
 
 ```bash
 uv run pytest -q                    # fast suite (no OCR models required)
@@ -77,7 +167,75 @@ uv run ruff format --check .
 uv run mypy
 ```
 
-Frontend commands: not applicable yet — no frontend exists in v0.1.
+Frontend, run from `frontend/`:
+
+```bash
+npm test                            # Vitest + Testing Library
+npm run lint                        # ESLint
+npm run typecheck                   # tsc --noEmit
+npm run build                       # production build
+```
+
+## Demo
+
+A two-minute walkthrough of the full review workflow.
+
+**Before you start:** the default `oracle` OCR provider is deterministic and
+needs no download, but it works by replaying ground truth recorded by the
+synthetic generator — it isn't meant for uploading arbitrary files. For the
+interactive demo, start with a real provider instead:
+
+```bash
+DOCSIGHT_OCR_PROVIDER=rapidocr bash scripts/dev.sh
+```
+
+(RapidOCR needs `uv sync --extra rapidocr` first — see [Setup](#setup). It
+has no deep-learning framework dependency, so it's the fastest real provider
+to get running locally.)
+
+1. Open [http://localhost:3000](http://localhost:3000).
+2. Upload one of the three sample invoices already committed in the repo —
+   [`data/synthetic/dev/syn-000042.png`](data/synthetic/dev/syn-000042.png)
+   (English), `syn-000043.png` (Arabic) or `syn-000044.png` (mixed) — or any
+   PDF/PNG/JPEG invoice of your own.
+3. Watch the status move from queued → processing → completed (the page
+   polls automatically; a page or two of real OCR takes a few seconds).
+4. Click a field in the right-hand panel — its bounding box highlights on
+   the document image on the left. Tab through fields with the keyboard to
+   confirm the same happens on focus.
+5. Pick a field (RapidOCR isn't perfect — a lower-confidence or
+   `needs_review` field makes a good example), click **Correct**, and type
+   in a corrected value.
+6. **Save.** The field's effective value updates immediately, the predicted
+   value stays visible for comparison, and the document's review status
+   moves to *in review*.
+7. Click **View corrected export**, then **Download JSON** — the export
+   carries `effective_value` for every field, resolving the correction
+   automatically.
+
+## Known limitations
+
+Stated plainly so this isn't overclaimed:
+
+- **Extraction quality is measured only on this project's own synthetic
+  corpus**, not real-world scanned invoices — see the caveat in
+  [Evaluation results](#evaluation-results). Arabic and mixed-language
+  accuracy (70.8% / 66.7% normalized field match) are demo-usable with a
+  human reviewer in the loop, not unattended-accurate.
+- **Multi-page documents are rendered and viewable page-by-page, but fields
+  are extracted from page one only** — a documented pipeline scope, not a
+  bug (`docs/PRD.md`, "no multi-page invoice stitching").
+- **RapidOCR is markedly weaker on Arabic** than EasyOCR (ADR-0008); the
+  live demo above uses it for its size/speed, so expect more
+  `needs_review`/`Not extracted` fields on the Arabic and mixed samples than
+  the measured EasyOCR numbers below would suggest.
+- **No authentication, multi-tenancy, or production infrastructure** — SQLite
+  only, single-machine Docker Compose only, no deployment target.
+- **OCR confidence is not calibrated** (`docs/environment-report.md`, C3);
+  the review threshold is provisional, tuned by inspection rather than
+  measured precision/recall.
+- **The default Docker image ships no real OCR provider** — see
+  [Running the app locally](#running-the-app-locally).
 
 ## Evaluation
 
@@ -216,10 +374,20 @@ backend/
   synthetic/    deterministic bilingual invoice generator
   evaluation/   metrics, corpus, runner, report generation (this harness)
   tests/
+  Dockerfile    api + worker image (multi-stage, non-root)
+frontend/
+  src/app/          Next.js routes: upload/list, document review
+  src/components/    viewer, review panel, field/line-item editors
+  src/lib/           API client, wire types, field metadata, script/RTL helpers
+  Dockerfile    standalone Next.js server image (multi-stage, non-root)
 data/fonts/     OFL fonts, fetched not committed
+data/synthetic/dev/  a few committed sample invoices (EN/AR/mixed) — see Demo
 docs/           PRD, architecture, ADRs, data strategy, evaluation plan
 reports/evaluation/  generated evaluation reports (committed, regenerated by the harness)
 reports/rendering-diagnostics/  before/after proof of the Arabic rendering fix
+scripts/dev.sh  one-command local startup (api + worker + frontend)
+docker-compose.yml
+.github/workflows/ci.yml
 ```
 
 ## Data and integrity rules
