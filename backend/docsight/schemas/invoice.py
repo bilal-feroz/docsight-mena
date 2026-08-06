@@ -67,14 +67,19 @@ class ExtractedField[T](BaseModel):
     def is_corrected(self) -> bool:
         return self.human_corrected_value is not None
 
+    @computed_field  # type: ignore[prop-decorator]
     @property
     def effective_value(self) -> str | None:
         """The human correction when present, otherwise the extracted value.
 
-        This is what export uses. A human correction always wins.
+        A human correction always wins. A ``@computed_field`` so it is present
+        on every serialised field, not just the export endpoint's hand-built
+        payload — a client should never have to reimplement this precedence
+        rule to show the right value during review, before export.
         """
         return self.human_corrected_value if self.is_corrected else self.value
 
+    @computed_field  # type: ignore[prop-decorator]
     @property
     def has_evidence(self) -> bool:
         """True when this field can be pointed at on the page.
