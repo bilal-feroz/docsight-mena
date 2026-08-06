@@ -34,6 +34,7 @@ from docsight.text.script import (
     is_arabic_char,
     is_digit_char,
     is_latin_char,
+    split_by_script,
 )
 
 __all__ = [
@@ -60,6 +61,7 @@ __all__ = [
     "parse_percentage",
     "parse_rate_annotation",
     "select_amount_text",
+    "split_by_script",
     "strip_diacritics",
     "strip_invisible",
     "strip_tatweel",

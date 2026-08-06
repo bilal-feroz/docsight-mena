@@ -96,9 +96,11 @@ file contains and the full methodology.
 
 ### Evaluation results
 
-**Measured on 2026-08-05**, commit `2f6c475`, corpus `eval-corpus-v2`, renderer
+**Measured on 2026-08-05**, commit `35342fd`, corpus `eval-corpus-v2`, renderer
 `harfbuzz-glyphs-v1`, EasyOCR 1.7.2 on an NVIDIA RTX 3050 Laptop GPU (CUDA).
 Full report: [`reports/evaluation/latest.md`](reports/evaluation/latest.md).
+Parser/matching-fix delta vs the previous measurement:
+[`baseline-vs-new-comparison.md`](reports/evaluation/baseline-vs-new-comparison.md).
 
 > **These numbers describe this project's own synthetic renderer, not
 > real-world scanned invoices.** No public Arabic invoice dataset with
@@ -122,27 +124,56 @@ Full report: [`reports/evaluation/latest.md`](reports/evaluation/latest.md).
 | OCR character error rate | 12.8% | 4.8% | 12.9% | 18.8% |
 | OCR word error rate | 39.1% | 26.6% | 41.1% | 46.4% |
 | OCR digit error rate | 9.4% | 5.3% | 10.2% | 12.8% |
-| Field exact match (raw, micro) | 40.7% | 56.0% | 45.2% | 20.8% |
-| Field exact match (normalized, micro) | 54.4% | 69.6% | 59.5% | 33.9% |
-| Precision / Recall / F1 | 63.3 / 79.4 / 70.4% | 74.5 / 91.4 / 82.1% | 62.9 / 91.7 / 74.6% | 48.7 / 52.8 / 50.7% |
+| Field exact match (raw, micro) | 51.6% | 63.7% | 46.4% | 44.6% |
+| Field exact match (normalized, micro) | 75.2% | 88.1% | 70.8% | 66.7% |
+| Precision / Recall / F1 | 78.5 / 94.8 / 85.8% | 88.1 / 100.0 / 93.7% | 74.8 / 93.0 / 82.9% | 71.8 / 90.3 / 80.0% |
 | Line-item cell accuracy | 64.0% | 56.7% | 67.3% | 68.4% |
 | Line-item row-count match | 94.4% | 100.0% | 91.7% | 91.7% |
-| Arithmetic consistency | 36.4% (33 evaluable) | 58.3% | 41.7% | 0.0% |
-| p50 / p95 total latency | 2,262 / 2,666 ms | — | — | — |
-| p50 / p95 OCR-stage latency | 2,221 / 2,614 ms | — | — | — |
-| p50 extraction-stage latency | 26 ms | — | — | — |
+| Arithmetic consistency | 33.3% (36 evaluable) | 58.3% | 41.7% | 0.0% |
+| p50 / p95 total latency | 2,489 / 2,976 ms | — | — | — |
+| p50 / p95 OCR-stage latency | 2,384 / 2,839 ms | — | — | — |
+| p50 extraction-stage latency | 78 ms | — | — | — |
 | Document failures / crashes | 0 | 0 | 0 | 0 |
 
 **Oracle-OCR baseline** (same extraction code, perfect ground-truth OCR input)
-scores **100.0% field exact match on all three languages**. The extraction
-rules have no remaining gap on this corpus; every point of the shortfall above
-is recognition.
+scores **100.0% field exact match on all three languages**, unchanged — the
+extraction rules still have no remaining gap on this corpus.
 
-Arabic extraction is now genuinely measurable and genuinely partial — 59.5%
-field accuracy, 67.3% line-item cells. Usable for a demo with a human reviewer
-in the loop; not usable unattended.
+**These parser/matching fixes move only the field, precision/recall/F1 and
+arithmetic rows.** Every OCR metric (CER, WER, digit error rate) is identical
+to the previous measurement, to the decimal, on every language — no
+recognition changed, none was expected to, and the identical OCR rows are the
+proof that everything above came from three extraction-layer fixes:
+recovering label matches from a fused bilingual OCR token, correcting a
+leading-character misread in identifiers, and recovering a label fused with
+its own value. Full mechanism and evidence:
+[`arabic-failure-taxonomy.md`](reports/evaluation/arabic-failure-taxonomy.md).
+
+Arabic normalized field accuracy moved **59.5% → 70.8%**, crossing the 70%
+bar with English *improving* alongside it (69.6% → 88.1%, not regressing).
+Mixed moved further still: 33.9% → 66.7%. Arithmetic consistency's apparent
+drop (36.4% → 33.3%) is the same "metric inverts when the denominator
+changes" trap documented in ADR-0008: 3 mixed documents that previously had
+no amount at all (`unknown`, excluded) now resolve *some* amount via the
+newly-fixed fields and are honestly counted as `inconsistent` rather than
+silently dropped — see the comparison report for the exact counts.
+
+Arabic extraction is now measurably closer to demo-usable — 70.8% field
+accuracy, 67.3% line-item cells — with a human reviewer in the loop; still not
+usable unattended. `vendor_address` remains 0% in Arabic and mixed: genuine
+OCR character-level noise (comma read as a stray hamza or semicolon) with no
+safe fix, not something this pass attempted.
 
 ### Provider comparison
+
+**Stale relative to the numbers above.** The three parser/matching fixes live
+in the provider-agnostic extraction layer and apply to RapidOCR too, but only
+EasyOCR was re-benchmarked in this pass (see
+[`ocr-quality-progress.md`](docs/ocr-quality-progress.md) for why — the task
+this branch executed was scoped to EasyOCR specifically). The table below is
+the last *comparative* measurement and predates these fixes; re-running
+RapidOCR under the same corpus is the natural next step before trusting a
+provider comparison again.
 
 Two real providers sit behind the same interface. Full table:
 [`provider-comparison.md`](reports/evaluation/provider-comparison.md), decision
@@ -154,10 +185,10 @@ provider), so the latency row is **not** like-for-like.
 |---|---|---|
 | CER — English / Arabic | 4.8% / **12.9%** | **0.5%** / 39.0% |
 | Digit error rate — Arabic | **10.2%** | 33.2% |
-| Field exact match — overall | **54.4%** | 48.8% |
-| Field exact match — English | 69.6% | **91.1%** |
-| Field exact match — Arabic | **59.5%** | 25.6% |
-| F1 — English / Arabic | 82.1% / **74.6%** | **95.3%** / 40.8% |
+| Field exact match — overall (pre-fix) | 54.4% | 48.8% |
+| Field exact match — English (pre-fix) | 69.6% | **91.1%** |
+| Field exact match — Arabic (pre-fix) | **59.5%** | 25.6% |
+| F1 — English / Arabic (pre-fix) | 82.1% / **74.6%** | **95.3%** / 40.8% |
 | Line-item cells — Arabic / mixed | **67.3% / 68.4%** | 0.0% / 0.0% |
 | p50 total latency | 2,262 ms | **956 ms** |
 | Failures / crashes | 0 | 0 |
@@ -174,7 +205,7 @@ language is not known until after OCR has run, which makes it a pipeline design
 decision rather than a benchmark result. A fallback chain is *not* justified —
 both providers completed 36/36 documents with zero crashes.
 
-Calibration (ECE) was computed (0.139, n=433) but is intentionally not
+Calibration (ECE) was computed (0.114, n=483) but is intentionally not
 headlined as a primary result — see the report for why.
 
 ## Repository layout

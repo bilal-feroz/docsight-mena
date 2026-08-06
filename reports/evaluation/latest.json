@@ -32,42 +32,42 @@
             "upper": 0.30000000000000004
           },
           {
-            "accuracy": 0.3333333333333333,
+            "accuracy": 0.375,
             "lower": 0.30000000000000004,
-            "mean_confidence": 0.3569807428678719,
-            "n": 15,
+            "mean_confidence": 0.3567414510650816,
+            "n": 16,
             "upper": 0.4
           },
           {
-            "accuracy": 0.631578947368421,
+            "accuracy": 0.7142857142857143,
             "lower": 0.4,
-            "mean_confidence": 0.45609366899219145,
-            "n": 19,
+            "mean_confidence": 0.45477670982814444,
+            "n": 21,
             "upper": 0.5
           },
           {
-            "accuracy": 0.75,
+            "accuracy": 0.8181818181818182,
             "lower": 0.5,
-            "mean_confidence": 0.5361444051861609,
-            "n": 12,
+            "mean_confidence": 0.5389347248253599,
+            "n": 11,
             "upper": 0.6000000000000001
           },
           {
-            "accuracy": 0.7407407407407407,
+            "accuracy": 0.84,
             "lower": 0.6000000000000001,
-            "mean_confidence": 0.6520699747736417,
-            "n": 27,
+            "mean_confidence": 0.6522535404972882,
+            "n": 25,
             "upper": 0.7000000000000001
           },
           {
-            "accuracy": 0.42105263157894735,
+            "accuracy": 0.631578947368421,
             "lower": 0.7000000000000001,
             "mean_confidence": 0.7473153134224699,
             "n": 19,
             "upper": 0.8
           },
           {
-            "accuracy": 0.5714285714285714,
+            "accuracy": 0.9285714285714286,
             "lower": 0.8,
             "mean_confidence": 0.8429118498532132,
             "n": 28,
@@ -81,33 +81,33 @@
             "upper": 1.0
           }
         ],
-        "expected_calibration_error": 0.15746330472595088,
+        "expected_calibration_error": 0.13013520754502245,
         "min_samples_required": 200,
         "n_scored": 159,
         "sufficient_sample": false
       },
       "confidence": {
-        "gap": 0.16082695138983105,
-        "mean_confidence_correct": 0.7417374802979498,
-        "mean_confidence_incorrect": 0.5809105289081188,
-        "n_correct": 100,
-        "n_incorrect": 59,
+        "gap": 0.24284922608587284,
+        "mean_confidence_correct": 0.7395856594513235,
+        "mean_confidence_incorrect": 0.49673643336545065,
+        "n_correct": 119,
+        "n_incorrect": 40,
         "n_scored": 159
       },
       "fields": {
         "confusion": {
-          "f1": 0.746268656716418,
+          "f1": 0.8292682926829268,
           "false_negative": 9,
-          "false_positive": 59,
-          "precision": 0.6289308176100629,
-          "recall": 0.9174311926605505,
+          "false_positive": 40,
+          "precision": 0.7484276729559748,
+          "recall": 0.9296875,
           "true_negative": 0,
-          "true_positive": 100
+          "true_positive": 119
         },
-        "macro_exact_match_rate": 0.4523809523809524,
-        "macro_normalized_exact_match_rate": 0.5952380952380952,
-        "micro_exact_match_rate": 0.4523809523809524,
-        "micro_normalized_exact_match_rate": 0.5952380952380952,
+        "macro_exact_match_rate": 0.4642857142857143,
+        "macro_normalized_exact_match_rate": 0.7083333333333333,
+        "micro_exact_match_rate": 0.4642857142857143,
+        "micro_normalized_exact_match_rate": 0.7083333333333334,
         "per_field": {
           "currency": {
             "confusion": {
@@ -156,33 +156,33 @@
           },
           "due_date": {
             "confusion": {
-              "f1": null,
+              "f1": 0.5,
               "false_negative": 0,
-              "false_positive": 12,
-              "precision": 0.0,
-              "recall": null,
+              "false_positive": 8,
+              "precision": 0.3333333333333333,
+              "recall": 1.0,
               "true_negative": 0,
-              "true_positive": 0
+              "true_positive": 4
             },
-            "exact_match_rate": 0.0,
+            "exact_match_rate": 0.16666666666666666,
             "field_name": "due_date",
             "n_documents": 12,
-            "normalized_exact_match_rate": 0.0
+            "normalized_exact_match_rate": 0.3333333333333333
           },
           "invoice_number": {
             "confusion": {
-              "f1": null,
+              "f1": 0.9565217391304348,
               "false_negative": 1,
-              "false_positive": 11,
-              "precision": 0.0,
-              "recall": 0.0,
+              "false_positive": 0,
+              "precision": 1.0,
+              "recall": 0.9166666666666666,
               "true_negative": 0,
-              "true_positive": 0
+              "true_positive": 11
             },
             "exact_match_rate": 0.0,
             "field_name": "invoice_number",
             "n_documents": 12,
-            "normalized_exact_match_rate": 0.0
+            "normalized_exact_match_rate": 0.9166666666666666
           },
           "issue_date": {
             "confusion": {
@@ -216,18 +216,18 @@
           },
           "purchase_order_number": {
             "confusion": {
-              "f1": null,
+              "f1": 0.5,
               "false_negative": 8,
-              "false_positive": 4,
-              "precision": 0.0,
-              "recall": 0.0,
+              "false_positive": 0,
+              "precision": 1.0,
+              "recall": 0.3333333333333333,
               "true_negative": 0,
-              "true_positive": 0
+              "true_positive": 4
             },
             "exact_match_rate": 0.0,
             "field_name": "purchase_order_number",
             "n_documents": 12,
-            "normalized_exact_match_rate": 0.0
+            "normalized_exact_match_rate": 0.3333333333333333
           },
           "subtotal": {
             "confusion": {
@@ -323,28 +323,28 @@
       },
       "latency": {
         "extract_ms": {
-          "max_ms": 30.0,
-          "mean_ms": 25.75,
-          "min_ms": 22.0,
+          "max_ms": 86.0,
+          "mean_ms": 76.58333333333333,
+          "min_ms": 66.0,
           "n": 12,
-          "p50_ms": 26.0,
-          "p95_ms": 30.0
+          "p50_ms": 78.5,
+          "p95_ms": 85.45
         },
         "ocr_ms": {
-          "max_ms": 2371.0,
-          "mean_ms": 2131.1666666666665,
-          "min_ms": 1798.0,
+          "max_ms": 2570.0,
+          "mean_ms": 2270.4166666666665,
+          "min_ms": 1931.0,
           "n": 12,
-          "p50_ms": 2198.0,
-          "p95_ms": 2360.55
+          "p50_ms": 2326.0,
+          "p95_ms": 2519.4
         },
         "total_ms": {
-          "max_ms": 2418.0,
-          "mean_ms": 2173.9166666666665,
-          "min_ms": 1838.0,
+          "max_ms": 2676.0,
+          "mean_ms": 2370.3333333333335,
+          "min_ms": 2021.0,
           "n": 12,
-          "p50_ms": 2241.5,
-          "p95_ms": 2406.45
+          "p50_ms": 2429.5,
+          "p95_ms": 2628.15
         }
       },
       "line_items": {
@@ -656,10 +656,10 @@
       },
       "review": {
         "n_flagged": 99,
-        "n_flagged_and_wrong": 48,
-        "n_wrong": 68,
-        "precision": 0.48484848484848486,
-        "recall": 0.7058823529411765
+        "n_flagged_and_wrong": 42,
+        "n_wrong": 49,
+        "precision": 0.42424242424242425,
+        "recall": 0.8571428571428571
       },
       "scope": "ar"
     },
@@ -695,82 +695,82 @@
             "upper": 0.30000000000000004
           },
           {
-            "accuracy": 0.625,
+            "accuracy": 0.875,
             "lower": 0.30000000000000004,
             "mean_confidence": 0.36968695660553386,
             "n": 8,
             "upper": 0.4
           },
           {
-            "accuracy": 0.5555555555555556,
+            "accuracy": 0.6666666666666666,
             "lower": 0.4,
             "mean_confidence": 0.4705188123876003,
             "n": 9,
             "upper": 0.5
           },
           {
-            "accuracy": 0.8333333333333334,
+            "accuracy": 0.9444444444444444,
             "lower": 0.5,
             "mean_confidence": 0.5359559441479507,
             "n": 18,
             "upper": 0.6000000000000001
           },
           {
-            "accuracy": 0.8064516129032258,
+            "accuracy": 0.9714285714285714,
             "lower": 0.6000000000000001,
-            "mean_confidence": 0.6511769529374677,
-            "n": 31,
+            "mean_confidence": 0.6479689513058522,
+            "n": 35,
             "upper": 0.7000000000000001
           },
           {
-            "accuracy": 0.3684210526315789,
+            "accuracy": 0.8571428571428571,
             "lower": 0.7000000000000001,
-            "mean_confidence": 0.7404340415186936,
-            "n": 19,
+            "mean_confidence": 0.7406833146375211,
+            "n": 21,
             "upper": 0.8
           },
           {
-            "accuracy": 0.7931034482758621,
+            "accuracy": 0.8,
             "lower": 0.8,
-            "mean_confidence": 0.8721198011687199,
-            "n": 29,
+            "mean_confidence": 0.8709237454514244,
+            "n": 30,
             "upper": 0.9
           },
           {
-            "accuracy": 0.9736842105263158,
+            "accuracy": 1.0,
             "lower": 0.9,
-            "mean_confidence": 0.9886655860042206,
-            "n": 38,
+            "mean_confidence": 0.9886405059711362,
+            "n": 42,
             "upper": 1.0
           }
         ],
-        "expected_calibration_error": 0.15013957468940387,
+        "expected_calibration_error": 0.17976746241697442,
         "min_samples_required": 200,
-        "n_scored": 157,
+        "n_scored": 168,
         "sufficient_sample": false
       },
       "confidence": {
-        "gap": 0.16703553730172238,
-        "mean_confidence_correct": 0.7726436287797444,
-        "mean_confidence_incorrect": 0.605608091478022,
-        "n_correct": 117,
-        "n_incorrect": 40,
-        "n_scored": 157
+        "gap": 0.21038604483897705,
+        "mean_confidence_correct": 0.7595221833844275,
+        "mean_confidence_incorrect": 0.5491361385454504,
+        "n_correct": 148,
+        "n_incorrect": 20,
+        "n_scored": 168
       },
       "fields": {
         "confusion": {
-          "f1": 0.8210526315789474,
-          "false_negative": 11,
-          "false_positive": 40,
-          "precision": 0.7452229299363057,
-          "recall": 0.9140625,
+          "f1": 0.9367088607594937,
+          "false_negative": 0,
+          "false_positive": 20,
+          "precision": 0.8809523809523809,
+          "recall": 1.0,
           "true_negative": 0,
-          "true_positive": 117
+          "true_positive": 148
         },
-        "macro_exact_match_rate": 0.5595238095238095,
-        "macro_normalized_exact_match_rate": 0.6964285714285714,
-        "micro_exact_match_rate": 0.5595238095238095,
-        "micro_normalized_exact_match_rate": 0.6964285714285714,
+        "macro_exact_match_rate": 0.6369047619047619,
+        "macro_normalized_exact_match_rate": 0.880952380952381,
+        "micro_exact_match_rate": 0.6369047619047619,
+        "micro_normalized_exact_match_rate": 0.8809523809523809,
         "per_field": {
           "currency": {
             "confusion": {
@@ -819,48 +819,48 @@
           },
           "due_date": {
             "confusion": {
-              "f1": 0.6666666666666666,
-              "false_negative": 6,
+              "f1": 1.0,
+              "false_negative": 0,
               "false_positive": 0,
               "precision": 1.0,
-              "recall": 0.5,
+              "recall": 1.0,
               "true_negative": 0,
-              "true_positive": 6
+              "true_positive": 12
             },
-            "exact_match_rate": 0.16666666666666666,
+            "exact_match_rate": 0.5,
             "field_name": "due_date",
             "n_documents": 12,
-            "normalized_exact_match_rate": 0.5
+            "normalized_exact_match_rate": 1.0
           },
           "invoice_number": {
             "confusion": {
-              "f1": 0.9090909090909091,
+              "f1": 1.0,
               "false_negative": 0,
-              "false_positive": 2,
-              "precision": 0.8333333333333334,
+              "false_positive": 0,
+              "precision": 1.0,
               "recall": 1.0,
               "true_negative": 0,
-              "true_positive": 10
+              "true_positive": 12
             },
             "exact_match_rate": 0.8333333333333334,
             "field_name": "invoice_number",
             "n_documents": 12,
-            "normalized_exact_match_rate": 0.8333333333333334
+            "normalized_exact_match_rate": 1.0
           },
           "issue_date": {
             "confusion": {
-              "f1": 0.7368421052631579,
-              "false_negative": 5,
+              "f1": 1.0,
+              "false_negative": 0,
               "false_positive": 0,
               "precision": 1.0,
-              "recall": 0.5833333333333334,
+              "recall": 1.0,
               "true_negative": 0,
-              "true_positive": 7
+              "true_positive": 12
             },
-            "exact_match_rate": 0.0,
+            "exact_match_rate": 0.25,
             "field_name": "issue_date",
             "n_documents": 12,
-            "normalized_exact_match_rate": 0.5833333333333334
+            "normalized_exact_match_rate": 1.0
           },
           "payment_terms": {
             "confusion": {
@@ -879,18 +879,18 @@
           },
           "purchase_order_number": {
             "confusion": {
-              "f1": null,
+              "f1": 1.0,
               "false_negative": 0,
-              "false_positive": 12,
-              "precision": 0.0,
-              "recall": null,
+              "false_positive": 0,
+              "precision": 1.0,
+              "recall": 1.0,
               "true_negative": 0,
-              "true_positive": 0
+              "true_positive": 12
             },
             "exact_match_rate": 0.0,
             "field_name": "purchase_order_number",
             "n_documents": 12,
-            "normalized_exact_match_rate": 0.0
+            "normalized_exact_match_rate": 1.0
           },
           "subtotal": {
             "confusion": {
@@ -969,45 +969,45 @@
           },
           "vendor_tax_registration_number": {
             "confusion": {
-              "f1": 0.6666666666666666,
+              "f1": 1.0,
               "false_negative": 0,
-              "false_positive": 6,
-              "precision": 0.5,
+              "false_positive": 0,
+              "precision": 1.0,
               "recall": 1.0,
               "true_negative": 0,
-              "true_positive": 6
+              "true_positive": 12
             },
-            "exact_match_rate": 0.5,
+            "exact_match_rate": 1.0,
             "field_name": "vendor_tax_registration_number",
             "n_documents": 12,
-            "normalized_exact_match_rate": 0.5
+            "normalized_exact_match_rate": 1.0
           }
         }
       },
       "latency": {
         "extract_ms": {
-          "max_ms": 21.0,
-          "mean_ms": 17.833333333333332,
-          "min_ms": 15.0,
+          "max_ms": 71.0,
+          "mean_ms": 58.916666666666664,
+          "min_ms": 47.0,
           "n": 12,
-          "p50_ms": 18.0,
-          "p95_ms": 21.0
+          "p50_ms": 62.0,
+          "p95_ms": 68.25
         },
         "ocr_ms": {
-          "max_ms": 2451.0,
-          "mean_ms": 2180.0,
-          "min_ms": 1842.0,
+          "max_ms": 3027.0,
+          "mean_ms": 2379.1666666666665,
+          "min_ms": 1927.0,
           "n": 12,
-          "p50_ms": 2267.5,
-          "p95_ms": 2426.8
+          "p50_ms": 2411.0,
+          "p95_ms": 2832.2999999999997
         },
         "total_ms": {
-          "max_ms": 2489.0,
-          "mean_ms": 2214.0,
-          "min_ms": 1874.0,
+          "max_ms": 3104.0,
+          "mean_ms": 2462.1666666666665,
+          "min_ms": 1997.0,
           "n": 12,
-          "p50_ms": 2303.5,
-          "p95_ms": 2463.7
+          "p50_ms": 2500.5,
+          "p95_ms": 2918.1
         }
       },
       "line_items": {
@@ -1318,11 +1318,11 @@
         "total_spurious_rows": 0
       },
       "review": {
-        "n_flagged": 92,
-        "n_flagged_and_wrong": 38,
-        "n_wrong": 51,
-        "precision": 0.41304347826086957,
-        "recall": 0.7450980392156863
+        "n_flagged": 86,
+        "n_flagged_and_wrong": 13,
+        "n_wrong": 20,
+        "precision": 0.1511627906976744,
+        "recall": 0.65
       },
       "scope": "en"
     },
@@ -1330,110 +1330,110 @@
       "arithmetic": {
         "consistency_rate": 0.0,
         "consistent": 0,
-        "inconsistent": 9,
+        "inconsistent": 12,
         "n_documents": 12,
-        "unknown": 3
+        "unknown": 0
       },
       "calibration": {
         "bins": [
           {
-            "accuracy": null,
+            "accuracy": 0.0,
             "lower": 0.0,
-            "mean_confidence": null,
-            "n": 0,
+            "mean_confidence": 0.09059084818095142,
+            "n": 1,
             "upper": 0.1
           },
           {
-            "accuracy": null,
+            "accuracy": 0.0,
             "lower": 0.1,
-            "mean_confidence": null,
-            "n": 0,
+            "mean_confidence": 0.14010260218216158,
+            "n": 1,
             "upper": 0.2
           },
           {
-            "accuracy": null,
+            "accuracy": 0.0,
             "lower": 0.2,
-            "mean_confidence": null,
-            "n": 0,
+            "mean_confidence": 0.25771121299351785,
+            "n": 7,
             "upper": 0.30000000000000004
           },
           {
-            "accuracy": 0.10526315789473684,
+            "accuracy": 0.25,
             "lower": 0.30000000000000004,
-            "mean_confidence": 0.3615625851837473,
-            "n": 19,
+            "mean_confidence": 0.3427517774491436,
+            "n": 12,
             "upper": 0.4
           },
           {
-            "accuracy": 0.2647058823529412,
+            "accuracy": 0.4827586206896552,
             "lower": 0.4,
-            "mean_confidence": 0.4585702075076504,
-            "n": 34,
+            "mean_confidence": 0.45945327382730694,
+            "n": 29,
             "upper": 0.5
           },
           {
-            "accuracy": 1.0,
+            "accuracy": 0.8275862068965517,
             "lower": 0.5,
-            "mean_confidence": 0.5664124895193506,
-            "n": 5,
+            "mean_confidence": 0.5527290563146204,
+            "n": 29,
             "upper": 0.6000000000000001
           },
           {
-            "accuracy": 0.6666666666666666,
+            "accuracy": 0.9166666666666666,
             "lower": 0.6000000000000001,
-            "mean_confidence": 0.6406552064721047,
-            "n": 6,
+            "mean_confidence": 0.6530260558330645,
+            "n": 12,
             "upper": 0.7000000000000001
           },
           {
-            "accuracy": 0.75,
+            "accuracy": 0.7272727272727273,
             "lower": 0.7000000000000001,
-            "mean_confidence": 0.7605524962282297,
-            "n": 12,
+            "mean_confidence": 0.7530100538865168,
+            "n": 11,
             "upper": 0.8
           },
           {
-            "accuracy": 0.23529411764705882,
+            "accuracy": 0.9166666666666666,
             "lower": 0.8,
-            "mean_confidence": 0.8425834965331244,
-            "n": 17,
+            "mean_confidence": 0.8487925137225067,
+            "n": 24,
             "upper": 0.9
           },
           {
             "accuracy": 1.0,
             "lower": 0.9,
-            "mean_confidence": 0.9848955073192384,
-            "n": 24,
+            "mean_confidence": 0.98496595129823,
+            "n": 30,
             "upper": 1.0
           }
         ],
-        "expected_calibration_error": 0.21024051032018873,
+        "expected_calibration_error": 0.1110333637888424,
         "min_samples_required": 200,
-        "n_scored": 117,
+        "n_scored": 156,
         "sufficient_sample": false
       },
       "confidence": {
-        "gap": 0.23375134260079478,
-        "mean_confidence_correct": 0.7713691622879656,
-        "mean_confidence_incorrect": 0.5376178196871708,
-        "n_correct": 57,
-        "n_incorrect": 60,
-        "n_scored": 117
+        "gap": 0.29189944950367946,
+        "mean_confidence_correct": 0.7332306330385947,
+        "mean_confidence_incorrect": 0.44133118353491524,
+        "n_correct": 112,
+        "n_incorrect": 44,
+        "n_scored": 156
       },
       "fields": {
         "confusion": {
-          "f1": 0.5066666666666667,
-          "false_negative": 51,
-          "false_positive": 60,
-          "precision": 0.48717948717948717,
-          "recall": 0.5277777777777778,
+          "f1": 0.8,
+          "false_negative": 12,
+          "false_positive": 44,
+          "precision": 0.717948717948718,
+          "recall": 0.9032258064516129,
           "true_negative": 0,
-          "true_positive": 57
+          "true_positive": 112
         },
-        "macro_exact_match_rate": 0.20833333333333331,
-        "macro_normalized_exact_match_rate": 0.3392857142857143,
-        "micro_exact_match_rate": 0.20833333333333334,
-        "micro_normalized_exact_match_rate": 0.3392857142857143,
+        "macro_exact_match_rate": 0.44642857142857145,
+        "macro_normalized_exact_match_rate": 0.6666666666666667,
+        "micro_exact_match_rate": 0.44642857142857145,
+        "micro_normalized_exact_match_rate": 0.6666666666666666,
         "per_field": {
           "currency": {
             "confusion": {
@@ -1452,18 +1452,18 @@
           },
           "customer_name": {
             "confusion": {
-              "f1": null,
+              "f1": 1.0,
               "false_negative": 0,
-              "false_positive": 12,
-              "precision": 0.0,
-              "recall": null,
+              "false_positive": 0,
+              "precision": 1.0,
+              "recall": 1.0,
               "true_negative": 0,
-              "true_positive": 0
+              "true_positive": 12
             },
-            "exact_match_rate": 0.0,
+            "exact_match_rate": 1.0,
             "field_name": "customer_name",
             "n_documents": 12,
-            "normalized_exact_match_rate": 0.0
+            "normalized_exact_match_rate": 1.0
           },
           "document_type": {
             "confusion": {
@@ -1482,33 +1482,33 @@
           },
           "due_date": {
             "confusion": {
-              "f1": null,
+              "f1": 0.5,
               "false_negative": 0,
-              "false_positive": 12,
-              "precision": 0.0,
-              "recall": null,
+              "false_positive": 8,
+              "precision": 0.3333333333333333,
+              "recall": 1.0,
               "true_negative": 0,
-              "true_positive": 0
+              "true_positive": 4
             },
-            "exact_match_rate": 0.0,
+            "exact_match_rate": 0.08333333333333333,
             "field_name": "due_date",
             "n_documents": 12,
-            "normalized_exact_match_rate": 0.0
+            "normalized_exact_match_rate": 0.3333333333333333
           },
           "invoice_number": {
             "confusion": {
-              "f1": null,
+              "f1": 1.0,
               "false_negative": 0,
-              "false_positive": 12,
-              "precision": 0.0,
-              "recall": null,
+              "false_positive": 0,
+              "precision": 1.0,
+              "recall": 1.0,
               "true_negative": 0,
-              "true_positive": 0
+              "true_positive": 12
             },
             "exact_match_rate": 0.0,
             "field_name": "invoice_number",
             "n_documents": 12,
-            "normalized_exact_match_rate": 0.0
+            "normalized_exact_match_rate": 1.0
           },
           "issue_date": {
             "confusion": {
@@ -1527,18 +1527,18 @@
           },
           "payment_terms": {
             "confusion": {
-              "f1": null,
-              "false_negative": 12,
-              "false_positive": 0,
-              "precision": null,
-              "recall": 0.0,
+              "f1": 0.9090909090909091,
+              "false_negative": 0,
+              "false_positive": 2,
+              "precision": 0.8333333333333334,
+              "recall": 1.0,
               "true_negative": 0,
-              "true_positive": 0
+              "true_positive": 10
             },
-            "exact_match_rate": 0.0,
+            "exact_match_rate": 0.8333333333333334,
             "field_name": "payment_terms",
             "n_documents": 12,
-            "normalized_exact_match_rate": 0.0
+            "normalized_exact_match_rate": 0.8333333333333334
           },
           "purchase_order_number": {
             "confusion": {
@@ -1557,18 +1557,18 @@
           },
           "subtotal": {
             "confusion": {
-              "f1": null,
-              "false_negative": 3,
-              "false_positive": 9,
-              "precision": 0.0,
-              "recall": 0.0,
+              "f1": 0.9090909090909091,
+              "false_negative": 0,
+              "false_positive": 2,
+              "precision": 0.8333333333333334,
+              "recall": 1.0,
               "true_negative": 0,
-              "true_positive": 0
+              "true_positive": 10
             },
-            "exact_match_rate": 0.0,
+            "exact_match_rate": 0.8333333333333334,
             "field_name": "subtotal",
             "n_documents": 12,
-            "normalized_exact_match_rate": 0.0
+            "normalized_exact_match_rate": 0.8333333333333334
           },
           "total_amount": {
             "confusion": {
@@ -1603,10 +1603,10 @@
           "vendor_address": {
             "confusion": {
               "f1": null,
-              "false_negative": 12,
-              "false_positive": 0,
-              "precision": null,
-              "recall": 0.0,
+              "false_negative": 0,
+              "false_positive": 12,
+              "precision": 0.0,
+              "recall": null,
               "true_negative": 0,
               "true_positive": 0
             },
@@ -1617,18 +1617,18 @@
           },
           "vendor_name": {
             "confusion": {
-              "f1": null,
-              "false_negative": 12,
-              "false_positive": 0,
-              "precision": null,
-              "recall": 0.0,
+              "f1": 0.7368421052631579,
+              "false_negative": 0,
+              "false_positive": 5,
+              "precision": 0.5833333333333334,
+              "recall": 1.0,
               "true_negative": 0,
-              "true_positive": 0
+              "true_positive": 7
             },
-            "exact_match_rate": 0.0,
+            "exact_match_rate": 0.5833333333333334,
             "field_name": "vendor_name",
             "n_documents": 12,
-            "normalized_exact_match_rate": 0.0
+            "normalized_exact_match_rate": 0.5833333333333334
           },
           "vendor_tax_registration_number": {
             "confusion": {
@@ -1649,28 +1649,28 @@
       },
       "latency": {
         "extract_ms": {
-          "max_ms": 38.0,
-          "mean_ms": 29.5,
-          "min_ms": 25.0,
+          "max_ms": 115.0,
+          "mean_ms": 94.25,
+          "min_ms": 80.0,
           "n": 12,
-          "p50_ms": 29.0,
-          "p95_ms": 35.25
+          "p50_ms": 93.5,
+          "p95_ms": 110.05
         },
         "ocr_ms": {
-          "max_ms": 2722.0,
-          "mean_ms": 2347.5833333333335,
-          "min_ms": 2140.0,
+          "max_ms": 2913.0,
+          "mean_ms": 2514.1666666666665,
+          "min_ms": 2280.0,
           "n": 12,
-          "p50_ms": 2288.0,
-          "p95_ms": 2648.85
+          "p50_ms": 2451.0,
+          "p95_ms": 2858.5499999999997
         },
         "total_ms": {
-          "max_ms": 2777.0,
-          "mean_ms": 2394.0833333333335,
-          "min_ms": 2183.0,
+          "max_ms": 3062.0,
+          "mean_ms": 2632.9166666666665,
+          "min_ms": 2390.0,
           "n": 12,
-          "p50_ms": 2334.5,
-          "p95_ms": 2701.1
+          "p50_ms": 2569.5,
+          "p95_ms": 2999.2999999999997
         }
       },
       "line_items": {
@@ -1981,11 +1981,11 @@
         "total_spurious_rows": 0
       },
       "review": {
-        "n_flagged": 120,
-        "n_flagged_and_wrong": 96,
-        "n_wrong": 111,
-        "precision": 0.8,
-        "recall": 0.8648648648648649
+        "n_flagged": 109,
+        "n_flagged_and_wrong": 53,
+        "n_wrong": 56,
+        "precision": 0.48623853211009177,
+        "recall": 0.9464285714285714
       },
       "scope": "mixed"
     }
@@ -2065,119 +2065,119 @@
     "provider": "easyocr",
     "python_version": "3.12.13"
   },
-  "generated_at_utc": "2026-08-05T08:21:14.403190+00:00",
-  "git_commit": "2f6c47573d239b0d364904b99e2f3cccdae14a3e",
+  "generated_at_utc": "2026-08-05T14:42:03.267335+00:00",
+  "git_commit": "35342fd49b0ce94811a82280d46e8e83b7db1856",
   "n_attempted": 36,
   "n_failed": 0,
   "n_succeeded": 36,
   "overall": {
     "arithmetic": {
-      "consistency_rate": 0.36363636363636365,
+      "consistency_rate": 0.3333333333333333,
       "consistent": 12,
-      "inconsistent": 21,
+      "inconsistent": 24,
       "n_documents": 36,
-      "unknown": 3
+      "unknown": 0
     },
     "calibration": {
       "bins": [
         {
-          "accuracy": null,
+          "accuracy": 0.0,
           "lower": 0.0,
-          "mean_confidence": null,
-          "n": 0,
+          "mean_confidence": 0.09059084818095142,
+          "n": 1,
           "upper": 0.1
         },
         {
           "accuracy": 0.0,
           "lower": 0.1,
-          "mean_confidence": 0.13509014104491376,
-          "n": 10,
+          "mean_confidence": 0.1355458193301181,
+          "n": 11,
           "upper": 0.2
         },
         {
           "accuracy": 0.0,
           "lower": 0.2,
-          "mean_confidence": 0.20926441207007856,
-          "n": 2,
+          "mean_confidence": 0.24694525723275357,
+          "n": 9,
           "upper": 0.30000000000000004
         },
         {
-          "accuracy": 0.2857142857142857,
+          "accuracy": 0.4444444444444444,
           "lower": 0.30000000000000004,
-          "mean_confidence": 0.36147371224651303,
-          "n": 42,
+          "mean_confidence": 0.3549550055354249,
+          "n": 36,
           "upper": 0.4
         },
         {
-          "accuracy": 0.41935483870967744,
+          "accuracy": 0.5932203389830508,
           "lower": 0.4,
-          "mean_confidence": 0.4595457431870993,
-          "n": 62,
+          "mean_confidence": 0.45947669760798876,
+          "n": 59,
           "upper": 0.5
         },
         {
-          "accuracy": 0.8285714285714286,
+          "accuracy": 0.8620689655172413,
           "lower": 0.5,
-          "mean_confidence": 0.5403714944141085,
-          "n": 35,
+          "mean_confidence": 0.5449074413942425,
+          "n": 58,
           "upper": 0.6000000000000001
         },
         {
-          "accuracy": 0.765625,
+          "accuracy": 0.9166666666666666,
           "lower": 0.6000000000000001,
-          "mean_confidence": 0.6505672827934758,
-          "n": 64,
+          "mean_confidence": 0.6502995066407474,
+          "n": 72,
           "upper": 0.7000000000000001
         },
         {
-          "accuracy": 0.48,
+          "accuracy": 0.7450980392156863,
           "lower": 0.7000000000000001,
-          "mean_confidence": 0.7478773539724173,
-          "n": 50,
+          "mean_confidence": 0.7458127677483638,
+          "n": 51,
           "upper": 0.8
         },
         {
-          "accuracy": 0.581081081081081,
+          "accuracy": 0.8780487804878049,
           "lower": 0.8,
-          "mean_confidence": 0.8542827766330536,
-          "n": 74,
+          "mean_confidence": 0.8548812742533276,
+          "n": 82,
           "upper": 0.9
         },
         {
-          "accuracy": 0.9680851063829787,
+          "accuracy": 0.9807692307692307,
           "lower": 0.9,
-          "mean_confidence": 0.9860951605753527,
-          "n": 94,
+          "mean_confidence": 0.9861350042307279,
+          "n": 104,
           "upper": 1.0
         }
       ],
-      "expected_calibration_error": 0.139024462094265,
+      "expected_calibration_error": 0.11383980920320891,
       "min_samples_required": 200,
-      "n_scored": 433,
+      "n_scored": 483,
       "sufficient_sample": true
     },
     "confidence": {
-      "gap": 0.19031200551250893,
-      "mean_confidence_correct": 0.7610988863045223,
-      "mean_confidence_incorrect": 0.5707868807920133,
-      "n_correct": 274,
-      "n_incorrect": 159,
-      "n_scored": 433
+      "gap": 0.26212027869477494,
+      "mean_confidence_correct": 0.7454928958203836,
+      "mean_confidence_incorrect": 0.48337261712560864,
+      "n_correct": 379,
+      "n_incorrect": 104,
+      "n_scored": 483
     },
     "fields": {
       "confusion": {
-        "f1": 0.7043701799485861,
-        "false_negative": 71,
-        "false_positive": 159,
-        "precision": 0.6327944572748267,
-        "recall": 0.7942028985507247,
+        "f1": 0.8584371460928651,
+        "false_negative": 21,
+        "false_positive": 104,
+        "precision": 0.7846790890269151,
+        "recall": 0.9475,
         "true_negative": 0,
-        "true_positive": 274
+        "true_positive": 379
       },
-      "macro_exact_match_rate": 0.40674603174603174,
-      "macro_normalized_exact_match_rate": 0.5436507936507937,
-      "micro_exact_match_rate": 0.40674603174603174,
-      "micro_normalized_exact_match_rate": 0.5436507936507936,
+      "macro_exact_match_rate": 0.5158730158730159,
+      "macro_normalized_exact_match_rate": 0.7519841269841271,
+      "micro_exact_match_rate": 0.5158730158730159,
+      "micro_normalized_exact_match_rate": 0.751984126984127,
       "per_field": {
         "currency": {
           "confusion": {
@@ -2196,18 +2196,18 @@
         },
         "customer_name": {
           "confusion": {
-            "f1": 0.7586206896551725,
+            "f1": 0.9714285714285714,
             "false_negative": 0,
-            "false_positive": 14,
-            "precision": 0.6111111111111112,
+            "false_positive": 2,
+            "precision": 0.9444444444444444,
             "recall": 1.0,
             "true_negative": 0,
-            "true_positive": 22
+            "true_positive": 34
           },
-          "exact_match_rate": 0.6111111111111112,
+          "exact_match_rate": 0.9444444444444444,
           "field_name": "customer_name",
           "n_documents": 36,
-          "normalized_exact_match_rate": 0.6111111111111112
+          "normalized_exact_match_rate": 0.9444444444444444
         },
         "document_type": {
           "confusion": {
@@ -2226,93 +2226,93 @@
         },
         "due_date": {
           "confusion": {
-            "f1": 0.28571428571428575,
-            "false_negative": 6,
-            "false_positive": 24,
-            "precision": 0.2,
-            "recall": 0.5,
+            "f1": 0.7142857142857143,
+            "false_negative": 0,
+            "false_positive": 16,
+            "precision": 0.5555555555555556,
+            "recall": 1.0,
             "true_negative": 0,
-            "true_positive": 6
+            "true_positive": 20
           },
-          "exact_match_rate": 0.05555555555555555,
+          "exact_match_rate": 0.25,
           "field_name": "due_date",
           "n_documents": 36,
-          "normalized_exact_match_rate": 0.16666666666666666
+          "normalized_exact_match_rate": 0.5555555555555556
         },
         "invoice_number": {
           "confusion": {
-            "f1": 0.43478260869565216,
+            "f1": 0.9859154929577464,
             "false_negative": 1,
-            "false_positive": 25,
-            "precision": 0.2857142857142857,
-            "recall": 0.9090909090909091,
+            "false_positive": 0,
+            "precision": 1.0,
+            "recall": 0.9722222222222222,
             "true_negative": 0,
-            "true_positive": 10
+            "true_positive": 35
           },
           "exact_match_rate": 0.2777777777777778,
           "field_name": "invoice_number",
           "n_documents": 36,
-          "normalized_exact_match_rate": 0.2777777777777778
+          "normalized_exact_match_rate": 0.9722222222222222
         },
         "issue_date": {
           "confusion": {
-            "f1": 0.9253731343283582,
-            "false_negative": 5,
+            "f1": 1.0,
+            "false_negative": 0,
             "false_positive": 0,
             "precision": 1.0,
-            "recall": 0.8611111111111112,
+            "recall": 1.0,
             "true_negative": 0,
-            "true_positive": 31
+            "true_positive": 36
           },
-          "exact_match_rate": 0.1111111111111111,
+          "exact_match_rate": 0.19444444444444445,
           "field_name": "issue_date",
           "n_documents": 36,
-          "normalized_exact_match_rate": 0.8611111111111112
+          "normalized_exact_match_rate": 1.0
         },
         "payment_terms": {
           "confusion": {
-            "f1": 0.6666666666666665,
-            "false_negative": 12,
-            "false_positive": 6,
-            "precision": 0.75,
-            "recall": 0.6,
+            "f1": 0.8750000000000001,
+            "false_negative": 0,
+            "false_positive": 8,
+            "precision": 0.7777777777777778,
+            "recall": 1.0,
             "true_negative": 0,
-            "true_positive": 18
+            "true_positive": 28
           },
-          "exact_match_rate": 0.5,
+          "exact_match_rate": 0.7777777777777778,
           "field_name": "payment_terms",
           "n_documents": 36,
-          "normalized_exact_match_rate": 0.5
+          "normalized_exact_match_rate": 0.7777777777777778
         },
         "purchase_order_number": {
           "confusion": {
-            "f1": null,
+            "f1": 0.6153846153846153,
             "false_negative": 20,
-            "false_positive": 16,
-            "precision": 0.0,
-            "recall": 0.0,
+            "false_positive": 0,
+            "precision": 1.0,
+            "recall": 0.4444444444444444,
             "true_negative": 0,
-            "true_positive": 0
+            "true_positive": 16
           },
           "exact_match_rate": 0.0,
           "field_name": "purchase_order_number",
           "n_documents": 36,
-          "normalized_exact_match_rate": 0.0
+          "normalized_exact_match_rate": 0.4444444444444444
         },
         "subtotal": {
           "confusion": {
-            "f1": 0.7999999999999999,
-            "false_negative": 3,
-            "false_positive": 9,
-            "precision": 0.7272727272727273,
-            "recall": 0.8888888888888888,
+            "f1": 0.9714285714285714,
+            "false_negative": 0,
+            "false_positive": 2,
+            "precision": 0.9444444444444444,
+            "recall": 1.0,
             "true_negative": 0,
-            "true_positive": 24
+            "true_positive": 34
           },
-          "exact_match_rate": 0.6388888888888888,
+          "exact_match_rate": 0.9166666666666666,
           "field_name": "subtotal",
           "n_documents": 36,
-          "normalized_exact_match_rate": 0.6666666666666666
+          "normalized_exact_match_rate": 0.9444444444444444
         },
         "total_amount": {
           "confusion": {
@@ -2346,11 +2346,11 @@
         },
         "vendor_address": {
           "confusion": {
-            "f1": 0.2,
-            "false_negative": 12,
-            "false_positive": 20,
-            "precision": 0.16666666666666666,
-            "recall": 0.25,
+            "f1": 0.19999999999999998,
+            "false_negative": 0,
+            "false_positive": 32,
+            "precision": 0.1111111111111111,
+            "recall": 1.0,
             "true_negative": 0,
             "true_positive": 4
           },
@@ -2361,60 +2361,60 @@
         },
         "vendor_name": {
           "confusion": {
-            "f1": 0.7368421052631579,
-            "false_negative": 12,
-            "false_positive": 3,
-            "precision": 0.875,
-            "recall": 0.6363636363636364,
+            "f1": 0.8750000000000001,
+            "false_negative": 0,
+            "false_positive": 8,
+            "precision": 0.7777777777777778,
+            "recall": 1.0,
             "true_negative": 0,
-            "true_positive": 21
+            "true_positive": 28
           },
-          "exact_match_rate": 0.5833333333333334,
+          "exact_match_rate": 0.7777777777777778,
           "field_name": "vendor_name",
           "n_documents": 36,
-          "normalized_exact_match_rate": 0.5833333333333334
+          "normalized_exact_match_rate": 0.7777777777777778
         },
         "vendor_tax_registration_number": {
           "confusion": {
-            "f1": 0.9090909090909091,
+            "f1": 1.0,
             "false_negative": 0,
-            "false_positive": 6,
-            "precision": 0.8333333333333334,
+            "false_positive": 0,
+            "precision": 1.0,
             "recall": 1.0,
             "true_negative": 0,
-            "true_positive": 30
+            "true_positive": 36
           },
-          "exact_match_rate": 0.8333333333333334,
+          "exact_match_rate": 1.0,
           "field_name": "vendor_tax_registration_number",
           "n_documents": 36,
-          "normalized_exact_match_rate": 0.8333333333333334
+          "normalized_exact_match_rate": 1.0
         }
       }
     },
     "latency": {
       "extract_ms": {
-        "max_ms": 38.0,
-        "mean_ms": 24.36111111111111,
-        "min_ms": 15.0,
+        "max_ms": 115.0,
+        "mean_ms": 76.58333333333333,
+        "min_ms": 47.0,
         "n": 36,
-        "p50_ms": 25.0,
-        "p95_ms": 33.0
+        "p50_ms": 78.5,
+        "p95_ms": 103.75
       },
       "ocr_ms": {
-        "max_ms": 2722.0,
-        "mean_ms": 2219.5833333333335,
-        "min_ms": 1798.0,
+        "max_ms": 3027.0,
+        "mean_ms": 2387.9166666666665,
+        "min_ms": 1927.0,
         "n": 36,
-        "p50_ms": 2244.0,
-        "p95_ms": 2528.25
+        "p50_ms": 2384.0,
+        "p95_ms": 2838.75
       },
       "total_ms": {
-        "max_ms": 2777.0,
-        "mean_ms": 2260.6666666666665,
-        "min_ms": 1838.0,
+        "max_ms": 3104.0,
+        "mean_ms": 2488.472222222222,
+        "min_ms": 1997.0,
         "n": 36,
-        "p50_ms": 2287.0,
-        "p95_ms": 2576.0
+        "p50_ms": 2489.0,
+        "p95_ms": 2976.5
       }
     },
     "line_items": {
@@ -2725,16 +2725,16 @@
       "total_spurious_rows": 0
     },
     "review": {
-      "n_flagged": 311,
-      "n_flagged_and_wrong": 182,
-      "n_wrong": 230,
-      "precision": 0.5852090032154341,
-      "recall": 0.7913043478260869
+      "n_flagged": 294,
+      "n_flagged_and_wrong": 108,
+      "n_wrong": 125,
+      "precision": 0.3673469387755102,
+      "recall": 0.864
     },
     "scope": "overall"
   },
   "reproduce_command": "python -m evaluation.run --provider easyocr --device cuda",
-  "run_id": "01KZ8G6BH38VF2MF852VETJNXD",
+  "run_id": "01KZ95ZMW3WQF7AA1SNRHVKAKX",
   "schema_version": "1.0",
-  "wall_time_seconds": 92.56302830000641
+  "wall_time_seconds": 107.81748199998401
 }

@@ -22,10 +22,12 @@ from docsight.schemas.invoice import ExtractedField
 from docsight.schemas.ocr import OcrPage, OcrToken
 from docsight.text import (
     detect_currency,
+    detect_script,
     is_amount_token,
     is_date_ambiguous,
     is_rate_annotation,
     normalize_for_matching,
+    normalize_text,
     parse_date,
     parse_decimal,
     parse_rate_annotation,
@@ -58,6 +60,62 @@ SCALAR_FIELDS: tuple[FieldSpec, ...] = (
     FieldSpec("total_amount", "decimal"),
     FieldSpec("payment_terms", "text"),
 )
+
+
+# Leading characters EasyOCR consistently substitutes for a capital I opening
+# an identifier prefix. Measured across Arabic, English and mixed documents
+# alike on eval-corpus-v2: "INV-2026-296984" -> "[NV-2026-296984" on 12/12
+# Arabic and 12/12 mixed documents, plus multiple English ones - not a
+# language-specific defect, a font/engine one.
+_LEADING_BRACKET_CONFUSIONS: dict[str, str] = {"[": "I", "|": "I"}
+
+
+# A real identifier prefix in this domain is 2-3 letters ("INV", "PO"). Capped
+# well above that rather than tuned tight to it, so the guard is obviously a
+# domain-shape check and not a literal allowlist of those two strings.
+_MAX_PREFIX_LENGTH = 5
+
+
+def _normalize_identifier(raw: str) -> str:
+    """Correct known leading-character OCR confusions in an identifier.
+
+    Scoped tightly to the letter-prefix before the first ``-`` (``INV-``,
+    ``PO-``, the only two hyphenated identifier shapes in this domain) and
+    only when that prefix is short and contains a real letter. Both guards
+    matter, not just the letter one: a value-extraction defect elsewhere can
+    hand this function a whole contaminated phrase with no dash in it at all
+    (measured: ``vendor_tax_registration_number`` occasionally resolves to
+    ``"Due Date:  28/06/2026"`` when it grabs the wrong line). Without the
+    dash requirement, that whole phrase becomes "the prefix" and every ``0``
+    in the date gets rewritten to ``O`` - corrupting an already-wrong value
+    instead of leaving it alone. A pure-digit identifier such as a 15-digit
+    TRN has no dash and no letter either way, so it was never at risk, but the
+    guard is stated on shape, not on which field is being parsed.
+
+    Two corrections, both measured on real OCR output:
+
+    * A leading ``[`` or ``|`` is corrected to ``I`` - EasyOCR reads the
+      capital I opening ``INV-`` as one of these consistently.
+    * A ``0`` inside the (now known-short) alphabetic prefix is corrected to
+      ``O`` - the same stack reads the letter O opening ``PO-`` as a zero
+      (``PO-2026-0154`` -> ``P0-2026-0154``).
+
+    Confidence is already high on every one of these (0.67-0.99) before this
+    runs: the field was found, only its first character is wrong, and this is
+    the difference between 0% and a correct field. ``value`` (raw OCR text) is
+    never touched by this - only ``normalized_value`` is corrected, so the
+    reviewer still sees exactly what the page said.
+    """
+    if "-" not in raw:
+        return raw
+    prefix, separator, rest = raw.partition("-")
+    if not (1 <= len(prefix) <= _MAX_PREFIX_LENGTH and any(char.isalpha() for char in prefix)):
+        return raw
+    chars = list(prefix)
+    if chars[0] in _LEADING_BRACKET_CONFUSIONS:
+        chars[0] = _LEADING_BRACKET_CONFUSIONS[chars[0]]
+    chars = ["O" if char == "0" else char for char in chars]
+    return "".join(chars) + separator + rest
 
 
 def _pick_identifier(tokens: list[OcrToken]) -> list[OcrToken]:
@@ -146,6 +204,13 @@ def _parse(kind: FieldKind, raw: str) -> tuple[object | None, list[str]]:
         elif is_date_ambiguous(raw):
             notes.append("date is ambiguous between day-first and month-first")
         return parsed_date, notes
+    if kind == "identifier":
+        normalized = _normalize_identifier(raw)
+        if normalized != raw:
+            notes.append(
+                f"corrected a likely leading-character OCR misread: {raw!r} -> {normalized!r}"
+            )
+        return (normalized or None), notes
     return (raw or None), notes
 
 
@@ -169,6 +234,29 @@ def _candidate_tokens(
     return tokens_below(page, match.bbox) or beside
 
 
+def _inline_value_token(match: LabelMatch) -> OcrToken:
+    """Wrap a label:value fusion's recovered value fragment as one token.
+
+    There is no token boundary to point ``value_tokens`` at: the value never
+    existed as its own OCR detection, it was fused into the label's own last
+    token (``docsight.extract.matching._split_fused_label_value``). The fused
+    token's own bounding box and confidence are reused as evidence — an
+    honest box that contains the value's pixels, even though it is not a
+    tight crop around only the digits.
+    """
+    source = match.tokens[-1]
+    value = match.inline_value
+    assert value is not None, "caller must check match.inline_value first"
+    return OcrToken(
+        text=value,
+        normalized_text=normalize_text(value),
+        confidence=source.confidence,
+        bbox=source.bbox,
+        page_number=source.page_number,
+        script=detect_script(value),
+    )
+
+
 def extract_scalar_field(
     page: OcrPage, index: LabelIndex, spec: FieldSpec
 ) -> ExtractedField[object]:
@@ -189,11 +277,16 @@ def extract_scalar_field(
 
     for match in candidates:
         tokens = _candidate_tokens(page, index, match, spec)
+        extra_notes: list[str] = []
+        if not tokens and match.inline_value is not None:
+            tokens = [_inline_value_token(match)]
+            extra_notes.append(
+                f"value recovered from inside the label's own token: {match.inline_value!r}"
+            )
         if not tokens:
             continue
 
         region_text = join_tokens(tokens)
-        extra_notes: list[str] = []
         if spec.kind == "identifier":
             tokens = _pick_identifier(tokens)
         elif spec.kind == "decimal":
@@ -345,7 +438,16 @@ def extract_vendor_block(
         if line.bbox.y0 >= upper_bound:
             continue
         side = [token for token in line.tokens if _on_leading_side(token, page, rtl=rtl)]
-        textual = [token for token in side if token.script in (Script.ARAB, Script.LATN)]
+        # MIXED counts as textual alongside ARAB/LATN. The document title is a
+        # bilingual string ("TAX INVOICE / فاتورة ضريبية") and EasyOCR reads it
+        # as a single fused token spanning both scripts on mixed-language pages
+        # (docs/... arabic-failure-taxonomy.md, Category 1) - excluding MIXED
+        # made that single token invisible to this filter, so the title never
+        # qualified as a row and "skip rows[0], the title" silently skipped the
+        # vendor name instead.
+        textual = [
+            token for token in side if token.script in (Script.ARAB, Script.LATN, Script.MIXED)
+        ]
         if len(textual) >= 2 or (textual and len(side) == len(textual)):
             rows.append((line.bbox.y0, side))
 

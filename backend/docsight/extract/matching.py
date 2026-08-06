@@ -24,14 +24,16 @@ exists to fix both:
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass, field
 
 from rapidfuzz import fuzz
 
 from docsight.extract.labels import FIELD_LABELS, MAX_LABEL_TOKENS
+from docsight.schemas.enums import Script
 from docsight.schemas.geometry import BoundingBox
 from docsight.schemas.ocr import OcrLine, OcrPage, OcrToken
-from docsight.text import is_amount_token, normalize_for_matching
+from docsight.text import detect_script, is_amount_token, normalize_for_matching, split_by_script
 
 # Below this, a "match" is noise. Tuned against the observed OCR error rate:
 # high enough to reject unrelated text, low enough to survive VAT -> VA7.
@@ -56,6 +58,16 @@ class LabelMatch:
     score: float
     """Fuzzy similarity, 0-100."""
     matched_text: str
+    inline_value: str | None = None
+    """A value fragment recovered from *inside* the label's own last token.
+
+    Set only when the label's tail was fused with its value into one OCR
+    detection (``"الاستحقاق : 2026|04|13"``, see :func:`_split_fused_label_value`)
+    - there, no separate value token exists at all, so there is nothing for
+    :meth:`LabelIndex.value_tokens` to point at. Consumed by
+    ``docsight.extract.fields.extract_scalar_field`` only when the normal
+    token-based value region comes back empty.
+    """
 
     @property
     def tokens(self) -> list[OcrToken]:
@@ -69,6 +81,107 @@ class LabelMatch:
 def _window_text(line: OcrLine, start: int, size: int) -> str:
     tokens = line.tokens[start : start + size]
     return normalize_for_matching(" ".join(token.text for token in tokens))
+
+
+def _raw_window_text(line: OcrLine, start: int, size: int) -> str:
+    tokens = line.tokens[start : start + size]
+    return " ".join(token.text for token in tokens)
+
+
+# Anchored on a colon deliberately: no identifier in this domain (INV-, PO-,
+# a bare-digit TRN) ever contains one, so this can never misfire on a genuine
+# identifier however it strips. The value side is restricted to digits and
+# date/number separators - never letters - so it can only capture something
+# that is plausibly a date or amount fragment, not an arbitrary word.
+_FUSED_LABEL_VALUE_RE = re.compile(r"^(?P<label>.+?)\s*:\s*(?P<value>[\d/|.\-]+)$")
+
+
+def _split_fused_label_value(text: str) -> tuple[str, str] | None:
+    """Split ``"label : value"`` when a token fuses a label's tail with its
+    own value.
+
+    Measured: EasyOCR reads ``due_date``'s Arabic continuation and its value
+    as one token, ``"الاستحقاق : 2026|04|13"``. Whole-string ratio against the
+    spelling ``"تاريخ الاستحقاق"`` scores 73.2 — just under the 78 threshold —
+    because the candidate string is padded with a value the spelling knows
+    nothing about. Stripping the value back off recovers the real 100-point
+    match. Returns ``None`` when there is nothing colon-separated to strip, or
+    either side is empty; the caller still requires the label side to
+    independently clear the fuzzy threshold, so finding a colon here is
+    necessary but never sufficient for a match.
+    """
+    match = _FUSED_LABEL_VALUE_RE.match(text.strip())
+    if match is None:
+        return None
+    label_part = match.group("label").strip()
+    value_part = match.group("value").strip()
+    if not label_part or not value_part:
+        return None
+    return label_part, value_part
+
+
+def _window_score(
+    line: OcrLine, start: int, size: int, spellings: tuple[str, ...]
+) -> tuple[float, str | None]:
+    """Best fuzzy ratio for one window, plus an inline value if recovered.
+
+    Two independent fallbacks. Neither changes how an ordinary window scores;
+    both only ever *add* candidate text alongside the normal whole-window
+    comparison.
+
+    **Script-split**, scoped to **single-token windows only** (``size == 1``).
+    A single token whose raw text mixes Arabic and Latin *letters* (digits are
+    script-neutral, so an identifier like ``INV-2026`` never triggers this)
+    can only be the product of an OCR detector fusing two adjacent
+    different-script words into one detection — no real word in this domain
+    mixes scripts. Measured: EasyOCR returns the bilingual label ``"Bill To /
+    فاتورة إلى"`` as a single token on every mixed document, and the merged
+    text is too long relative to either half's spelling to ever clear the
+    threshold as a whole.
+
+    Multi-token windows must **not** get the script-split treatment. A window
+    spanning several genuinely separate tokens (say, ``"Subtotal المجموع
+    الفرعي AED 164,343.50"``) also "mixes scripts" in aggregate, and splitting
+    it would let a high-scoring internal part (``"المجموع الفرعي"`` against the
+    ``subtotal`` spelling) credit the *entire* window as matched — silently
+    absorbing the amount into the label span. Ordinary multi-token windows
+    already find the correct boundary through the normal ``start``/``size``
+    search.
+
+    **Label:value fusion**, scoped to the window's own **last token**,
+    whatever the window size — see :func:`_split_fused_label_value`. Unlike
+    the script-split fallback this legitimately applies within a multi-token
+    window, because the fusion happens at the *end* of the label, not
+    necessarily at its start: ``"تاريخ"`` (a separate, clean token) plus
+    ``"الاستحقاق : 2026|04|13"`` (the fused tail) is exactly the two-token
+    window this recovers.
+    """
+    candidate = _window_text(line, start, size)
+    best_score = max((fuzz.ratio(candidate, spelling) for spelling in spellings), default=0.0)
+
+    if size == 1:
+        raw = _raw_window_text(line, start, size)
+        if detect_script(raw) == Script.MIXED:
+            for part in split_by_script(raw):
+                normalized = normalize_for_matching(part)
+                if normalized:
+                    best_score = max(
+                        best_score, max(fuzz.ratio(normalized, spelling) for spelling in spellings)
+                    )
+
+    inline_value: str | None = None
+    split = _split_fused_label_value(line.tokens[start + size - 1].text)
+    if split is not None:
+        label_part, value_part = split
+        prefix_raw = _raw_window_text(line, start, size - 1) if size > 1 else ""
+        stripped = normalize_for_matching(f"{prefix_raw} {label_part}".strip())
+        if stripped:
+            score = max(fuzz.ratio(stripped, spelling) for spelling in spellings)
+            if score > best_score:
+                best_score = score
+                inline_value = value_part
+
+    return best_score, inline_value
 
 
 def _matches_in_line(
@@ -89,7 +202,7 @@ def _matches_in_line(
             candidate = _window_text(line, start, size)
             if not candidate:
                 continue
-            score = max(fuzz.ratio(candidate, spelling) for spelling in spellings)
+            score, inline_value = _window_score(line, start, size, spellings)
             if score < threshold:
                 continue
             better = best is None or (score, size) > (best.score, best.end - best.start)
@@ -102,6 +215,7 @@ def _matches_in_line(
                     end=start + size,
                     score=score,
                     matched_text=candidate,
+                    inline_value=inline_value,
                 )
 
     if best is None:
@@ -131,6 +245,7 @@ def _absorb_translated_label(
     the answer into the question cannot be recovered downstream.
     """
     end = match.end
+    inline_value = match.inline_value
     while end < len(line.tokens):
         offset = 1 if _is_separator(line.tokens[end].text) else 0
         # Maximise (score, size), the same tie-break the main matcher uses.
@@ -139,18 +254,24 @@ def _absorb_translated_label(
         # Best score first, longer window only as a tie-break, is correct for
         # both.
         best: tuple[float, int] = (0.0, 0)
+        best_inline_value: str | None = None
         for size in range(1, min(MAX_LABEL_TOKENS, len(line.tokens) - end - offset) + 1):
             if is_amount_token(line.tokens[end + offset + size - 1].text):
                 break
             candidate = _window_text(line, end + offset, size)
             if not candidate:
                 continue
-            score = max(fuzz.ratio(candidate, spelling) for spelling in spellings)
+            score, window_inline_value = _window_score(line, end + offset, size, spellings)
             if score >= threshold and (score, size) > best:
                 best = (score, size)
+                best_inline_value = window_inline_value
         if best[1] == 0:
             break
         end = end + offset + best[1]
+        # A later absorbed segment's inline value supersedes an earlier one:
+        # the field's real value sits at the end of its label, not the start.
+        if best_inline_value is not None:
+            inline_value = best_inline_value
 
     if end == match.end:
         return match
@@ -162,6 +283,7 @@ def _absorb_translated_label(
         end=end,
         score=match.score,
         matched_text=_window_text(line, match.start, end - match.start),
+        inline_value=inline_value,
     )
 
 
