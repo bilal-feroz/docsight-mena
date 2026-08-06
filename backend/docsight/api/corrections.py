@@ -90,17 +90,8 @@ def _apply_to_line_item(
 def export_payload(invoice: InvoiceDocument) -> dict[str, Any]:
     """Serialise an invoice for export, with corrections resolved.
 
-    Each field gains an ``effective_value`` — the human correction when present,
-    otherwise the extracted value — so a consumer never has to reimplement the
-    precedence rule and get it wrong.
+    Every field already carries ``effective_value`` — the human correction when
+    present, otherwise the extracted value — as a computed field, so export is
+    a plain dump rather than a second pass over the document.
     """
-    payload: dict[str, Any] = invoice.model_dump(mode="json")
-
-    for name, field in invoice.scalar_fields().items():
-        payload[name]["effective_value"] = field.effective_value
-
-    for index, item in enumerate(invoice.line_items):
-        for key, cell in item.fields.items():
-            payload["line_items"][index][key]["effective_value"] = cell.effective_value
-
-    return payload
+    return invoice.model_dump(mode="json")

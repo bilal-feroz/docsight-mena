@@ -269,6 +269,17 @@ class TestEndToEnd:
         invoice = InvoiceDocument.model_validate(result)
         assert invoice.arithmetic_is_consistent is True
 
+    def test_result_carries_effective_value_before_export(self, harness: Harness) -> None:
+        """A reviewer must see the effective value while reviewing, not only
+        after export — the precedence rule must not be reimplemented client-side."""
+        document_id = harness.upload(generate_document(42, language=Language.EN))
+        harness.process_pending()
+
+        result = harness.client.get(f"{API_PREFIX}/documents/{document_id}").json()["result"]
+        field = result["vendor_name"]
+        assert field["effective_value"] == field["value"]
+        assert "has_evidence" in field
+
     def test_corrected_page_image_is_served(self, harness: Harness) -> None:
         document_id = harness.upload(generate_document(42, language=Language.AR))
         harness.process_pending()

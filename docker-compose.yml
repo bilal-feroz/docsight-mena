@@ -1,0 +1,43 @@
+services:
+  api:
+    build:
+      context: ./backend
+    command: ["uvicorn", "docsight.api.app:create_app", "--factory", "--host", "0.0.0.0", "--port", "8000"]
+    ports:
+      - "8000:8000"
+    environment:
+      # oracle = deterministic, no model download; swap for easyocr/rapidocr
+      # to run real OCR (needs the matching extra installed in the image).
+      DOCSIGHT_OCR_PROVIDER: ${DOCSIGHT_OCR_PROVIDER:-oracle}
+      DOCSIGHT_CORS_ORIGINS: http://localhost:3000
+    volumes:
+      - docsight-data:/data
+    restart: unless-stopped
+
+  worker:
+    build:
+      context: ./backend
+    command: ["python", "-m", "docsight.worker"]
+    environment:
+      DOCSIGHT_OCR_PROVIDER: ${DOCSIGHT_OCR_PROVIDER:-oracle}
+    volumes:
+      - docsight-data:/data
+    depends_on:
+      - api
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        NEXT_PUBLIC_API_BASE_URL: http://localhost:8000/api/v1
+    ports:
+      - "3000:3000"
+    depends_on:
+      - api
+    restart: unless-stopped
+
+volumes:
+  # Shared between api and worker: the SQLite database file and the rendered
+  # page images/originals that DOCSIGHT_STORAGE_ROOT points at.
+  docsight-data:
